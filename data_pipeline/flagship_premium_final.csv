@@ -1,0 +1,7 @@
+deal,premium_type,premium_value,source_quality,notes
+HDFC-HDFC Bank,Target announcement-day reaction,9.3 to 13.5,Medium - press reports vary,All-stock merger of equals; target HDFC Ltd rose on announcement as swap ratio implied value transfer
+Zomato-Blinkit,N/A,N/A,N/A,Target Blinkit was private pre-acquisition - no market premium concept applies
+PVR-INOX,Target announcement-day reaction,up to 20,Medium - press reports vary,INOX Leisure hit all-time high on merger announcement
+Sun Pharma-Ranbaxy,Officially disclosed VWAP premium,18 (30-day) / 24.3 (60-day),High - from official deal press release,Most authoritative premium figure in dataset - directly from Sun Pharma's announcement
+Adani-Ambuja/ACC,Open offer premium,3.6,High - computed from real open offer price vs pulled undisturbed price,Open offer Rs 385/share vs undisturbed Rs 371.62 pulled via yfinance
+LTI-Mindtree,Target announcement-day reaction,-5.3 (market) / -0.6 (swap-implied),Medium-High - press + analyst commentary,Mindtree FELL on announcement - rare case of negative market reaction to being acquired

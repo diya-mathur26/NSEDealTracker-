@@ -1,0 +1,21 @@
+deal,ticker,announcement_date,deal_type,notes
+HDFC-HDFC Bank,HDFCBANK.NS,2022-04-04,Stock merger,All-stock merger ratio - verify exact date on Screener/BSE announcement
+Zomato-Blinkit,ETERNAL.NS,2022-06-24,Stock swap,Shareholders approved June 2022 - swap ratio deal
+PVR-INOX,PVRINOX.NS,2022-03-27,Stock swap,10 INOX shares for 3 PVR shares
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,2014-04-06,Stock swap,0.8 Sun Pharma shares per Ranbaxy share
+Adani-Ambuja/ACC,AMBUJACEM.NS,2022-05-15,Cash + open offer,Open offer Rs 385/share Ambuja - Rs 2300/share ACC
+LTI-Mindtree,LTM.NS,2022-05-06,Stock swap,73 LTI shares per 100 Mindtree shares
+IndusInd-BFIL,INDUSINDBK.NS,2019-07-01,Stock swap,Verify exact date
+ICICI Lombard-Bharti AXA,ICICIGI.NS,2020-08-21,Stock swap,Verify exact date
+HDFC Life-Exide Life,HDFCLIFE.NS,2021-09-08,Stock swap,Verify exact date
+Torrent-Curatio,TORNTPHARM.NS,2022-11-01,Cash,Verify exact date
+Tata Steel-Bhushan,TATASTEEL.NS,2018-05-18,NCLT resolution,Distressed asset acquisition
+Vodafone-Idea,IDEA.NS,2017-03-20,Stock merger,Merger of equals
+JSW Steel-Bhushan Power,JSWSTEEL.NS,2019-09-05,NCLT resolution,Distressed asset acquisition
+UltraTech-Century Cement,ULTRACEMCO.NS,2017-05-27,Cash,Verify exact date
+Tata Consumer-Capital Foods,TATACONSUM.NS,2023-02-06,Cash,Verify exact date
+Piramal-DHFL,PIRAMALFIN.NS,2021-01-18,Cash + NCLT resolution,DATA GAP: PEL.NS fully delisted/amalgamated Sep 2025 - yfinance has no historical data for pre-merger period. Not a flagship deal - premium calc skipped, multiples still valid using current PIRAMALFIN.NS financials.
+ONGC-HPCL,ONGC.NS,2017-07-20,Cash,Government-directed acquisition
+Bharti Airtel-Tata Tele,BHARTIARTL.NS,2017-10-12,Debt-free cash-free,Verify exact date
+Wipro-Capco,WIPRO.NS,2021-02-01,Cash,Verify exact date
+Reliance-Metro C&C,RELIANCE.NS,2022-12-06,Cash,Verify exact date
