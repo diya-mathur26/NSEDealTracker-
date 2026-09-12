@@ -1,0 +1,21 @@
+deal,ticker,deal_type,undisturbed_price_10d_prior,price_at_announcement,premium_pct,premium_flag
+HDFC-HDFC Bank,HDFCBANK.NS,Stock merger,669.5162963867188,775.214599609375,15.787263699643233,Normal premium range
+Zomato-Blinkit,ETERNAL.NS,Stock swap,70.0,70.5,0.7142857142857143,Normal premium range
+PVR-INOX,PVRINOX.NS,Stock swap,1706.75,1821.6500244140625,6.732094589955325,Normal premium range
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,Stock swap,511.0948181152344,521.352294921875,2.0069616132026438,Normal premium range
+Adani-Ambuja/ACC,AMBUJACEM.NS,Cash + open offer,360.0246887207031,352.8998718261719,-1.9789800860180673,NEGATIVE premium - target fell on announcement
+LTI-Mindtree,LTM.NS,Stock swap,4527.18212890625,4316.56982421875,-4.652172117015825,NEGATIVE premium - target fell on announcement
+IndusInd-BFIL,INDUSINDBK.NS,Stock swap,1389.3609619140625,1374.9267578125,-1.038909577657711,NEGATIVE premium - target fell on announcement
+ICICI Lombard-Bharti AXA,ICICIGI.NS,Stock swap,1293.69970703125,1238.6007080078125,-4.259025392366929,NEGATIVE premium - target fell on announcement
+HDFC Life-Exide Life,HDFCLIFE.NS,Stock swap,701.1828002929688,731.9921875,4.393916564148244,Normal premium range
+Torrent-Curatio,TORNTPHARM.NS,Cash,1502.33447265625,1616.258056640625,7.583103899822574,Normal premium range
+Tata Steel-Bhushan,TATASTEEL.NS,NCLT resolution,46.94449996948242,46.55484008789063,-0.8300437364230081,"N/A - distressed resolution, premium concept doesn't apply"
+Vodafone-Idea,IDEA.NS,Stock merger,62.859519958496094,58.91007232666016,-6.2829745350324195,NEGATIVE premium - target fell on announcement
+JSW Steel-Bhushan Power,JSWSTEEL.NS,NCLT resolution,199.4033660888672,201.40576171875,1.004193494401902,"N/A - distressed resolution, premium concept doesn't apply"
+UltraTech-Century Cement,ULTRACEMCO.NS,Cash,4217.21484375,3918.5849609375,-7.081211033274146,NEGATIVE premium - target fell on announcement
+Tata Consumer-Capital Foods,TATACONSUM.NS,Cash,711.033935546875,705.7150268554688,-0.7480527194971837,NEGATIVE premium - target fell on announcement
+Piramal-DHFL,PEL.NS,Cash + NCLT resolution,,,,N/A - data gap
+ONGC-HPCL,ONGC.NS,Cash,99.03565979003906,101.13955688476562,2.124383377852925,Normal premium range
+Bharti Airtel-Tata Tele,BHARTIARTL.NS,Debt-free cash-free,326.3846435546875,339.6216735839844,4.055653441635939,Normal premium range
+Wipro-Capco,WIPRO.NS,Cash,203.13217163085935,192.5131072998047,-5.227662484873192,NEGATIVE premium - target fell on announcement
+Reliance-Metro C&C,RELIANCE.NS,Cash,1230.299072265625,1222.415283203125,-0.640802650365477,NEGATIVE premium - target fell on announcement

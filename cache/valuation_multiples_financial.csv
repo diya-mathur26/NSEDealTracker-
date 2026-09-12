@@ -1,0 +1,6 @@
+deal,ticker,sector,flagship,pb_ratio,pe_ratio,valuation_flag
+HDFC-HDFC Bank,HDFCBANK.NS,Financial Services,True,1.7984424079448875,15.480874,Priced BELOW sector (P/B)
+IndusInd-BFIL,INDUSINDBK.NS,Financial Services,False,1.158741139456427,57.81324,Priced BELOW sector (P/B)
+ICICI Lombard-Bharti AXA,ICICIGI.NS,Financial Services,False,4.275158802908678,30.211094,Priced ABOVE sector (P/B)
+HDFC Life-Exide Life,HDFCLIFE.NS,Financial Services,False,5.90187300950981,57.797165,Priced ABOVE sector (P/B)
+Piramal-DHFL,PIRAMALFIN.NS,NBFC (Distressed),False,1.7739482223553968,30.211626,In line with sector (P/B)

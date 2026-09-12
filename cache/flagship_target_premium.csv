@@ -1,0 +1,7 @@
+deal,target_ticker,target_undisturbed_price,swap_ratio,notes
+HDFC-HDFC Bank,HDFC.NS,,1 HDFC Bank share per 1.68 HDFC Ltd shares,Merger of equals - target HDFC Ltd delisted July 2023
+Zomato-Blinkit,,,,Target Blinkit was PRIVATE pre-acquisition - no public undisturbed price exists
+PVR-INOX,INOXLEISUR.NS,,3 PVR shares per 10 INOX shares,Target INOX Leisure delisted Feb 2023
+Sun Pharma-Ranbaxy,RANBAXY.NS,,0.8 Sun Pharma shares per Ranbaxy share,Target Ranbaxy delisted 2015 - verify Yahoo has data this far back
+Adani-Ambuja/ACC,AMBUJACEM.NS,371.6209411621094,Cash open offer Rs 385/share,Target IS Ambuja itself - open offer price known exactly
+LTI-Mindtree,MINDTREE.NS,,73 LTI shares per 100 Mindtree shares,Target Mindtree delisted Nov 2022

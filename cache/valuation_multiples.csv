@@ -1,0 +1,21 @@
+deal,ticker,sector,flagship,ev_ebitda,pe_ratio,ev_ebitda_vs_sector,valuation_flag
+UltraTech-Century Cement,ULTRACEMCO.NS,Cement,False,19.518069156260527,37.878788,0.0,In line with sector
+Zomato-Blinkit,ETERNAL.NS,Consumer/Internet,True,170.197778478755,718.8889,81.31386707831257,Priced ABOVE sector norm
+PVR-INOX,PVRINOX.NS,Consumer/Internet,True,7.57004432212987,43.483303,-81.31386707831255,Priced BELOW sector norm
+ONGC-HPCL,ONGC.NS,Energy,False,4.476402541628199,6.7196536,0.0,In line with sector
+Tata Consumer-Capital Foods,TATACONSUM.NS,FMCG,False,35.749877921750645,60.611618,0.0,In line with sector
+HDFC-HDFC Bank,HDFCBANK.NS,Financial Services,True,,15.480874,,N/A - missing EBITDA
+IndusInd-BFIL,INDUSINDBK.NS,Financial Services,False,,57.81324,,N/A - missing EBITDA
+ICICI Lombard-Bharti AXA,ICICIGI.NS,Financial Services,False,22.2702284370541,30.211094,-12.533564632560257,Priced BELOW sector norm
+HDFC Life-Exide Life,HDFCLIFE.NS,Financial Services,False,47.33735770217461,57.797165,12.53356463256025,Priced ABOVE sector norm
+LTI-Mindtree,LTM.NS,IT,True,15.355905806692089,24.271845,0.0,In line with sector
+Wipro-Capco,WIPRO.NS,IT Consulting,False,8.44046295426176,13.296267,0.0,In line with sector
+Adani-Ambuja/ACC,AMBUJACEM.NS,Metals/Industrials,True,17.546683978372553,21.977005,5.115763066366096,Priced ABOVE sector norm
+Tata Steel-Bhushan,TATASTEEL.NS,Metals/Industrials,False,9.192020928030686,20.701357,-3.23889998397577,Priced BELOW sector norm
+JSW Steel-Bhushan Power,JSWSTEEL.NS,Metals/Industrials,False,10.554057829616132,12.483963,-1.876863082390324,Priced BELOW sector norm
+Piramal-DHFL,PIRAMALFIN.NS,NBFC (Distressed),False,,30.211626,,N/A - missing EBITDA
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,Pharma,True,24.89851757700483,36.493458,-7.278231402130153,Priced BELOW sector norm
+Torrent-Curatio,TORNTPHARM.NS,Pharma,False,39.45498038126513,79.359116,7.278231402130146,Priced ABOVE sector norm
+Reliance-Metro C&C,RELIANCE.NS,Retail,False,11.201518448770893,22.780796,0.0,In line with sector
+Vodafone-Idea,IDEA.NS,Telecom,False,28.56174925137616,4.289398,8.511479753447937,Priced ABOVE sector norm
+Bharti Airtel-Tata Tele,BHARTIARTL.NS,Telecom,False,11.538789744480287,38.315544,-8.511479753447937,Priced BELOW sector norm

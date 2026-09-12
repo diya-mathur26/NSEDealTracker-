@@ -1,0 +1,21 @@
+deal,ticker,announcement_date,deal_type,undisturbed_price_10d_prior,price_at_announcement,notes
+HDFC-HDFC Bank,HDFCBANK.NS,2022-04-04,Stock merger,669.5162963867188,775.214599609375,All-stock merger ratio - verify exact date on Screener/BSE announcement
+Zomato-Blinkit,ETERNAL.NS,2022-06-24,Stock swap,70.0,70.5,Shareholders approved June 2022 - swap ratio deal
+PVR-INOX,PVRINOX.NS,2022-03-27,Stock swap,1706.75,1821.6500244140625,10 INOX shares for 3 PVR shares
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,2014-04-06,Stock swap,511.0948181152344,521.352294921875,0.8 Sun Pharma shares per Ranbaxy share
+Adani-Ambuja/ACC,AMBUJACEM.NS,2022-05-15,Cash + open offer,360.0246887207031,352.8998718261719,Open offer Rs 385/share Ambuja - Rs 2300/share ACC
+LTI-Mindtree,LTM.NS,2022-05-06,Stock swap,4527.18212890625,4316.56982421875,73 LTI shares per 100 Mindtree shares
+IndusInd-BFIL,INDUSINDBK.NS,2019-07-01,Stock swap,1389.3609619140625,1374.9267578125,Verify exact date
+ICICI Lombard-Bharti AXA,ICICIGI.NS,2020-08-21,Stock swap,1293.69970703125,1238.6007080078125,Verify exact date
+HDFC Life-Exide Life,HDFCLIFE.NS,2021-09-08,Stock swap,701.1828002929688,731.9921875,Verify exact date
+Torrent-Curatio,TORNTPHARM.NS,2022-11-01,Cash,1502.33447265625,1616.258056640625,Verify exact date
+Tata Steel-Bhushan,TATASTEEL.NS,2018-05-18,NCLT resolution,46.94449996948242,46.554840087890625,Distressed asset acquisition
+Vodafone-Idea,IDEA.NS,2017-03-20,Stock merger,62.859519958496094,58.910072326660156,Merger of equals
+JSW Steel-Bhushan Power,JSWSTEEL.NS,2019-09-05,NCLT resolution,199.4033660888672,201.40576171875,Distressed asset acquisition
+UltraTech-Century Cement,ULTRACEMCO.NS,2017-05-27,Cash,4217.21484375,3918.5849609375,Verify exact date
+Tata Consumer-Capital Foods,TATACONSUM.NS,2023-02-06,Cash,711.033935546875,705.7150268554688,Verify exact date
+Piramal-DHFL,PEL.NS,2021-01-18,Cash + NCLT resolution,,,Distressed asset acquisition via IBC. Resolution plan announced Jan 15 2021 (after hours) - using PEL.NS since PIRAMALFIN.NS didn't exist as separate entity until 2024-25 demerger.
+ONGC-HPCL,ONGC.NS,2017-07-20,Cash,99.03565979003906,101.13955688476562,Government-directed acquisition
+Bharti Airtel-Tata Tele,BHARTIARTL.NS,2017-10-12,Debt-free cash-free,326.3846435546875,339.6216735839844,Verify exact date
+Wipro-Capco,WIPRO.NS,2021-02-01,Cash,203.13217163085938,192.5131072998047,Verify exact date
+Reliance-Metro C&C,RELIANCE.NS,2022-12-06,Cash,1230.299072265625,1222.415283203125,Verify exact date
