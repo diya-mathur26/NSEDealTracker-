@@ -1,0 +1,7 @@
+deal,beta,cost_of_equity,market_cap,total_debt,wacc,note
+HDFC-HDFC Bank,0.966,,11269520228352,,,EXCLUDED from FCFF/WACC framework - bank requires DDM/Excess Return valuation instead. See methodology_notes.md.
+Zomato-Blinkit,1.276,0.1531,3008782925824,45920002048.0,0.1518,
+PVR-INOX,1.053,0.1386,130085478400,67790999552.0,0.118,
+Sun Pharma-Ranbaxy,0.556,0.1063,4408297914368,46273200128.0,0.1058,
+Adani-Ambuja/ACC,1.21,0.1488,964854480896,268200000.0,0.1488,"yfinance totalDebt (Rs 866cr) was ~32x too high, likely bundling lease liabilities/non-core items. Company is CRISIL AAA-rated and explicitly debt-free per its own annual report. | Cost of debt not meaningful given near-zero debt - treat D/V as ~0 in WACC."
+LTI-Mindtree,1.062,0.1392,1267401359360,24309000192.0,0.1376,
