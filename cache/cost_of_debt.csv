@@ -1,0 +1,6 @@
+deal,ticker,interest_expense,total_debt,pretax_cost_of_debt,aftertax_cost_of_debt,data_quality_note
+Zomato-Blinkit,ETERNAL.NS,3880000000.0,45920002048,0.08449476975075591,0.06322743620449064,
+PVR-INOX,PVRINOX.NS,7088000000.0,67790999552,0.10455665275392576,0.07823974325576263,
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,3389100000.0,46273200128,0.07324109831663121,0.05480631387033513,
+Adani-Ambuja/ACC,AMBUJACEM.NS,2236100000.0,268200000,,,"yfinance totalDebt (Rs 866cr) was ~32x too high, likely bundling lease liabilities/non-core items. Company is CRISIL AAA-rated and explicitly debt-free per its own annual report. | Cost of debt not meaningful given near-zero debt - treat D/V as ~0 in WACC."
+LTI-Mindtree,LTM.NS,1699000000.0,24309000192,0.0698918090658099,0.05230004072394554,
