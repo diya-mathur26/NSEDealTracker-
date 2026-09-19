@@ -1,3 +1,15 @@
+"""
+DEPRECATED - DO NOT USE THE 'beta' COLUMN FROM THIS SCRIPT'S OUTPUT.
+
+This script's Beta values came directly from yfinance's .info field, which
+proved unreliable (values like 0.12-0.40 across very different companies,
+inconsistent with sector risk profiles). Beta was recomputed properly via
+regression against Nifty 50 in beta_calc.py -> cache/beta_computed.csv.
+
+The market_cap and total_debt columns from this script's output
+(cache/wacc_inputs_raw.csv) are still valid and used by final_wacc.py.
+Only the 'beta' column here should be ignored.
+"""
 import yfinance as yf
 import pandas as pd
 
