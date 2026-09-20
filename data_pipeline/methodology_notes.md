@@ -56,3 +56,17 @@ flagship deal (6 deals x ~3-4 concalls = 18-24 documents) means +6-8h is more re
 **Decision:** other proposed differentiators (retrieval eval, custom classifier, full
 CLI automation, RAG cost/latency writeup) are NOT committed to yet - revisit only if
 ahead of schedule when Phase 6 actually starts.
+
+## LTI-Mindtree — Accretion/Dilution marked as data gap
+
+LTI's own standalone FY22 (pre-merger) full-year net profit could not be reliably sourced
+via web search - only scattered quarterly figures across different fiscal years were found,
+without all 4 FY22 quarters confirmed together in one source. Reconstructing an annual
+figure from partial fragments risked introducing an error.
+
+**What WAS confirmed:** swap ratio (73 LTI shares per 100 Mindtree shares), L&T's resulting
+68.73% stake, LTI's Q4FY22 net profit (Rs 637.5cr) as partial context.
+
+**Action:** Excluded from Phase 4's core A/D findings. Would require LTI's actual FY22
+Annual Report (not press coverage) to complete properly - flagged as a possible addition
+if time allows before write-up.
