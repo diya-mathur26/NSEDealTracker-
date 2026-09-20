@@ -70,3 +70,15 @@ figure from partial fragments risked introducing an error.
 **Action:** Excluded from Phase 4's core A/D findings. Would require LTI's actual FY22
 Annual Report (not press coverage) to complete properly - flagged as a possible addition
 if time allows before write-up.
+
+## JSW Steel-Bhushan Power - Excluded from Post-Close Tracker
+
+Deal closed March 30, 2021 after a contentious NCLT resolution process. However, in
+May 2025 the Supreme Court REJECTED the entire resolution plan as illegal (violation of
+IBC), ordering liquidation of BPSL and criticizing the NCLT/CoC process. This is not a
+performance outcome - the deal itself was legally invalidated years after closing.
+
+**Action:** Excluded from standard price-based post-close tracking. This deal's actual
+finding - "the acquisition was later voided by India's Supreme Court" - is more significant
+than any stock-return statistic and should be called out explicitly in the write-up as
+the most extreme downside case in the dataset.
