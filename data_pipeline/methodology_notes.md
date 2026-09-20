@@ -24,3 +24,35 @@ yfinance bundling lease liabilities or other non-core items into totalDebt.
 Resolution: since real debt is negligible relative to Rs 63,811cr net worth, D/V is treated as
 ~0 for this deal's WACC. Cost of Equity (CAPM) alone effectively determines WACC here -
 the Cost of Debt computation is not used for this company.
+
+## Adani-Ambuja/ACC — Excluded from standard Accretion/Dilution
+
+Adani (the acquirer) is a private conglomerate SPV, not a publicly-traded entity issuing
+its own shares in this deal. AMBUJACEM.NS is the TARGET, not a post-merger combined
+survivor. There is no acquirer-side EPS to test for accretion/dilution - this transaction
+is structurally a majority-stake cash purchase, not a share-for-share or debt-financed
+merger with a continuing combined public entity.
+
+**Action:** Excluded from Phase 4. The other 4 clean mergers (HDFC-HDFC Bank, PVR-INOX,
+Sun Pharma-Ranbaxy, LTI-Mindtree) plus a best-effort Zomato-Blinkit (private target,
+limited data) proceed with standard A/D analysis.
+
+## Phase 6 Addition (forward-looking, not yet built): Promise Decay Timeline
+
+Standard "claimed vs. delivered" checks a synergy claim ONCE at a single post-close point.
+Instead, track the SAME claim across multiple concalls over time (announcement -> Q2 -> Q4
+-> Year 1 -> Year 2) per flagship deal, watching how management's language evolves -
+does a specific number quietly become "on track," then "reassessing," then disappear
+entirely from the transcript?
+
+**Why this over other differentiators considered:** reuses data already being collected
+for Phase 6 (concall transcripts) rather than requiring a new data source; produces a
+narrative finding ("watch the story change in real time") rather than a static table,
+which is harder to fake and more memorable in an interview.
+
+**Realistic time budget:** originally estimated +3-4h, but sourcing 3-4 concalls per
+flagship deal (6 deals x ~3-4 concalls = 18-24 documents) means +6-8h is more realistic.
+
+**Decision:** other proposed differentiators (retrieval eval, custom classifier, full
+CLI automation, RAG cost/latency writeup) are NOT committed to yet - revisit only if
+ahead of schedule when Phase 6 actually starts.
