@@ -23,12 +23,13 @@ AD_DATA = {
         "note": "Pre-deal EPS sourced directly, post-deal computed from pro-forma net profit/shares",
     },
     "PVR-INOX": {
-        "pre_deal_eps_direct": -80.1,           # FY22 trailing EPS, NEGATIVE due to COVID losses
-        "post_deal_net_profit": None,            # TODO - still need this
-        "post_deal_shares_mn": None,
-        "management_claim": "TODO",
-        "note": "CAUTION: pre-deal EPS is NEGATIVE (COVID-era losses) - %-change math breaks "
-                "down with a negative base. Report absolute EPS swing instead of percentage.",
+        "pre_deal_eps_direct": -80.1,           # FY22 trailing EPS, PVR standalone, COVID-era losses
+        "post_deal_eps_direct": -3.26,          # FY24 loss per share, first full year as merged PVR INOX
+        "management_claim": "Guided EBITDA synergy benefit of Rs 225cr over 12-24 months",
+        "note": "Both years show a NET LOSS. Per-share loss narrowed sharply due to combined "
+                "share-count effects (INOX shareholders received PVR shares via 3:10 swap), "
+                "not necessarily full operational turnaround. Report absolute EPS change, "
+                "not percentage - negative-to-negative % change is not meaningful.",
     },
 }
 
