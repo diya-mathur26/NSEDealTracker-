@@ -1,0 +1,6 @@
+deal,ticker,pre_deal_net_income,pre_deal_eps,source
+HDFC-HDFC Bank,HDFCBANK.NS,,,yfinance FY ending 2022-03-31 00:00:00
+PVR-INOX,PVRINOX.NS,,,NEEDS_PART_2_MANUAL_RESEARCH
+Sun Pharma-Ranbaxy,SUNPHARMA.NS,,,NEEDS_PART_2_MANUAL_RESEARCH
+LTI-Mindtree,LTM.NS,,,NEEDS_PART_2_MANUAL_RESEARCH
+Zomato-Blinkit,ETERNAL.NS,,,yfinance FY ending 2022-03-31 00:00:00
