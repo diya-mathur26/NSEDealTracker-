@@ -1,5 +1,5 @@
 """Management claims page.
-Run:  py -m streamlit run claims_page.py   (from the NSEDealTracker folder)
+Run from the NSEDealTracker folder:  py -m streamlit run claims_page.py
 """
 from html import escape as esc
 from pathlib import Path
@@ -15,6 +15,12 @@ CSV_CANDIDATES = [
     HERE / "cache" / "extracted_claims.csv",
     HERE.parent / "cache" / "extracted_claims.csv",
 ]
+RAG_ROOT_CANDIDATES = [
+    HERE / "data_pipeline" / "rag_documents",
+    HERE / "rag_documents",
+]
+
+# Optional nicer names. Any deal not listed here gets a name made from its folder.
 DEAL_NAMES = {
     "sun_pharma_ranbaxy": "Sun Pharma / Ranbaxy",
     "zomato_blinkit": "Zomato / Blinkit",
@@ -23,11 +29,41 @@ DEAL_NAMES = {
     "adani_ambuja_acc": "Adani / Ambuja & ACC",
     "lti_mindtree": "LTI / Mindtree",
 }
+
+# Optional reader warnings, shown on a deal's card. Edit or delete freely.
+CAVEATS = {
+    "adani_ambuja_acc": (
+        "The figure is a general cost-reduction target reported by a secondary source "
+        "(a write-up of the Q4 FY26 call), not a synergy promised at the Holcim deal. "
+        "Treat it as context, not as a deal synergy."
+    ),
+    "zomato_blinkit": (
+        "The quote is a profitability estimate for Blinkit, and the company called it "
+        "\"an educated guess at this stage and not a guidance\". No synergy figure was given."
+    ),
+}
+
 CONF = {
     "high": ("#0F8B6D", "High confidence", "A quote with both an amount and a timeframe."),
     "medium": ("#D48806", "Medium confidence", "A quote with an amount or a timeframe, not both."),
     "low": ("#8A94A6", "Low confidence", "Qualitative only, no figure to hold them to."),
 }
+
+
+def find_deals():
+    for root in RAG_ROOT_CANDIDATES:
+        if root.exists():
+            found = sorted(p.name for p in root.iterdir() if p.is_dir())
+            if found:
+                return found
+    return list(DEAL_NAMES)
+
+
+def pretty(d):
+    return DEAL_NAMES.get(d, str(d).replace("_", " ").title())
+
+
+ALL_DEALS = find_deals()
 
 st.set_page_config(page_title="What management promised", page_icon="📑", layout="wide")
 
@@ -70,6 +106,7 @@ header[data-testid="stHeader"],footer,#MainMenu{display:none;}
 .hedgebox.empty{background:transparent;border:1px dashed var(--line);}
 .hedgebox.empty .k,.hedgebox.empty .q{color:var(--muted);}
 .note{color:var(--muted);font-size:.92rem;margin-top:.9rem;}
+.caveat{color:var(--hedge-ink);background:var(--hedge);border-radius:6px;padding:.7rem 1rem;margin-top:.7rem;font-size:.92rem;line-height:1.5;}
 div[role="radiogroup"] label p{color:var(--ink)!important;font-weight:500;}
 .stDownloadButton button{background:var(--ink);border:0;border-radius:8px;padding:.55rem 1.1rem;}
 .stDownloadButton button p{color:#fff!important;font-weight:500;}
@@ -81,14 +118,19 @@ div[role="radiogroup"] label p{color:var(--ink)!important;font-weight:500;}
 
 
 # ---------------- DATA ----------------
-@st.cache_data
-def load_claims():
+def find_csv():
     for p in CSV_CANDIDATES:
         if p.exists():
-            df = pd.read_csv(p)
-            df["name"] = df["deal"].map(DEAL_NAMES).fillna(df["deal"])
-            return df, str(p)
-    return None, None
+            return p
+    return None
+
+
+@st.cache_data
+def load_claims(path, mtime):
+    """mtime is part of the cache key, so the page reloads when the CSV changes."""
+    df = pd.read_csv(path)
+    df["name"] = df["deal"].map(pretty)
+    return df
 
 
 def val(row, col):
@@ -96,20 +138,27 @@ def val(row, col):
     return None if pd.isna(v) else v
 
 
-df, path = load_claims()
-if df is None:
+csv_path = find_csv()
+if csv_path is None:
     st.error("No claims file found. Run claim_extraction.py first, then reload. Expected: cache/extracted_claims.csv")
     st.stop()
 
-df["hedged"] = df["hedging_detected"].astype(bool)
-n_total = len(DEAL_NAMES)
+try:
+    df = load_claims(str(csv_path), csv_path.stat().st_mtime).copy()
+except pd.errors.EmptyDataError:
+    st.error("The claims file is empty. Delete cache/extracted_claims.csv and run claim_extraction.py again.")
+    st.stop()
+path = str(csv_path)
+
+df["hedged"] = df["hedging_detected"].fillna(False).astype(bool)
+n_total = len(ALL_DEALS)
 n_amount = int(df["synergy_amount"].notna().sum())
 n_hedged = int(df["hedged"].sum())
 
 # ---------------- HERO ----------------
 st.markdown(
     f"""<div class="hero"><h1>What deals promised, and where the language softened</h1>
-<p>Synergy claims from press releases and earnings calls for six Indian mergers, with every quote checked against the source text.</p>
+<p>Synergy claims from press releases and earnings calls for {n_total} Indian mergers, with every quote checked against the source text.</p>
 <p class="sofar">So far: {len(df)} of {n_total} deals analysed, {n_amount} with a stated amount, {n_hedged} where management hedged.</p></div>""",
     unsafe_allow_html=True,
 )
@@ -127,9 +176,11 @@ if choice == "Hedged":
 elif choice != "All deals":
     view = df[df["confidence"] == choice.split()[0].lower()]
 
+
 # ---------------- LEDGER ----------------
 def pip(on, kind=""):
-    return f'<span class="pip {"on" if on and not kind else kind if on else ""}"></span>'
+    cls = ("on" if not kind else kind) if on else ""
+    return f'<span class="pip {cls}"></span>'
 
 
 rows = [
@@ -146,10 +197,11 @@ for _, r in view.iterrows():
         f'<div class="lconf"><span class="dot" style="background:{color}"></span>{label.split()[0]}</div></div>'
     )
 if choice == "All deals":
-    for d, nm in DEAL_NAMES.items():
-        if d not in set(df["deal"]):
+    extracted = set(df["deal"])
+    for d in ALL_DEALS:
+        if d not in extracted:
             rows.append(
-                f'<div class="lrow pend"><div class="lname">{esc(nm)}</div>'
+                f'<div class="lrow pend"><div class="lname">{esc(pretty(d))}</div>'
                 '<div style="grid-column:2 / -1;font-size:.92rem">Not extracted yet</div></div>'
             )
 st.markdown('<div class="ledger">' + "".join(rows) + "</div>", unsafe_allow_html=True)
@@ -171,12 +223,15 @@ for _, r in view.iterrows():
     else:
         hedge_html = '<div class="hedgebox empty"><div class="k">Where management hedged</div><p class="q">No hedging found in the sources.</p></div>'
 
+    caveat = CAVEATS.get(r["deal"])
+    caveat_html = f'<div class="caveat"><b>Read with care:</b> {esc(caveat)}</div>' if caveat else ""
+
     st.markdown(
         f'<section class="deal" style="--c:{color}">'
         f'<div class="dhead"><h3>{esc(r["name"])}</h3><span>{label}</span></div>'
         f'<div class="dgrid"><div><div class="k">Promised</div>{amt_html}<div class="tl">{tl_html}</div>'
         f'<p class="q">{claim_html}</p></div>{hedge_html}</div>'
-        f'<div class="note">{why}</div></section>',
+        f'<div class="note">{why}</div>{caveat_html}</section>',
         unsafe_allow_html=True,
     )
 
