@@ -1,0 +1,7 @@
+deal,promoter_pct_pre_2q,promoter_pct_announcement,promoter_pct_post_2q,change_pp,rel_12mo_pct,rel_24mo_pct,type,reading
+HDFC-HDFC Bank,0,0.0,0.0,0.0,-24.2,-12.4,No promoter,"Institutionally held, nothing to track."
+Zomato-Blinkit,0,0.0,0.0,0.0,57.0,338.4,No promoter,"Founder holds about 4%, not classed as promoter."
+PVR-INOX,17,17.0,27.28,10.28,-36.6,-67.7,Mechanical,Compares PVR alone with the merged company. Reported later: Bijli family trimmed 0.33% (Aug 2024).
+Sun Pharma-Ranbaxy,64,54.71,58.0,-6.0,-9.8,-39.6,Mechanical,"Dilution from the all-stock deal. Post figure is an estimate, verify on Screener. Reports say the Shanghvi family later bought Daiichi's exiting stake, not verified."
+Adani-Ambuja/ACC,0,63.19,63.15,,-4.3,8.0,"Real signal, later","Stake flat through close, then raised to 70.3% in April 2024, outside the 2-quarter window."
+LTI-Mindtree,75,68.73,68.73,-6.27,-2.4,-9.8,Mechanical,"Compares LTI alone (about 75%) with the merged company. Post figure assumed equal to announcement, verify."
