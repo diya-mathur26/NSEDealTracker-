@@ -82,3 +82,12 @@ performance outcome - the deal itself was legally invalidated years after closin
 finding - "the acquisition was later voided by India's Supreme Court" - is more significant
 than any stock-return statistic and should be called out explicitly in the write-up as
 the most extreme downside case in the dataset.
+## Inputs that still need verification
+
+Close dates recalled from memory (not checked against filings): HDFC-HDFC Bank (2023-07-01), Zomato-Blinkit (2022-08-10), PVR-INOX (2023-02-06), Adani-Ambuja/ACC (2022-09-16), LTI-Mindtree (2022-11-14). Check each against `post_close_dates.csv` and the company's completion announcement.
+
+Prices derived from reported percentage moves, not read from NSE/BSE history: Sun Pharma acquirer price (571.9), Ranbaxy unaffected price (459.55), PVR price (1826.7), INOX price (469.7).
+
+Look-ahead: INOX and HDFC FY22 results were published after the announcement (2 May 2022). Mindtree, Zomato and Ambuja use data public at announcement.
+
+Other open items: HDFC book value not entered; Adani EV excludes ACC minority interest; Mindtree FY22 EBITDA blank; Blinkit net debt, EBITDA and PAT not public; INOX 10% start margin is an approximation (Ind AS 116).
