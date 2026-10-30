@@ -75,6 +75,7 @@ Six flagship deals get the full treatment: DCF valuation, accretion/dilution, an
 ### 6. L&T Infotech / Mindtree
 - **Valuation:** FCFF DCF 34% below market price.
 - **Promises:** 200 bps of margin synergy was promised over three to four years. EBITDA margin has fallen about 104 bps since FY23. This is a progress check only, because the promise window is still open.
+- The LTIMindtree margin check starts at FY23, the first year yfinance returns. If FY23 was already reported on a combined basis, it is not a true before-the-merger baseline.
 
 ---
 
