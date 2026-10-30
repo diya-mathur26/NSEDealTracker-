@@ -18,14 +18,14 @@ INOX_FY20_REV = 1914.6          # revenue from operations
 INOX_FY20_EBIT_MARGIN = 0.10  # e.g. 0.08 for 8%
 
 ASSUME = {
-    "Sun Pharma-Ranbaxy": dict(wacc=0.115, margins=(0.14, 0.18, 0.22), s2c=1.5, start_m=0.03, rev_override=None),
+    "Sun Pharma-Ranbaxy": dict(wacc=0.1058, margins=(0.14, 0.18, 0.22), s2c=1.5, start_m=0.03, rev_override=None),
     "PVR-INOX": dict(
-        wacc=0.12, margins=(0.10, 0.14, 0.18), s2c=1.5,
+        wacc=0.118, margins=(0.10, 0.14, 0.18), s2c=1.5,
         start_m=INOX_FY20_EBIT_MARGIN if INOX_FY20_EBIT_MARGIN is not None else -0.20,
         rev_override=INOX_FY20_REV,
     ),
-    "LTI-Mindtree": dict(wacc=0.115, margins=(0.17, 0.19, 0.21), s2c=3.0, start_m=0.189, rev_override=None),
-    "Zomato-Blinkit": dict(wacc=0.13, margins=(0.08, 0.12, 0.16), s2c=3.0, start_m=-0.25, rev_override=696.0),
+    "LTI-Mindtree": dict(wacc=0.1376, margins=(0.17, 0.19, 0.21), s2c=3.0, start_m=0.189, rev_override=None),
+    "Zomato-Blinkit": dict(wacc=0.1518, margins=(0.08, 0.12, 0.16), s2c=3.0, start_m=-0.25, rev_override=696.0),
 }
 SKIP = {
     "HDFC-HDFC Bank": "lender: use P/B or a dividend model, not an EV-based DCF",
@@ -123,3 +123,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
