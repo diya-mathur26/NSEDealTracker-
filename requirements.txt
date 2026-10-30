@@ -1,0 +1,9 @@
+﻿yfinance
+pandas
+numpy
+requests
+beautifulsoup4
+streamlit
+scikit-learn
+sentence-transformers
+pymupdf
