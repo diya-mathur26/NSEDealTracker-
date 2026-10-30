@@ -52,7 +52,7 @@ Full verdicts: `data_pipeline/verdicts.md`.
 - Post-merger target revenue is not reported separately, so actuals use the combined company.
 - INOX's FY20 margin is distorted by Ind AS 116; the 10% start margin is an approximation, and EV excludes leases.
 - Blinkit's FY26 revenue is not comparable with earlier years (marketplace to inventory model).
-- Some inputs are derived or recalled: five close dates and four prices are listed in `methodology_notes.md` as needing verification.
+- Some inputs are derived or recalled: five close dates and two prices are listed in `methodology_notes.md` as needing verification.
 - HDFC Bank needs a P/B check, and Adani needs net debt plus ACC minority interest before an EV-based test is meaningful.
 - Claim extraction uses a free language model; the quote check proves the words exist, not that they are relevant.
 - Sun Pharma's delivered synergy is management's own claim.
@@ -64,3 +64,4 @@ Full verdicts: `data_pipeline/verdicts.md`.
 - Final write-up.
 - Accretion for LTI-Mindtree, Zomato-Blinkit and Adani.
 - HDFC P/B check; Adani net debt and ACC minority interest.
+

@@ -51,4 +51,5 @@ Instead of valuing each target with a forward DCF and comparing it with today's 
 
 ## Limits
 
-See the README for the full list. The ones that matter most: assumptions in the reverse DCF are mine; target-only results are unavailable after mergers; some inputs (five close dates, four prices) need verification; and implied growth is sensitive to WACC.
+See the README for the full list. The ones that matter most: assumptions in the reverse DCF are mine; target-only results are unavailable after mergers; some inputs (five close dates, two prices) need verification; and implied growth is sensitive to WACC.
+

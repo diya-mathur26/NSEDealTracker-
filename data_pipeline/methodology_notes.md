@@ -1,12 +1,12 @@
-# Methodology Notes
+﻿# Methodology Notes
 
-## HDFC Bank — Excluded from standard DCF/WACC
+## HDFC Bank â€” Excluded from standard DCF/WACC
 
 HDFC Bank is deliberately excluded from the standard FCFF DCF + WACC framework used for the other 5 flagship deals.
 
 **Reasoning:** For a bank, "debt" in the WACC sense (bonds/loans for financing operations) is not
 economically the same as deposits (the bank's core raw material, not financing). A standard
-DCF assumes operating cash flow can be cleanly separated from financing cash flow — this
+DCF assumes operating cash flow can be cleanly separated from financing cash flow â€” this
 assumption breaks down for banks, where lending IS the operation, not a use of separately-raised capital.
 
 **Standard equity research practice for banks:** valuation is done via a
@@ -15,7 +15,7 @@ assumption breaks down for banks, where lending IS the operation, not a use of s
 **Action:** HDFC Bank will receive DDM-style valuation treatment in Phase 3, tracked separately
 from the other 5 flagship deals' standard DCF.
 
-## Adani-Ambuja/ACC — Cost of Debt anomaly, resolved
+## Adani-Ambuja/ACC â€” Cost of Debt anomaly, resolved
 
 yfinance's totalDebt field (Rs 866cr) is ~32x higher than the company's actual reported debt
 (Rs 26.8cr per FY24-25 annual report; CRISIL AAA-rated, explicitly "debt-free"). Likely cause:
@@ -25,7 +25,7 @@ Resolution: since real debt is negligible relative to Rs 63,811cr net worth, D/V
 ~0 for this deal's WACC. Cost of Equity (CAPM) alone effectively determines WACC here -
 the Cost of Debt computation is not used for this company.
 
-## Adani-Ambuja/ACC — Excluded from standard Accretion/Dilution
+## Adani-Ambuja/ACC â€” Excluded from standard Accretion/Dilution
 
 Adani (the acquirer) is a private conglomerate SPV, not a publicly-traded entity issuing
 its own shares in this deal. AMBUJACEM.NS is the TARGET, not a post-merger combined
@@ -57,7 +57,7 @@ flagship deal (6 deals x ~3-4 concalls = 18-24 documents) means +6-8h is more re
 CLI automation, RAG cost/latency writeup) are NOT committed to yet - revisit only if
 ahead of schedule when Phase 6 actually starts.
 
-## LTI-Mindtree — Accretion/Dilution marked as data gap
+## LTI-Mindtree â€” Accretion/Dilution marked as data gap
 
 LTI's own standalone FY22 (pre-merger) full-year net profit could not be reliably sourced
 via web search - only scattered quarterly figures across different fiscal years were found,
@@ -86,8 +86,9 @@ the most extreme downside case in the dataset.
 
 Close dates recalled from memory (not checked against filings): HDFC-HDFC Bank (2023-07-01), Zomato-Blinkit (2022-08-10), PVR-INOX (2023-02-06), Adani-Ambuja/ACC (2022-09-16), LTI-Mindtree (2022-11-14). Check each against `post_close_dates.csv` and the company's completion announcement.
 
-Prices derived from reported percentage moves, not read from NSE/BSE history: Sun Pharma acquirer price (571.9), Ranbaxy unaffected price (459.55), PVR price (1826.7), INOX price (469.7).
+Prices derived from reported percentage moves, not read from NSE/BSE history: PVR price (1826.7), INOX price (469.7). Verified against press reports: Sun Pharma 4 Apr 2014 close (571.9) and Ranbaxy 4 Apr 2014 close (459.55), consistent with the Rs 457 implied value in the Sun press release.
 
 Look-ahead: INOX and HDFC FY22 results were published after the announcement (2 May 2022). Mindtree, Zomato and Ambuja use data public at announcement.
 
 Other open items: HDFC book value not entered; Adani EV excludes ACC minority interest; Mindtree FY22 EBITDA blank; Blinkit net debt, EBITDA and PAT not public; INOX 10% start margin is an approximation (Ind AS 116).
+
