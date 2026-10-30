@@ -19,20 +19,54 @@ def upsert(path, new):
     return new
 
 
-# ---------- Synergy realization rows researched by hand ----------
-ROWS = [
-    {
-        "deal": "Sun Pharma-Ranbaxy",
-        "promise": "US$250 million of synergies by the third year after closing (target raised to US$300 million by FY18)",
-        "measure": "Management statements on earnings calls (no separate synergy line in the financials)",
+def row(deal, promise, measure, verdict, pct=None):
+    return {
+        "deal": deal,
+        "promise": promise,
+        "measure": measure,
         "base_year": None,
         "base_value_pct": None,
         "latest_year": None,
         "latest_value_pct": None,
         "change_bps": None,
-        "claimed_realization_pct": 67,
-        "verdict": "Management claimed about two-thirds of the US$300 million target achieved in FY17 (May 2017 call) and said in Aug 2017 the benefit may not show separately in the financials. At the FY18 deadline call (May 2018) the synergy was not in the prepared remarks, and asked directly, management did not confirm it was achieved. Claimed figure only, not independently checkable.",
-    },
+        "claimed_realization_pct": pct,
+        "verdict": verdict,
+    }
+
+
+# ---------- Synergy realization rows researched by hand ----------
+ROWS = [
+    row(
+        "Sun Pharma-Ranbaxy",
+        "US$250 million of synergies by the third year after closing (target raised to US$300 million by FY18)",
+        "Management statements on earnings calls (no separate synergy line in the financials)",
+        "Management claimed about two-thirds of the US$300 million target achieved in FY17 (May 2017 call) and said in Aug 2017 the benefit may not show separately in the financials. At the FY18 deadline call (May 2018) the synergy was not in the prepared remarks, and asked directly, management did not confirm it was achieved. Claimed figure only, not independently checkable.",
+        67,
+    ),
+    row(
+        "HDFC-HDFC Bank",
+        "Synergies across revenue opportunities, operating efficiencies and underwriting efficiencies (no figure)",
+        "Not testable",
+        "No testable figure in the sources collected. Qualitative claims only.",
+    ),
+    row(
+        "Zomato-Blinkit",
+        "Faster path to profitability for Blinkit once synergies kick in (no synergy figure)",
+        "Not testable",
+        "No synergy figure. Management gave an estimate that Blinkit could reach adjusted EBITDA break-even in under 3 years and called it an educated guess, not guidance. Not yet checked against the outcome.",
+    ),
+    row(
+        "PVR-INOX",
+        "Revenue and cost synergies (no figure in the announcement)",
+        "Not testable",
+        "No figure in management documents collected. A broker note reported a Rs 225 crore EBITDA synergy over 12-24 months, not confirmed in management's own words. Possible lead: the Q4 FY23 call mentioned breakeven occupancy moving from about 22% to about 20-20.5%.",
+    ),
+    row(
+        "Adani-Ambuja/ACC",
+        "No synergy figure given at the Holcim deal in the sources collected",
+        "Not testable",
+        "Only figure found is a general cost-reduction target of INR 500 per tonne over two years from a secondary write-up of the Q4 FY26 call. It is not a deal synergy, so it was not tested.",
+    ),
 ]
 
 # ---------- Promise timeline: what management said on each call ----------
@@ -58,7 +92,6 @@ timeline = pd.DataFrame(
 syn = upsert(SYN_PATH, pd.DataFrame(ROWS))
 tl = upsert(TL_PATH, timeline)
 
-print(syn[["deal", "claimed_realization_pct", "verdict"]].to_string(index=False))
-print("\nPromise timeline:")
-print(tl[["call", "date", "target_stated"]].to_string(index=False))
-print(f"\nSaved to {SYN_PATH}\nSaved to {TL_PATH}")
+print(syn[["deal", "measure"]].to_string(index=False))
+print(f"\n{len(syn)} deals in the synergy table, {len(tl)} timeline rows.")
+print(f"Saved to {SYN_PATH}\nSaved to {TL_PATH}")
