@@ -1,0 +1,7 @@
+deal,acquirer,target,consideration,announce_date,close_date,swap_ratio,acquirer_price_announce,price_paid_per_share,target_shares_cr,equity_value_cr,target_net_debt_cr,unaffected_price,target_fy,target_revenue_cr,target_ebitda_cr,target_pat_cr,cash_pct,stock_pct,debt_pct,sources,notes,calc_price_paid,calc_equity_cr,calc_ev_cr,calc_premium_pct,calc_ev_ebitda,calc_ev_revenue
+Sun Pharma-Ranbaxy,Sun Pharma,Ranbaxy,stock,2014-04-06,2015-03-24,0.8,571.9,,42.378,,4684.4,459.55,CY2013,10604.2,824.0,-1011.6,0.0,100.0,0.0,"Sun Pharma press release 6 Apr 2014 (swap ratio, premiums); Business Standard 9 Apr 2014 (7 Apr closes, share capital); Ranbaxy Q4 CY2013 results presentation 5 Feb 2014 (sales, EBITDA, loss, net debt); Sun BSE filing 24 Mar 2015 (merger completed)","Headline premium 18% vs 30-day VWAP and 24.3% vs 60-day VWAP; premium vs 4 Apr close is about -0.4%. CY2013 figures are unaudited 12 months to Dec 2013 (Ranbaxy's audited year was 15 months to Mar 2014). EBITDA depressed by Toansa/consent decree costs and loss of exclusivity; CY2012 EBITDA was Rs 1,823 cr. Net debt converted from USD at an assumed 61.8.",457.52,19388.78256,24073.18256,-0.44173648134044896,29.215027378640777,2.2701554629297824
+HDFC-HDFC Bank,HDFC Bank,HDFC Ltd,stock,,,,,,,,,,,,,,,,,,,,,,,,
+Zomato-Blinkit,Zomato,Blinkit,stock,,,,,,,,,,,,,,,,,,,,,,,,
+PVR-INOX,PVR,INOX Leisure,stock,,,,,,,,,,,,,,,,,,,,,,,,
+Adani-Ambuja/ACC,Adani,Ambuja/ACC,cash,,,,,,,,,,,,,,,,,,,,,,,,
+LTI-Mindtree,LTI,Mindtree,stock,,,,,,,,,,,,,,,,,,,,,,,,
