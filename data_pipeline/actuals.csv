@@ -1,0 +1,5 @@
+﻿deal,base_year,latest_year,rev_base_cr,rev_latest_cr,latest_ebit_margin_pct,source
+Sun Pharma-Ranbaxy,2013,2016,,,,no clean post-merger Ranbaxy data
+Zomato-Blinkit,2022,2026,,,,Blinkit revenue basis changed to inventory model in FY26; not comparable
+LTI-Mindtree,2023,2026,33183,42307.6,15.4,LTIMindtree FY23 and FY26 consolidated revenue; combined entity used as proxy for target
+PVR-INOX,2020,2026,5329.0,6646.2,,PVR FY20 3414.4 + INOX FY20 1914.6 vs PVR INOX FY26 consolidated; combined entity used as proxy
