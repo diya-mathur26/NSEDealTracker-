@@ -1,0 +1,5 @@
+company,fy23_pct,q1fy27_pct,change_bps,source,peer_median_bps,ltim_relative_bps,promise_bps,peer_adjusted_shortfall_bps
+TCS,24.1,24.0,-10,TCS FY23 release; Q1 FY27 company results,-10.0,-94.0,200,294.0
+Infosys,21.0,21.1,10,Infosys FY23 release; Q1 FY27 company results,-10.0,-94.0,200,294.0
+HCLTech,18.2,16.9,-130,Q4 FY23 sector dashboard (EBIT/revenue); Q1 FY27 results,-10.0,-94.0,200,294.0
+LTIMindtree,,15.5,-104,EBITDA (your earlier check) basis,-10.0,-94.0,200,294.0
