@@ -38,7 +38,7 @@ verdict depends on my own assumptions or on figures that could not be verified.
 | Deal | Price test | Delivery test | Confidence |
 |---|---|---|---|
 | LTI / Mindtree | Fair between the two shareholder groups (-0.6%); price needed 31%† growth against 14.5% history | Behind so far: margin fell while 200 bps was promised | Medium |
-| PVR / INOX | Only clear premium (+16.7%); implied growth well above history; base-year timing unresolved | Not checked | Low |
+| PVR / INOX | Only clear premium (+16.7%); needed full recovery and margins well above INOX's own (52-66% growth) | Not checked | Low |
 | Zomato / Blinkit | Aggressive bet: 66% implied growth against one year of 18% | Closed on time; break-even about six months late | Low |
 | Sun Pharma / Ranbaxy | Needed a margin turnaround (about 3% to 18%) | Synergy claim unconfirmed | Low |
 | HDFC / HDFC Bank | Market-priced (+3.2%); price-to-book still to do | Timing met; no synergy figure to test | Low (price), Medium (timing) |
@@ -97,11 +97,14 @@ higher margin.
 - INOX had negative EBITDA in FY22 (Rs -87 cr before lease accounting), a net loss of Rs 239 cr and almost no
   debt. EV/revenue is the only usable multiple: about 9.8x on FY22 revenue (Rs 684 cr) and about 3.5x on pre-Covid
   FY20 revenue (Rs 1,915 cr).
-- The reverse DCF starts from FY20 revenue to avoid the Covid trough. At target margins of 10%, 14% and 18% it
-  needs about 84%, 38% and 26% annual growth†. INOX grew about 13%† a year over FY16-FY20.
-- **Timing caveat:** the EV is the March 2022 price, but the model's clock starts in FY20. Two Covid years sit
-  inside that gap and are not modelled, so these growth rates overstate what the price needed. A version starting
-  from FY22 has not yet been reconciled with the model.
+- Starting the reverse DCF at the price date (FY22 revenue), the price needed about 66% annual revenue growth at a
+  14% target margin and about 52% at 18%. At the roughly 10% pre-Covid margin used in the model, no plausible
+  growth justifies the price (about 125% a year). Part of that growth is recovery from the Covid trough.
+- At an 18% margin the price needed FY27 revenue of about Rs 5,500 cr, about 2.9x FY20 and about 1.2x where INOX's
+  pre-Covid 13% growth would have taken it. At a 14% margin it needed about Rs 8,700 cr, about 1.9x that trend.
+- An earlier version of the model that started from FY20 gave 26% to 84%, but its clock began two years before the
+  price date, so the FY22-based figures are used here. The assumed FY22 start margin changes the answer by only 1
+  to 2 points.
 - The combined company grew about 3.7%† a year from FY20 to FY26, a window that includes Covid.
 
 **Delivery test**
@@ -110,11 +113,12 @@ higher margin.
 - The per-share loss was about Rs 77 smaller after the merger. A percentage EPS change is not meaningful because
   the company made a loss both before and after.
 
-**Verdict:** the price paid the only real premium of the six, for a loss-making target, and required a recovery
-well beyond INOX's record. How large that recovery was cannot be stated precisely until the base-year timing is
-fixed. Delivery is unchecked.
+**Verdict:** the price paid the only real premium of the six, for a loss-making target. It only works if INOX
+recovered fully and earned margins well above its own pre-Covid record. The price therefore depended on merger
+synergies, which makes the unchecked delivery test the key unknown. Delivery is unchecked.
 
-**Confidence: low.** **Would change this:** a model started from FY22, INOX's FY19-FY20 margin, and the later
+**Confidence: low.** The model's pre-Covid margin (10%) and the FY22 start margin are approximations, and the
+delivery evidence has not been collected. **Would change this:** INOX's actual FY19-FY20 margin and the later
 breakeven occupancy figures.
 
 ---
@@ -256,10 +260,10 @@ price is derived because the stock is delisted. **Would change this:** the full 
    to +7.3%, as expected when a swap ratio is set near market. Only PVR-INOX paid a clear premium (+16.7%).
 3. **In all four deals with a reverse DCF, the price needed faster growth than the target's own record:** Sun
    Pharma about 11% against 7.4%, LTI-Mindtree about 31%† against 14.5%, Zomato about 66% against one year of 18%,
-   and PVR-INOX about 38%† against 13%†, with the base-year caveat above.
+   and PVR-INOX about 52 to 66% from the FY22 base against 13%†.
 4. **Where outcomes can be proxied, they fell short.** The combined LTI-Mindtree grew about 8.4%† against 31%
-   implied, and the combined PVR-INOX grew about 3.7%† against 38%† implied, though that window includes Covid.
-   These are proxies for different scopes, not like-for-like tests.
+   implied, and the combined PVR-INOX grew about 3.7%† against 52 to 66% implied from the FY22 base, though that
+   window includes Covid. These are proxies for different scopes, not like-for-like tests.
 5. **Six deals are too few to generalise.**
 
 ---
@@ -277,7 +281,8 @@ price is derived because the stock is delisted. **Would change this:** the full 
 | Close dates: PVR-INOX, Adani | Confirmed from the exchange filing and the company announcement; `post_close_dates.csv` needs correcting |
 | Close date: Sun Pharma | 24 vs 25 March 2015, one day apart |
 | Reverse DCF outputs | From `reverse_dcf.py`; WACC from `final_wacc.py`; target margins, exit growth and horizon are my assumptions |
-| PVR-INOX base revenue (Rs 1,915 cr) | INOX FY20 revenue from operations; the EV is March 2022, so the two-year gap is unmodelled |
+| PVR-INOX growth figures | Rerun from the FY22 base (the price date) with the model's parameters; the FY22 start margin is approximate but changes the answer by only 1 to 2 points |
+| INOX FY20 EBIT margin (10%) | Taken from `reverse_dcf.py`; confirm against INOX's FY20 annual report |
 | Peer margins (TCS, Infosys, HCLTech) | Company results; LTIM is EBITDA while peers are EBIT |
 | Figures marked † | From project outputs; trace to `cache/` before publication |
 | Mindtree FY19 revenue | Derived from reported FY20 revenue and growth |
@@ -286,9 +291,9 @@ price is derived because the stock is delisted. **Would change this:** the full 
 
 ## Open items
 
-1. Fix the PVR-INOX base-year timing and rerun with your model's `s2c`.
-2. Correct `post_close_dates.csv`, rerun `post_close_tracker.py`, and check whether "12 of 18" still holds.
-3. Rerun `verify_inputs.py` with `LTM.NS` to verify the LTI price.
+1. Correct `post_close_dates.csv`, rerun `post_close_tracker.py`, and check whether "12 of 18" still holds.
+2. Rerun `verify_inputs.py` with `LTM.NS` to verify the LTI price.
+3. Confirm INOX's FY20 EBIT margin against its annual report.
 4. Add Ambuja's net debt and ACC's minority interest, then run the Adani price test.
 5. Add HDFC's price-to-book comparison.
 6. Read the full Sun Pharma May 2017 transcript.

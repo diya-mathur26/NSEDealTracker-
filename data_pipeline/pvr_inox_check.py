@@ -1,23 +1,17 @@
 import numpy as np
 
-TAX = 0.2517
-TG = 0.05
-YEARS = 10
-RAMP = 5
+# Parameters copied from reverse_dcf.py (PVR-INOX entry)
+TAX, TG, YEARS, RAMP = 0.2517, 0.05, 10, 5
+G_MIN, G_MAX, G_STEP = -0.05, 1.50, 0.005
+WACC, S2C = 0.118, 1.5
+EV = 6686.0                      # equity paid for INOX (net debt about zero), March 2022
 
-EV = 6686.0          # equity value paid for INOX, net debt about zero
-WACC = 0.118         # from your final_wacc.py output
-S2C = 0.8            # PLACEHOLDER: use the s2c in your reverse_dcf.py PVR-INOX entry
-MARGINS = (0.10, 0.14, 0.18)
-
-FY20_REV = 1914.6    # INOX FY20 revenue from operations (pre-Covid)
-PRE_COVID_G = 0.13   # INOX growth FY16-FY20 from your verdict
-TREND_FY27 = FY20_REV * (1 + PRE_COVID_G) ** 7   # FY20 to FY27 at the old trend
-
-CASES = {
-    "A: FY20 base (current reverse_dcf.py setup)": dict(rev0=1914.6, start_m=0.10),
-    "B: FY22 base (revenue at the price date, Covid-hit)": dict(rev0=683.9, start_m=-0.25),  # -25% is a placeholder
-}
+FY20_REV, FY20_MARGIN = 1914.6, 0.10
+FY22_REV = 683.9
+PRE_COVID_G = 0.13               # INOX growth FY16-FY20
+TREND_FY27 = FY20_REV * (1 + PRE_COVID_G) ** 7
+FY22_START_MARGINS = (-0.15, -0.25, -0.35)   # FY22 EBIT margin is approximate; shows sensitivity
+TARGET_MARGINS = (0.10, 0.14, 0.18)
 
 
 def ev_from_growth(g, rev0, start_m, target_m):
@@ -35,8 +29,8 @@ def ev_from_growth(g, rev0, start_m, target_m):
     return pv + fcff_t / (WACC - TG) / (1 + WACC) ** YEARS
 
 
-def implied_growth(rev0, start_m, target_m):
-    grid = np.arange(-0.05, 1.50, 0.005)
+def implied(rev0, start_m, target_m):
+    grid = np.arange(G_MIN, G_MAX + 1e-9, G_STEP)
     vals = [ev_from_growth(g, rev0, start_m, target_m) for g in grid]
     for i in range(1, len(grid)):
         lo, hi = vals[i - 1], vals[i]
@@ -45,17 +39,22 @@ def implied_growth(rev0, start_m, target_m):
     return None
 
 
-print(f"Price paid (EV): Rs {EV:,.0f} cr | WACC {WACC:.1%} | s2c {S2C}")
-print(f"INOX FY20 revenue: Rs {FY20_REV:,.0f} cr | FY27 if the 13% pre-Covid trend had continued: Rs {TREND_FY27:,.0f} cr\n")
+print(f"EV paid Rs {EV:,.0f} cr | WACC {WACC:.1%} | s2c {S2C}")
+print(f"FY20 revenue Rs {FY20_REV:,.0f} cr | FY27 at the old 13% trend: Rs {TREND_FY27:,.0f} cr\n")
 
-for label, c in CASES.items():
-    print(label)
-    for m in MARGINS:
-        g = implied_growth(c["rev0"], c["start_m"], m)
+print("A. FY20 base (matches reverse_dcf.py; clock starts two years before the price date)")
+for m in TARGET_MARGINS:
+    g = implied(FY20_REV, FY20_MARGIN, m)
+    print(f"   target margin {m:.0%}: " + ("no solution" if g is None else f"implied 5y CAGR {g:.1%}"))
+
+print("\nB. FY22 base (time-consistent: clock starts at the price date)")
+for s in FY22_START_MARGINS:
+    print(f"   FY22 start margin {s:.0%}")
+    for m in TARGET_MARGINS:
+        g = implied(FY22_REV, s, m)
         if g is None:
-            print(f"   target margin {m:.0%}: no growth rate in 0-150% reaches this EV")
+            print(f"      target {m:.0%}: no solution")
             continue
-        rev5 = c["rev0"] * (1 + g) ** 5
-        print(f"   target margin {m:.0%}: implied 5y CAGR {g:.1%} -> year-5 revenue Rs {rev5:,.0f} cr "
-              f"({rev5 / FY20_REV:.1f}x FY20, {rev5 / TREND_FY27:.1f}x the old-trend FY27)")
-    print()
+        r5 = FY22_REV * (1 + g) ** 5
+        print(f"      target {m:.0%}: CAGR {g:.1%} -> FY27 revenue Rs {r5:,.0f} cr "
+              f"({r5 / FY20_REV:.1f}x FY20, {r5 / TREND_FY27:.1f}x old-trend FY27)")
