@@ -92,3 +92,13 @@ Look-ahead: INOX and HDFC FY22 results were published after the announcement (2 
 
 Other open items: HDFC book value not entered; Adani EV excludes ACC minority interest; Mindtree FY22 EBITDA blank; Blinkit net debt, EBITDA and PAT not public; INOX 10% start margin is an approximation (Ind AS 116).
 
+## Verification of deal inputs (verify_inputs.py)
+
+Closing prices in deal_terms.csv were checked against Yahoo (NSE) history on the announcement-eve date.
+Matches: Sun Pharma 571.80 (file 571.90), Zomato 70.50 (70.35), PVR 1,821.65 (1,826.70), Ambuja 359.10 (358.80),
+HDFC Bank 1,506.0 after adjusting for the 2025 bonus (1,506.30). Ranbaxy, HDFC Ltd, INOX Leisure and Mindtree are
+delisted and could not be checked; their prices were derived from reported percentage moves.
+
+Close dates: PVR-INOX (6 Feb 2023, NSE/BSE filing) and Adani (16 Sep 2022, company announcement) were confirmed.
+post_close_dates.csv had 1 Feb 2023 and 1 Sep 2022 and was corrected.
+

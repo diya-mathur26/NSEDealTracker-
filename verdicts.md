@@ -1,132 +1,296 @@
 # Deal Team Verdicts
 
-**Questions:** (1) Was the price reasonable? (2) Did management deliver what it promised?
+Two questions for each of six flagship Indian M&A deals:
 
-**Method.** Price: a reverse DCF asks what revenue growth and margin the price needed, then compares that with the
-target's record. Delivery: each promise is logged in `cache/promise_table.csv` and scored as met, missed, not
-confirmed, not delivered so far, or not testable.
+1. **Price:** was the price paid reasonable?
+2. **Delivery:** did management deliver what it promised?
 
-**Limits that apply to every deal.** After a stock-swap merger the target is not reported separately, so post-deal
-growth uses the combined company as a proxy, on different windows. WACC and margin inputs are my assumptions.
-Several closing prices and close dates were derived or recalled and are listed in `methodology_notes.md`.
-"Confidence" means how well the evidence supports the verdict, not how likely the verdict is to be right.
+A dagger (†) marks a number taken from a project output that should be traced back to a file in `cache/` before
+publication. The evidence register at the end lists how well each key input was verified.
+
+---
+
+## How the verdicts were reached
+
+**Price test.** A reverse DCF asks what five-year revenue growth, at a given target margin, the price paid
+required (`reverse_dcf.py`). That is compared with the target's own growth before the deal (`price_test.py`). The
+premium over the last pre-announcement close is reported alongside. In an all-stock deal the premium measures
+relative value (a swap ratio is set close to market), while the reverse DCF measures absolute value, so they can
+point in different directions.
+
+**Delivery test.** Every promise is logged in `cache/promise_table.csv` with its deadline, the metric, the outcome
+and a status: *met*, *missed*, *not confirmed* (management's own claim), *not delivered so far* (window still
+open), *to check*, or *not testable* (no figure was given). Timing promises are checked against close dates.
+
+**Confidence.** High means checked against a primary source. Medium means secondary sources agree. Low means the
+verdict depends on my own assumptions or on figures that could not be verified.
+
+**Limits that apply throughout.**
+- After a stock-swap merger the target is not reported separately, so post-deal growth uses the combined company as
+  a proxy, over different windows.
+- WACC, target margins, the exit growth rate and the five-year horizon are assumptions.
+- Six deals are too few to generalise from.
+
+---
 
 ## Summary
 
-| Deal | Price | Delivery | Confidence |
+| Deal | Price test | Delivery test | Confidence |
 |---|---|---|---|
-| LTI / Mindtree | Fair to minority holders; absolute value unproven | Behind peers on margin so far | Medium |
-| PVR / INOX | Unproven; needed recovery beyond history | Not checked | Low |
-| Zomato / Blinkit | Aggressive bet at the time | Closed on time; break-even about 6 months late | Low |
-| Sun Pharma / Ranbaxy | Needed a margin turnaround | Claim unconfirmed | Low |
-| HDFC / HDFC Bank | Market-priced; not independently tested | Timing met; no synergy figure | Low (price), Medium (timing) |
-| Adani / Ambuja & ACC | Not tested | Timing met; no synergy figure | Very low |
+| LTI / Mindtree | Fair between the two shareholder groups (-0.6%); price needed 31%† growth against 14.5% history | Behind so far: margin fell while 200 bps was promised | Medium |
+| PVR / INOX | Only clear premium (+16.7%); implied growth well above history; base-year timing unresolved | Not checked | Low |
+| Zomato / Blinkit | Aggressive bet: 66% implied growth against one year of 18% | Closed on time; break-even about six months late | Low |
+| Sun Pharma / Ranbaxy | Needed a margin turnaround (about 3% to 18%) | Synergy claim unconfirmed | Low |
+| HDFC / HDFC Bank | Market-priced (+3.2%); price-to-book still to do | Timing met; no synergy figure to test | Low (price), Medium (timing) |
+| Adani / Ambuja & ACC | Not tested (EV inputs missing); 27.5x trailing earnings | Timing met; no synergy figure to test | Very low |
 
-## 1. LTI / Mindtree (May 2022, all-stock merger)
+---
 
-**Price: fair between the two companies' shareholders; absolute value unproven.**
-- L&T controlled both companies, so this was an intra-group swap. The ratio valued Mindtree about 0.6% below its
-  last close, which is the fairness test for minority holders.
-- The absolute test is harder. The price implied about 31% annual revenue growth at a 19% EBIT margin (WACC
-  13.8%), falling to about 23% at an 11.5% WACC. Mindtree grew about 14.5% a year over FY19-FY22.
-- The combined company grew about 8.4% a year over FY23-FY26. That is a different base year, a different scope
-  (LTI is the larger half) and a shorter window, so it indicates direction, not a precise shortfall.
+## 1. LTI / Mindtree
 
-**Delivery: behind so far.**
-- Promised: 200 bps of margin synergy over 3-4 years; the window closes on 14 November 2026.
-- EBIT margin was 16.2% in FY23 and 15.4% in FY26 (15.5% in Q1 FY27), a fall of about 70-80 bps.
-- Over a similar period TCS and Infosys held their operating margins (-10 and +10 bps) and HCLTech fell 130 bps,
-  so the sector slowdown does not explain the whole gap. Against a promised +200 bps, the peer-adjusted
-  shortfall is roughly 2.5 to 3 percentage points.
+| | |
+|---|---|
+| Announced | 6 May 2022 |
+| Structure | All-stock merger, 73 LTI shares per 100 Mindtree shares |
+| Price paid | Rs 3,353 per Mindtree share; equity Rs 55,223 cr; EV Rs 51,622 cr (Mindtree held net cash of about Rs 3,601 cr) |
+| Premium | -0.6% against Mindtree's last close |
+| Closed | 14 November 2022 |
 
-**Confidence: medium.** FY23 may already be a combined-basis year, so the true pre-merger baseline could be higher.
-The peer set is three companies. Recheck after the Q2 FY27 results.
+**Price test**
+- L&T controlled both companies, so this was an intra-group swap, not an arm's-length bid. The ratio valued
+  Mindtree slightly below its market price, which is the fairness test for minority shareholders.
+- The absolute test is harder. At a 19% EBIT margin and a 13.8% WACC the price implied about 31% annual revenue
+  growth (34.2% at a 17% margin, 28.5% at 21%). At an 11.5% WACC it falls to about 23%†. Mindtree grew about 14.5%
+  a year over FY19-FY22, using a FY19 figure derived from reported FY20 growth.
+- The combined company grew about 8.4%† a year over FY23-FY26. That uses a different base year, a different
+  scope (LTI is the larger half) and a shorter window than the implied figure, so it shows direction only.
 
-## 2. PVR / INOX (March 2022, all-stock)
+**Delivery test**
+- Promised: 200 bps of margin synergy over three to four years. The window closes on **14 November 2026**.
+- EBIT margin was 16.2%† in FY23 and 15.4%† in FY26 (15.5% in Q1 FY27). EBITDA margin is about 104 bps below the
+  FY23 baseline.
+- Peers over a similar window: TCS 24.1% to 24.0% (-10 bps), Infosys 21.0% to 21.1% (+10 bps), HCLTech 18.2% to
+  16.9% (-130 bps). The peer median is -10 bps, so the sector slowdown does not explain the whole fall.
+- Against a promised +200 bps, the peer-adjusted shortfall is roughly 2.6 to 2.9 percentage points.
 
-**Price: unproven.**
-- The premium over INOX's last close was about 16.7%, the only clear premium among the six deals.
-- The price implied about 38% annual revenue growth at a 14% margin, and about 26% even at an 18% margin. INOX grew
-  about 13% a year over FY16-FY20.
-- The combined company grew about 3.7% a year from FY20 to FY26, but that window includes Covid.
-- INOX had negative EBITDA and almost no debt, so EV/revenue (about 9.8x) is the only usable multiple.
+**Verdict:** the price was fair between L&T's two subsidiaries but unsupported by Mindtree's own growth record. The
+margin promise is behind so far.
 
-**Delivery: not checked.** The Rs 225 cr EBITDA synergy comes from a broker note, not management. Management
-pointed to breakeven occupancy falling from about 22% to about 20-20.5%, which has not been followed up. The
-per-share loss was about Rs 77 smaller after the merger.
+**Confidence: medium.** FY23 may already be a combined-basis year, so the true pre-merger baseline could be higher
+and the shortfall larger. The peer set is three companies, and the LTIM figure mixes EBITDA and EBIT definitions.
+**Would change this:** the Q2 FY27 results due by 14 November 2026, or a combined FY22 baseline showing a
+higher margin.
 
-**Confidence: low.** The base revenue in the reverse DCF (Rs 1,915 cr) differs from the deal table (Rs 684 cr)
-and its source year is unresolved. The standalone DCF excludes merger synergies and leases.
+---
 
-## 3. Zomato / Blinkit (June 2022, all-stock, Rs 4,447 cr for 91.6%)
+## 2. PVR / INOX
 
-**Price: an aggressive bet at the time.**
-- The implied 100% value was about Rs 4,855 cr. The price implied about 66% annual revenue growth at a 12%
-  margin, from an annualised May 2022 base of Rs 696 cr. Blinkit's only prior record was one year of 18% growth.
-- Whether the bet paid off cannot be measured by revenue growth, because Blinkit's reported revenue changed basis
-  with the move to an inventory model. It now earns positive adjusted EBITDA, which is a hindsight observation,
-  not a test of the price.
+| | |
+|---|---|
+| Announced | 27 March 2022 |
+| Structure | All-stock, 3 PVR shares per 10 INOX shares |
+| Price paid | Rs 548 per INOX share; equity about Rs 6,686 cr (reported as Rs 66.9 bn) |
+| Premium | +16.7% against INOX's last close, the only clear premium among the six |
+| Closed | 6 February 2023 (scheme effective on filing with the Registrar; appointed date 1 January 2023) |
 
-**Delivery: closed on time; break-even about six months late.**
-- Closing came on 10 August 2022, inside my reading of "early August".
-- Management's guess of adjusted EBITDA break-even within three years was missed. The first positive quarter was
-  Q3 FY26 (Rs 4 cr), then Rs 37 cr in Q4 FY26 and Rs 102 cr in Q1 FY27. This is an unaudited, company-defined
-  measure, and one source dates it earlier.
+**Price test**
+- INOX had negative EBITDA in FY22 (Rs -87 cr before lease accounting), a net loss of Rs 239 cr and almost no
+  debt. EV/revenue is the only usable multiple: about 9.8x on FY22 revenue (Rs 684 cr) and about 3.5x on pre-Covid
+  FY20 revenue (Rs 1,915 cr).
+- The reverse DCF starts from FY20 revenue to avoid the Covid trough. At target margins of 10%, 14% and 18% it
+  needs about 84%, 38% and 26% annual growth†. INOX grew about 13%† a year over FY16-FY20.
+- **Timing caveat:** the EV is the March 2022 price, but the model's clock starts in FY20. Two Covid years sit
+  inside that gap and are not modelled, so these growth rates overstate what the price needed. A version starting
+  from FY22 has not yet been reconciled with the model.
+- The combined company grew about 3.7%† a year from FY20 to FY26, a window that includes Covid.
 
-**Confidence: low.** EV is proxied by equity value (net debt unknown), and the break-even quarter needs
-confirming in Eternal's own shareholder letter.
+**Delivery test**
+- The Rs 225 cr EBITDA synergy over 12 to 24 months comes from a broker note, not management. Management pointed to
+  breakeven occupancy falling from about 22% to about 20-20.5% on the Q4 FY23 call. Neither has been followed up.
+- The per-share loss was about Rs 77 smaller after the merger. A percentage EPS change is not meaningful because
+  the company made a loss both before and after.
 
-## 4. Sun Pharma / Ranbaxy (April 2014, all-stock)
+**Verdict:** the price paid the only real premium of the six, for a loss-making target, and required a recovery
+well beyond INOX's record. How large that recovery was cannot be stated precisely until the base-year timing is
+fixed. Delivery is unchecked.
 
-**Price: needed a margin turnaround.**
-- The swap valued Ranbaxy about 0.4% below its last close. The headline 18% premium was against the 30-day
-  average, so the stock had already run up.
-- The price implied about 11% annual revenue growth (against 7.4% history) and a margin rising from about 3% to
-  18%. EV/EBITDA of about 29x on depressed CY2013 earnings says little.
-- EPS accretion was +24.4%, which depends on the EPS inputs being independently sourced.
+**Confidence: low.** **Would change this:** a model started from FY22, INOX's FY19-FY20 margin, and the later
+breakeven occupancy figures.
 
-**Delivery: claim unconfirmed.**
-- The synergy target was raised from US$250m to US$300m. Management claimed about two-thirds delivered in May
-  2017 and did not confirm it at the FY18 deadline call when asked. The figure is management's own claim and
-  cannot be checked independently.
+---
 
-**Confidence: low.** The two-thirds claim was seen in a search extract, not the full transcript. Both closing
-prices are derived from reported percentage moves.
+## 3. Zomato / Blinkit
 
-## 5. HDFC Ltd / HDFC Bank (April 2022, all-stock)
+| | |
+|---|---|
+| Announced | 24 June 2022 (after market hours) |
+| Structure | All-stock; Rs 4,447 cr for the 91.6% Zomato did not own, at Rs 70.76 per Zomato share |
+| Implied 100% value | About Rs 4,855 cr |
+| Premium | Not applicable (private target) |
+| Closed | 10 August 2022 |
 
-**Price: market-priced; not independently tested.**
-- The swap valued HDFC Ltd about 3% above its last close. EPS accretion was +16.8%.
-- An EV-based DCF does not suit a lender. A price-to-book comparison is still to be done.
+**Price test**
+- At a 12% margin and a 15.2% WACC the price implied about 66% annual revenue growth (94% at 8%, 53% at 16%).
+  The base is an annualised May 2022 run rate of about Rs 696 cr. Blinkit's only record was one year of 18% growth
+  (FY21 Rs 200 cr to FY22 Rs 236 cr).
+- Net debt was not found, so EV is proxied by equity value.
+- Whether the bet paid off cannot be measured by revenue, because Blinkit's reported revenue changed basis when it
+  moved to an inventory model. It now earns positive adjusted EBITDA, but that is a hindsight observation, not a
+  test of the price.
 
-**Delivery: timing met; synergies not testable.** Completion within 15-18 months was promised and happened in
-about 15 months (close date to be verified). Revenue, efficiency and underwriting synergies were claimed with no
-figure.
+**Delivery test**
+- Closing came on 10 August 2022, inside my reading of "early August" (15 August).
+- Management called adjusted EBITDA break-even within three years an educated guess, not guidance. The deadline was
+  24 June 2025. The first positive quarter was Q3 FY26 (Rs 4 cr), then Rs 37 cr in Q4 FY26 and Rs 102 cr in
+  Q1 FY27. That is about six months late. The measure is company-defined and unaudited, and one source dates it
+  earlier.
 
-**Confidence: low on price, medium on timing.**
+**Verdict:** an aggressive bet at the time. Delivery was on schedule for closing and late for profitability.
 
-## 6. Adani / Ambuja & ACC (May 2022, cash, Rs 385 per Ambuja share)
+**Confidence: low.** **Would change this:** Blinkit's net debt, and confirmation of the break-even quarter in
+Eternal's own shareholder letter.
 
-**Price: not tested.**
-- The offer was about 7.3% above the last close, and about 4% above the price when the deal was first reported
-  in April, so the market had partly priced it in.
-- EV needs Ambuja's net debt and ACC's minority interest, so no multiple or reverse DCF is reported.
+---
 
-**Delivery: timing met; synergies not testable.** The deal closed in September 2022, inside the promised second
-half of calendar 2022 (date to be verified). No deal synergy figure was given. The Rs 500 per tonne cost target
-is not a deal synergy. The one promoter signal in the study is Adani raising its Ambuja stake to 70.3% in
-April 2024.
+## 4. Sun Pharma / Ranbaxy
 
-**Confidence: very low.**
+| | |
+|---|---|
+| Announced | 6 April 2014 (a Sunday) |
+| Structure | All-stock, 0.8 Sun share per Ranbaxy share, about US$3.2 bn of equity |
+| Price paid | Rs 457.5 per share; equity about Rs 19,400 cr; EV about Rs 24,100 cr |
+| Premium | -0.4% against the 4 April close; the headline 18% was against the 30-day VWAP (24.3% against 60 days) |
+| Closed | 24 March 2015 (company filing; the partner announced it on the 25th) |
 
-## Cross-deal findings
+**Price test**
+- The headline premium came entirely from a rise in Ranbaxy's price before the announcement.
+- At a 10.6% WACC the price implied about 11% annual revenue growth at an 18% margin (21% at 14%, 5% at 22%). The
+  start margin was about 3%, so the price assumed a turnaround, not just growth. Ranbaxy had grown about 7.4% a
+  year over CY2010-CY2013, skipping the exclusivity-driven CY2012 peak.
+- EV/revenue was 2.3x, in line with the companies' own 2.2x. EV/EBITDA of about 29x is distorted by depressed
+  CY2013 earnings.
+- EPS accretion was +24.4%, which depends on independently sourced EPS inputs.
 
-1. **Few promises could be tested.** Four of seven synergy promises had no figure to check, so most synergy
-   claims cannot be held to account.
-2. **Where a promise could be tested, results were mixed.** Three timing promises were met, Blinkit's break-even
-   was about six months late, Sun Pharma's claim is unconfirmed, and LTI-Mindtree is behind peers on margin.
-3. **Premiums were small in stock swaps.** For the five deals with a market price, the premium over the last close
-   ranged from about -0.6% to +7.3%, as expected when a swap ratio is set near market. Only PVR-INOX paid a clear
-   premium (+16.7%).
-4. **Growth fell short of what the price implied in the two deals where it could be tested** (LTI-Mindtree and
-   PVR-INOX). PVR-INOX's window includes Covid. Six deals are too few to generalise.
+**Delivery test**
+- The synergy target was US$250 m by the third year after closing, raised to US$300 m by FY18.
+- Management claimed about two-thirds delivered at the May 2017 call. At the FY18 deadline call, an analyst asked
+  directly and management did not confirm the target. The delivered figure is management's own claim and cannot be
+  checked independently.
+
+**Verdict:** the price was set at market but needed a large margin recovery. Delivery is unconfirmed.
+
+**Confidence: low.** The "two-thirds" claim was seen in a search extract, not the full transcript, and Ranbaxy's
+price is derived because the stock is delisted. **Would change this:** the full May 2017 transcript.
+
+---
+
+## 5. HDFC Ltd / HDFC Bank
+
+| | |
+|---|---|
+| Announced | 4 April 2022 |
+| Structure | All-stock, 42 HDFC Bank shares per 25 HDFC Ltd shares |
+| Price paid | Rs 2,530.6 per HDFC Ltd share; equity about Rs 458,000 cr |
+| Premium | +3.2% against HDFC Ltd's last close |
+| Closed | 1 July 2023 |
+
+**Price test**
+- Market-priced: the swap ratio valued HDFC Ltd slightly above its last close.
+- An EV-based reverse DCF is not valid for a lender, so none is reported. A price-to-book comparison is still to be
+  done.
+- EPS accretion was +16.8%.
+- The earlier dividend model gave -30% against today's market price. That compares with a later price, not the
+  price paid, so it is not used for this verdict.
+
+**Delivery test**
+- Completion within 15 to 18 months was promised, with a deadline of 4 October 2023. It closed about 15 months
+  after announcement, so the promise was **met**.
+- Revenue, operating-efficiency and underwriting synergies were claimed with no figure, so they are **not
+  testable**.
+
+**Verdict:** market-priced, with the promised timeline met. Nothing else can be tested yet.
+
+**Confidence: low on price, medium on timing.** **Would change this:** the price-to-book comparison.
+
+---
+
+## 6. Adani / Ambuja & ACC
+
+| | |
+|---|---|
+| Announced | 15 May 2022 (a Sunday) |
+| Structure | Cash: Rs 385 per Ambuja share (Rs 2,300 per ACC share), plus open offers |
+| Value | Equity Rs 76,449 cr on a 100% basis; headline US$10.5 bn including open offers, completed at about US$6.4-6.5 bn because few shares were tendered |
+| Premium | +7.3% against Ambuja's 13 May close, and about 4% above the price when the deal was first reported in April |
+| Closed | 16 September 2022 |
+
+**Price test: not tested.**
+- EV needs Ambuja's net debt and ACC's minority interest. Consolidated EBITDA includes 100% of ACC, so an EV
+  without the minority interest would be understated.
+- One figure is available without them: the offer price was about 27.5x Ambuja's CY2021 attributable earnings
+  (Rs 2,780 cr).
+- Because the deal was first reported in April, the market may already have priced part of it before 13 May.
+
+**Delivery test**
+- Closing was promised for the second half of calendar 2022 and happened on 16 September, so the promise was
+  **met**.
+- No deal synergy figure was given. The Rs 500 per tonne cost target found in the claims is not a deal synergy, so
+  it was not tested.
+- The one promoter signal in the study is Adani raising its Ambuja stake to 70.3% in April 2024.
+
+**Verdict:** no price verdict is possible yet. The only testable promise, timing, was met.
+
+**Confidence: very low.** **Would change this:** Ambuja's net debt (you already have the corrected figure in
+`cost_of_debt.py`) and ACC's minority interest.
+
+---
+
+## What the six deals show together
+
+1. **Few promises could be fully tested.** Nine promises were logged: three on timing, six on synergies or
+   performance. All three timing promises were met. Of the six synergy or performance promises, two had no figure
+   to check (HDFC, Adani), one is management's own claim (Sun Pharma), and one has not been followed up
+   (PVR-INOX). Only two had a testable outcome, and neither was a clear success: Blinkit's break-even was about
+   six months late, and LTI-Mindtree is behind peers on margin.
+2. **Premiums were small in stock swaps.** For the five deals with a market price, the premium ranged from -0.6%
+   to +7.3%, as expected when a swap ratio is set near market. Only PVR-INOX paid a clear premium (+16.7%).
+3. **In all four deals with a reverse DCF, the price needed faster growth than the target's own record:** Sun
+   Pharma about 11% against 7.4%, LTI-Mindtree about 31%† against 14.5%, Zomato about 66% against one year of 18%,
+   and PVR-INOX about 38%† against 13%†, with the base-year caveat above.
+4. **Where outcomes can be proxied, they fell short.** The combined LTI-Mindtree grew about 8.4%† against 31%
+   implied, and the combined PVR-INOX grew about 3.7%† against 38%† implied, though that window includes Covid.
+   These are proxies for different scopes, not like-for-like tests.
+5. **Six deals are too few to generalise.**
+
+---
+
+## Evidence register
+
+| Input | Status |
+|---|---|
+| Sun Pharma 4 Apr 2014 close (571.9) | Verified against Yahoo (571.80) |
+| Zomato, PVR, Ambuja closes | Verified against Yahoo (within 0.3%) |
+| HDFC Bank 1 Apr 2022 close (1,506.30) | Verified after adjusting for the 2025 bonus |
+| Ranbaxy, HDFC Ltd, INOX, Mindtree prices | Delisted; derived from reported percentage moves or press, not independently checked |
+| LTI close (4,593.10) | Not yet verified; ticker is now `LTM.NS` |
+| Close dates: HDFC, Zomato, LTI | Agree across `deal_terms.csv` and `post_close_dates.csv` |
+| Close dates: PVR-INOX, Adani | Confirmed from the exchange filing and the company announcement; `post_close_dates.csv` needs correcting |
+| Close date: Sun Pharma | 24 vs 25 March 2015, one day apart |
+| Reverse DCF outputs | From `reverse_dcf.py`; WACC from `final_wacc.py`; target margins, exit growth and horizon are my assumptions |
+| PVR-INOX base revenue (Rs 1,915 cr) | INOX FY20 revenue from operations; the EV is March 2022, so the two-year gap is unmodelled |
+| Peer margins (TCS, Infosys, HCLTech) | Company results; LTIM is EBITDA while peers are EBIT |
+| Figures marked † | From project outputs; trace to `cache/` before publication |
+| Mindtree FY19 revenue | Derived from reported FY20 revenue and growth |
+| Sun Pharma "two-thirds" claim | Seen in a search extract, full transcript not read |
+| Blinkit break-even quarter | Two sources agree on Q3 FY26; one blog says earlier; check Eternal's own letter |
+
+## Open items
+
+1. Fix the PVR-INOX base-year timing and rerun with your model's `s2c`.
+2. Correct `post_close_dates.csv`, rerun `post_close_tracker.py`, and check whether "12 of 18" still holds.
+3. Rerun `verify_inputs.py` with `LTM.NS` to verify the LTI price.
+4. Add Ambuja's net debt and ACC's minority interest, then run the Adani price test.
+5. Add HDFC's price-to-book comparison.
+6. Read the full Sun Pharma May 2017 transcript.
+7. Confirm Blinkit's first positive quarter in Eternal's own letter.
+8. Recheck LTI-Mindtree after the Q2 FY27 results, due by 14 November 2026.
