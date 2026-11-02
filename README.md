@@ -34,21 +34,20 @@ Per-deal verdicts, with the evidence and a confidence rating for each, are in [v
 | 4 | Accretion/dilution | Done for 3 deals, 3 documented gaps |
 | 5 | Post-close stock tracker | Done |
 | 6 | Claims versus delivered (claims page, promoter overlay, synergy table, Sun Pharma promise timeline) | Done |
-| 7 | Deal terms, reverse DCF, price test, promise table, peer check | Done |
+| 7 | Deal terms, reverse DCF, price test, promise table, peer check, input verification | Done |
 | 8 | Deal Team Verdicts | Draft done, see [verdicts.md](verdicts.md) |
 
-**Still to do:** HDFC price-to-book check, Adani net debt and ACC minority interest, final write-up (`WRITEUP.md`).
+**Still to do:** HDFC price-to-book check, Adani net debt and ACC minority interest, the full Sun Pharma May 2017 transcript, final write-up (`WRITEUP.md`).
 
 ---
 
 ## Key findings
 
-- **Few promises could be fully tested.** Of the six synergy and performance promises, two had no figure to check (HDFC, Adani), one rests on a broker note and is still to be checked (PVR-INOX), and one is management's own unverifiable claim (Sun Pharma). Three timing promises could be checked against close dates and were all met.
-- **Where a promise was testable, results were mixed.** Blinkit's break-even was about six months late. LTI-Mindtree is behind peers on margin with its promise window closing in November 2026.
+- **Few promises could be fully tested.** Nine promises were logged: three on timing (all met) and six on synergies or performance. Two had no figure to check (HDFC, Adani), one is management's own unverifiable claim (Sun Pharma), and one has not been followed up (PVR-INOX). Only two had a testable outcome: Blinkit's break-even was about six months late, and LTI-Mindtree is behind peers on margin with its promise window closing in November 2026.
 - **Premiums were small in stock swaps.** For the five deals with a market price, the premium over the last close ranged from about -0.6% to +7.3%. Only PVR-INOX paid a clear premium (+16.7%).
-- **Growth fell short of what the price implied** in the two deals where it could be tested (LTI-Mindtree and PVR-INOX). PVR-INOX's window includes Covid. Six deals are too few to generalise.
+- **In all four deals with a reverse DCF, the price needed faster growth than the target's own record:** Sun Pharma about 11% against 7.4%, LTI-Mindtree about 31% against 14.5%, Zomato about 66% against one year of 18%, and PVR-INOX about 52 to 66% from the FY22 base against 13%. Where the combined company can be used as a proxy (LTI-Mindtree, PVR-INOX), growth fell short, though PVR-INOX's window includes Covid. Six deals are too few to generalise.
 - **Accretion:** Sun Pharma +24.4% EPS, HDFC Bank +16.8%. PVR-INOX is loss-making, so only the per-share loss change (about Rs 77 smaller) is reported.
-- **Post-close stock performance:** 12 of 18 deals with usable price data trailed the Nifty 50 at 24 months. This is descriptive only: a sign test against a coin flip gives p of about 0.24, and the deals overlap in time and sector. JSW Steel / Bhushan Power is excluded because the Supreme Court voided its resolution plan in 2025, and Piramal / DHFL has no price data.
+- **Post-close stock performance:** 13 of the 18 deals with usable price data trailed the Nifty 50 at 24 months (5 of 6 flagship, 8 of 12 comp-set). This is descriptive only. A sign test against a coin flip gives p of about 0.10, the deals overlap in time and sector, and the result is sensitive to the start date: moving Adani's start by 15 days flipped it from outperforming to trailing. Returns are not beta-adjusted. JSW Steel / Bhushan Power is excluded because the Supreme Court voided its resolution plan in 2025, and Piramal / DHFL has no price data.
 - **Promoters:** HDFC Bank and Zomato have no promoter. For the stock-swap deals the before/after change is mostly merger mechanics. The one real signal is Adani raising its Ambuja stake to 70.3% in April 2024.
 
 ---
@@ -69,7 +68,7 @@ Short versions. The full verdicts, with evidence and confidence, are in [verdict
 - **Promoters:** Zomato has no promoter.
 
 ### 3. PVR / INOX
-- **Price:** a premium of about 16.7%, the only clear premium among the six. The implied growth is well above INOX's history, but the base revenue used needs resolving.
+- **Price:** a premium of about 16.7%, the only clear premium among the six. From the FY22 base (the price date) the price needed about 52 to 66% annual revenue growth, and no plausible growth at INOX's own pre-Covid margin, so it depended on full recovery and higher margins.
 - **Accretion:** the company made a loss both before (PVR alone) and after (the merged company), so a percentage change in EPS is not meaningful. The per-share loss change (about Rs 77 smaller) is reported instead.
 - **Delivery:** not yet checked.
 
@@ -116,8 +115,9 @@ Short versions. The full verdicts, with evidence and confidence, are in [verdict
 - Completed for three deals (Sun Pharma, HDFC Bank, PVR-INOX). The gaps for the remaining flagship deals are documented in `methodology_notes.md`.
 
 ### Phase 5: Post-close tracker
-- `post_close_tracker.py` (6 flagship deals) and `post_close_tracker_compset.py` (14 comp-set deals) compare each acquirer's share price against the Nifty 50 after closing, up to 24 months.
-- Close dates live in `post_close_dates.csv` and `post_close_dates_compset.csv`. Some comp-set dates are estimates.
+- `post_close_tracker.py` (6 flagship deals) and `post_close_tracker_compset.py` (13 comp-set deals; JSW Steel / Bhushan Power is excluded) compare each acquirer's share price against the Nifty 50 after closing, up to 24 months. Adani is tracked through Ambuja (the target), because the acquirer is unlisted.
+- Close dates live in `post_close_dates.csv` and `post_close_dates_compset.csv`. The flagship dates were checked against filings and corrected (PVR-INOX, Adani, Sun Pharma). Some comp-set dates are estimates.
+- Both scripts read their CSV by bare filename, so run them from inside `data_pipeline`.
 
 ### Phase 6: Claims versus delivered
 - **Indexing:** `rag_pipeline.py` reads the PDFs in `data_pipeline/rag_documents` and builds a search index with sentence-transformers.
@@ -132,6 +132,9 @@ Short versions. The full verdicts, with evidence and confidence, are in [verdict
 - **Price test:** `price_test.py` compares the implied growth with the target's growth before the deal.
 - **Promise table:** `promise_table.py` logs each promise with its deadline, outcome, evidence and status (met, missed, not confirmed, not delivered so far, to check, not testable) into `cache/promise_table.csv`. Timing promises are checked against the close dates in `deal_terms.csv`.
 - **Peer check:** `peer_check.py` compares LTI-Mindtree's margin change with TCS, Infosys and HCLTech over a similar window.
+- **Input checks:** `verify_inputs.py` checks the closing prices in `deal_terms.csv` against Yahoo history and compares the close dates across files. `fix_close_dates.py` applied the date corrections.
+- **PVR-INOX base year:** `reverse_dcf.py` starts from INOX's FY20 revenue to avoid the Covid trough, but the price is March 2022. `pvr_inox_check.py` reruns it from FY22, and those FY22-based figures are used in the verdict.
+- **Post-close count:** `count_trailing.py` counts deals trailing the Nifty at 24 months and runs the sign test.
 
 ---
 
@@ -173,7 +176,13 @@ Short versions. The full verdicts, with evidence and confidence, are in [verdict
 | `price_test.py` | Implied growth against the target's pre-deal growth |
 | `promise_table.py` | Promise log with deadline, outcome and status |
 | `peer_check.py` | LTI-Mindtree margin change against peers |
+| `verify_inputs.py` | Checks deal-terms prices and close dates against Yahoo and the tracker file |
+| `fix_close_dates.py` | Applies the corrected close dates to `post_close_dates.csv` |
+| `pvr_inox_check.py` | PVR-INOX reverse DCF from the FY22 base, with sensitivity |
+| `count_trailing.py` | Counts deals trailing the Nifty and runs the sign test |
 | `methodology_notes.md` | Every exclusion and override, documented |
+| `verdicts.md` | The six per-deal verdicts with evidence and confidence |
+| `WRITEUP.md` | Final write-up |
 | `wacc_calc.py` | Deprecated; do not use |
 
 ---
@@ -185,9 +194,9 @@ NSEDealTracker/
 ├── cache/                      # generated CSV outputs
 ├── data_pipeline/
 │   ├── rag_documents/          # source PDFs for claim extraction
-│   ├── methodology_notes.md
 │   ├── build_dataset.py
 │   ├── data_sources.py
+│   ├── yahoo_data.py
 │   ├── valuation_multiples.py
 │   ├── deal_premium.py
 │   ├── calculate_premiums.py
@@ -195,8 +204,10 @@ NSEDealTracker/
 │   ├── beta_calc.py
 │   ├── cost_of_debt.py
 │   ├── final_wacc.py
+│   ├── wacc_calc.py            # deprecated, do not use
 │   ├── dcf_*.py
 │   ├── hdfc_ddm.py
+│   ├── acquirer_pre_deal_eps.py
 │   ├── accretion_dilution.py
 │   ├── post_close_tracker.py
 │   ├── post_close_tracker_compset.py
@@ -211,12 +222,20 @@ NSEDealTracker/
 │   ├── price_test.py
 │   ├── promise_table.py
 │   ├── peer_check.py
+│   ├── verify_inputs.py
+│   ├── fix_close_dates.py
+│   ├── pvr_inox_check.py
+│   ├── count_trailing.py
 │   ├── promoter_shareholding.csv
 │   ├── flagship_premium_final.csv
 │   ├── deal_terms.csv
+│   ├── deal_dates.csv
+│   ├── post_close_dates.csv
+│   ├── post_close_dates_compset.csv
 │   └── manual_overrides.csv
 ├── tests/
 ├── claims_page.py
+├── methodology_notes.md
 ├── requirements.txt
 ├── run_all.ps1
 ├── verdicts.md
@@ -236,7 +255,7 @@ NSEDealTracker/
 
 ## How to run
 
-Run these from the NSEDealTracker folder.
+Run these from the NSEDealTracker folder, except the two post-close trackers (see Phase 5).
 
 **Phase 1 and 2: data, multiples and premiums**
 - `py data_pipeline/build_dataset.py` (writes `cache/deals_raw_data.csv`)
@@ -256,9 +275,9 @@ Run these from the NSEDealTracker folder.
 **Phase 4: accretion/dilution**
 - `py data_pipeline/accretion_dilution.py` (EPS figures are hand-sourced inside the script)
 
-**Phase 5: post-close tracker**
-- `py data_pipeline/post_close_tracker.py` (6 flagship deals)
-- `py data_pipeline/post_close_tracker_compset.py` (14 comp-set deals)
+**Phase 5: post-close tracker** (run from inside `data_pipeline`)
+- `py post_close_tracker.py` (6 flagship deals)
+- `py post_close_tracker_compset.py` (13 comp-set deals)
 
 **Phase 6: claims and promises**
 - `py data_pipeline/rag_pipeline.py` (reads the PDFs in `data_pipeline/rag_documents`, builds the search index)
@@ -273,6 +292,8 @@ Run these from the NSEDealTracker folder.
 - `py data_pipeline/reverse_dcf.py`, then `py data_pipeline/price_test.py`
 - `py data_pipeline/promise_table.py`
 - `py data_pipeline/peer_check.py`
+- `py data_pipeline/verify_inputs.py`, `py data_pipeline/pvr_inox_check.py`
+- `py data_pipeline/count_trailing.py` (after both trackers have run)
 
 ---
 
@@ -281,12 +302,12 @@ Run these from the NSEDealTracker folder.
 - Financial data comes mostly from yfinance. Wrong values were caught and fixed by hand (beta, Ambuja debt). Treat any number not cross-checked with caution.
 - HDFC Bank is valued by a dividend model, not a standard DCF, because bank cash flows do not separate cleanly. The reverse DCF skips it, and a price-to-book check is still to be done.
 - Delisted companies have no price history in yfinance, so some premiums come from press reports.
-- **Deal terms:** several closing prices are derived from reported percentage moves, and some close dates are recalled, not read from filings. Each is marked in the `notes` and `sources` columns of `deal_terms.csv`. INOX's and HDFC's FY22 figures were published after their announcements, so they are not strictly point-in-time.
-- **Reverse DCF:** the target-margin scenarios, the exit growth rate and the five-year horizon are assumptions, and the implied growth is sensitive to WACC (LTI-Mindtree falls from about 31% to about 23% at a lower WACC). Zomato's base is an annualised run rate and its EV is proxied by equity value. PVR-INOX's base revenue needs its source year resolved.
+- **Deal terms:** closing prices for Sun Pharma, HDFC Bank, Zomato, PVR, Ambuja and LTI were verified against Yahoo history. The four delisted companies (Ranbaxy, HDFC Ltd, INOX Leisure, Mindtree) could not be checked, so their prices are derived from reported percentage moves. Five of the six flagship close dates are confirmed from filings or agree across files, and Sun Pharma's is one day apart (24 vs 25 March 2015). INOX's and HDFC's FY22 figures were published after their announcements, so they are not strictly point-in-time. Each item is marked in the `notes` and `sources` columns of `deal_terms.csv`.
+- **Reverse DCF:** the target-margin scenarios, the exit growth rate and the five-year horizon are assumptions, and the implied growth is sensitive to WACC (LTI-Mindtree falls from about 31% to about 23% at a lower WACC). Zomato's base is an annualised run rate and its EV is proxied by equity value. PVR-INOX's main table starts from FY20 revenue and a 10% margin taken from the script, which should be confirmed against INOX's annual report. The FY22-based version is in `pvr_inox_check.py`.
 - **After a stock-swap merger the target is not reported separately,** so post-deal growth uses the combined company as a proxy, over different windows.
 - **Promise checks:** Sun Pharma's delivered synergy is management's own claim and cannot be checked independently, and the "two-thirds" figure was seen in a search extract, not the full transcript. Blinkit's break-even uses a company-defined, unaudited adjusted EBITDA, and one source dates it earlier than the quarter used.
 - **LTI-Mindtree:** the margin check starts at FY23, which may already be a combined-basis year. The peer comparison uses three companies and mixes EBITDA and EBIT, so the shortfall is an approximate size, not a precise one. The promise window closes on 14 November 2026.
 - Claim extraction uses a free language model. Every quote is checked word for word against the source text, but the confidence label measures how specific a claim is, not how good the source is.
 - Several claims rest on press write-ups, not company documents. The Adani cost figure is not a deal synergy.
-- The post-close sample is small (18 deals), so the "12 of 18 trailed the Nifty" result is descriptive, not statistically significant.
-- See `data_pipeline/methodology_notes.md` for each exclusion and override.
+- The post-close sample is small (18 deals), so the "13 of 18 trailed the Nifty" result is descriptive, not statistically significant (sign test p about 0.10). It uses the share-price return minus the Nifty return with no beta adjustment, and it is sensitive to the start date.
+- See [methodology_notes.md](methodology_notes.md) for each exclusion and override.

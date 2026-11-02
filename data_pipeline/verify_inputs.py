@@ -23,7 +23,7 @@ CHECKS = [
     ("PVR-INOX", "acquirer", "acquirer_price_announce", "2022-03-25", ["PVRINOX.NS", "PVR.NS"]),
     ("PVR-INOX", "target", "unaffected_price", "2022-03-25", ["INOXLEISUR.NS"]),
     ("Adani-Ambuja/ACC", "target", "unaffected_price", "2022-05-13", ["AMBUJACEM.NS"]),
-    ("LTI-Mindtree", "acquirer", "acquirer_price_announce", "2022-05-06", ["LTIM.NS"]),
+    ("LTI-Mindtree", "acquirer", "acquirer_price_announce", "2022-05-06", ["LTM.NS"]),
     ("LTI-Mindtree", "target", "unaffected_price", "2022-05-06", ["MINDTREE.NS"]),
 ]
 
