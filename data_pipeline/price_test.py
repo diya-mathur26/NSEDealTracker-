@@ -15,9 +15,8 @@ HIST = {
                                note="FY19 derived from FY20 Rs 7,764 cr / 1.106; verify"),
     "Zomato-Blinkit":     dict(base_label="FY22", base=236.3, past_label="FY21", past=200.0, years=1,
                                note="one year only; reverse DCF used a May 2022 run rate as base"),
-    "PVR-INOX":           dict(base_label="FY22", base=683.9, past_label="FY19", past=None, years=3,
-                               note="FILL INOX FY19 revenue; reverse DCF base 1,915 differs from deal_terms, check year"),
-}
+       "PVR-INOX":           dict(base_label="FY20", base=1914.6, past_label="FY16", past=1168.4, years=4,
+                               note="Net revenue basis (a gross series gives about 9.5%). Reverse DCF base is FY20; the FY22-based version is in pvr_inox_check.py"),}
 GAP_PP = 3  # arbitrary threshold for calling a gap "meaningful"
 
 rd = pd.read_csv(RDCF)

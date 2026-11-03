@@ -1,3 +1,5 @@
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))  # works from any folder
 import yfinance as yf
 import pandas as pd
 from datetime import datetime, timedelta

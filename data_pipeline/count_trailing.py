@@ -45,9 +45,9 @@ if not others:
 comp = pd.concat([pd.read_csv(p) for p in others], ignore_index=True)
 cc = rel24_col(comp)
 comp = comp.dropna(subset=[cc])
-comp = comp[~comp["deal"].str.contains("Bhushan|DHFL", case=False, na=False)]
+
 comp_trail = int((comp[cc] < 0).sum())
-print(f"Comp-set trailing (excluding Bhushan and DHFL): {comp_trail} of {len(comp)}")
+print(f"Comp-set trailing (Piramal/DHFL has no 24-month data): {comp_trail} of {len(comp)}")
 
 k, n = flag_trail + comp_trail, len(new) + len(comp)
 p = sign_test_p(k, n)

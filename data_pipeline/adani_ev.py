@@ -11,7 +11,7 @@ REV = float(r["target_revenue_cr"])          # CY2021 consolidated net sales
 EBITDA = float(r["target_ebitda_cr"])        # CY2021 consolidated EBITDA (includes 100% of ACC)
 PAT = float(r["target_pat_cr"])              # attributable to Ambuja holders
 
-ACC_SHARES_CR = 18.8        # approximate, check ACC's annual report
+ACC_SHARES_CR = 18.83        # approximate, check ACC's annual report
 ACC_OFFER = 2300.0          # Adani's offer price per ACC share
 ACC_MINORITY = 0.4995       # share of ACC not owned by Ambuja
 NET_DEBT = None             # FILL: Ambuja consolidated 31 Dec 2021 borrowings minus cash, bank balances and liquid

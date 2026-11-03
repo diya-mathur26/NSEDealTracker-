@@ -16,8 +16,8 @@ PEERS = {
 # LTIMindtree: your own earlier EBITDA check from synergy_realization.py.
 # If you can get FY23 EBIT margin, put it here and use the EBIT line instead (cleaner comparison).
 LTIM_CHANGE_BPS = -104          # EBITDA margin, FY23 baseline to Q1 FY27
-LTIM_FY23_EBIT = None           # FILL if available; Q1 FY27 EBIT margin is 15.5%
-LTIM_Q1FY27_EBIT = 15.5
+LTIM_FY23_EBIT = 16.2      # FILL if available; Q1 FY27 EBIT margin is 15.5%
+LTIM_Q1FY27_EBIT = 15.6
 
 rows = []
 for name, p in PEERS.items():
