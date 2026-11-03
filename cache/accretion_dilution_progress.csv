@@ -1,4 +1,7 @@
-deal,pre_deal_eps,post_deal_eps,eps_change,pct_change,status
-Sun Pharma-Ranbaxy,15.17,18.87,3.7,24.4,complete
-HDFC-HDFC Bank,68.6,80.14,11.54,16.8,complete
-PVR-INOX,-80.1,-3.26,76.84,,complete
+deal,basis,pre_year,post_year,pre_eps,post_eps,eps_change,pct_change,management_claim,reading
+Sun Pharma-Ranbaxy,Reported EPS,"FY14, Sun alone","FY15, merged",15.17,18.87,3.7,24.4,"Accretive to cash EPS in the first full year (direction only, no figure)","EPS change across the merger year, NOT accretion. FY14 profit was cut by a Rs 2,517 cr Protonix provision, which flatters the change."
+Sun Pharma-Ranbaxy,FY14 profit adjusted for the Protonix provision (company figure),"FY14 adjusted, Sun alone","FY15, merged",27.63,18.87,-8.76,-31.7,"Accretive to cash EPS in the first full year (direction only, no figure)","On the adjusted base EPS fell, but FY15 also carried one-offs and merger effects, so this is not clean either. The base year is distorted, so neither figure measures accretion."
+HDFC-HDFC Bank,Same-year: FY23 pro-forma vs HDFC Bank consolidated FY23,"FY23, HDFC Bank consolidated","FY23 pro-forma, merged",82.44,80.14,-2.3,-2.8,Not sourced,"Like-for-like: same year, merged vs bank alone. About neutral to slightly dilutive."
+HDFC-HDFC Bank,Same-year: FY23 pro-forma vs HDFC Bank standalone basic EPS FY23,"FY23, HDFC Bank standalone","FY23 pro-forma, merged",79.25,80.14,0.89,1.1,Not sourced,Like-for-like on a standalone baseline. About neutral to slightly accretive.
+HDFC-HDFC Bank,REFERENCE ONLY: FY22 EPS vs FY23 pro-forma (different years),"FY22, HDFC Bank","FY23 pro-forma, merged",68.6,80.14,11.54,16.8,Not sourced,Do NOT report as accretion. HDFC Bank's own standalone EPS rose from 66.80 to 79.25 over the same year with no merger.
+PVR-INOX,"Reported loss per share, FY22 vs FY24 (different years)","FY22, PVR standalone (Covid year)","FY24, merged (first full year)",-80.1,-3.26,76.84,,"Rs 225 cr EBITDA synergy over 12-24 months (broker note, not management)","Mostly recovery from Covid between FY22 and FY24, NOT accretion. Percentage change is not meaningful on a negative base."
