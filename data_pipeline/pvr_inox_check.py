@@ -6,12 +6,12 @@ G_MIN, G_MAX, G_STEP = -0.05, 1.50, 0.005
 WACC, S2C = 0.118, 1.5
 EV = 6686.0                      # equity paid for INOX (net debt about zero), March 2022
 
-FY20_REV, FY20_MARGIN = 1914.6, 0.10
+FY20_REV, FY20_MARGIN = 1914.6, 0.12
 FY22_REV = 683.9
 PRE_COVID_G = 0.13               # INOX growth FY16-FY20
 TREND_FY27 = FY20_REV * (1 + PRE_COVID_G) ** 7
 FY22_START_MARGINS = (-0.15, -0.25, -0.35)   # FY22 EBIT margin is approximate; shows sensitivity
-TARGET_MARGINS = (0.10, 0.14, 0.18)
+TARGET_MARGINS = (0.12, 0.14, 0.18)
 
 
 def ev_from_growth(g, rev0, start_m, target_m):

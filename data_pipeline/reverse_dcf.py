@@ -15,7 +15,7 @@ G_MIN, G_MAX, G_STEP = -0.05, 1.50, 0.005
 
 # FILL FROM INOX LEISURE FY20 ANNUAL REPORT (Rs cr)
 INOX_FY20_REV = 1914.6          # revenue from operations
-INOX_FY20_EBIT_MARGIN = 0.10  # e.g. 0.08 for 8%
+INOX_FY20_EBIT_MARGIN = 0.12  # e.g. 0.08 for 8%
 
 ASSUME = {
     "Sun Pharma-Ranbaxy": dict(wacc=0.1058, margins=(0.14, 0.18, 0.22), s2c=1.5, start_m=0.03, rev_override=None),

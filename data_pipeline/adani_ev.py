@@ -34,3 +34,10 @@ for cash in (0, 3000, 6000, 9000):
 if NET_DEBT is not None:
     ev = ev_ex_debt + NET_DEBT
     print(f"\nWith net debt of Rs {NET_DEBT:,.0f} cr: EV Rs {ev:,.0f} cr | EV/EBITDA {ev / EBITDA:.1f}x | EV/Revenue {ev / REV:.2f}x")
+
+    HOLCIM_EV_CR = 88140.0     # Holcim's EV for Ambuja + ACC at 100% (CHF 11.3 bn at 78), net of Dec 2021 net cash
+HOLCIM_LTM_MULT = 14.5     # Holcim's EV/EBITDA, last twelve months to Q1 2022
+print("\nCross-check against Holcim's transaction factsheet (15 May 2022):")
+print(f"   Holcim EV Rs {HOLCIM_EV_CR:,.0f} cr, {HOLCIM_LTM_MULT}x LTM EBITDA")
+print(f"   Implied net cash: Rs {ev_ex_debt - HOLCIM_EV_CR:,.0f} cr (derived, not a balance-sheet figure)")
+print(f"   Holcim EV / CY2021 EBITDA: {HOLCIM_EV_CR / EBITDA:.1f}x")

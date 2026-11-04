@@ -1,14 +1,14 @@
 ﻿# Methodology notes
 
-A running record of every choice, exclusion and correction in this project, so someone reading the verdicts can see where each number came from and what I got wrong along the way. Last updated 4 November 2026.
+A running record of every choice, exclusion and correction in this project, so someone reading the verdicts can see where each number came from and what I got wrong along the way. Last updated 5 November 2026.
 
 ## Part 1: Things I left out, and why
 
 ### HDFC Bank: no standard DCF
-For a bank, deposits aren't really financing. They're the raw material, and lending is the operation itself. A normal DCF assumes you can separate operating cash flow from financing cash flow, and that doesn't work for a lender. So HDFC Bank got a dividend discount model (`hdfc_ddm.py`), which gave -30% against today's price. That compares with a later price, not the price paid, so I don't use it for the verdict. The reverse DCF skips HDFC for the same reason. A price-to-book comparison is still to do.
+For a bank, deposits aren't really financing. They're the raw material, and lending is the operation itself. A normal DCF assumes you can separate operating cash flow from financing cash flow, and that doesn't work for a lender. So HDFC Bank got a dividend discount model (`hdfc_ddm.py`), which gave -30% against today's price. That compares with a later price, not the price paid, so I don't use it for the verdict. The reverse DCF skips HDFC for the same reason, and I used price-to-book instead (Part 2).
 
 ### Adani / Ambuja: debt override
-yfinance reported Ambuja's total debt as Rs 866 crore, about 32 times the Rs 26.8 crore in the FY24-25 annual report (the company is rated AAA and describes itself as debt-free). yfinance probably counted lease liabilities. Since real debt was tiny against Rs 63,811 crore of net worth, I treated debt as about zero for the discount rate, so cost of equity alone sets it. That override uses FY24-25 data, not the 2022 deal date, and it's debt, not net debt, so it doesn't give the net cash the 2022 enterprise value needs.
+yfinance reported Ambuja's total debt as Rs 866 crore, about 32 times the Rs 26.8 crore in the FY24-25 annual report (the company is rated AAA and describes itself as debt-free). yfinance probably counted lease liabilities. Since real debt was tiny against Rs 63,811 crore of net worth, I treated debt as about zero for the discount rate, so cost of equity alone sets it. That override uses FY24-25 data, not the 2022 deal date, and it's debt, not net debt.
 
 ### Accretion/dilution: left out for some deals
 - **Adani:** the buyer is a private vehicle that doesn't issue shares in this deal, and Ambuja is the target. There's no buyer EPS to test.
@@ -31,11 +31,19 @@ Every deal's inputs are in `fill_deal.py`, with a source and a note, and `deal_t
 
 **HDFC Ltd / HDFC Bank.** Prices are the 1 April 2022 closes, because the announcement came on the morning of the 4th. Yahoo shows HDFC Bank at 753.00 because it has adjusted for a later bonus issue. Doubled, that matches my 1,506.30. The HDFC Ltd share count (about 181 crore) is approximate. Net debt, revenue and EBITDA are blank, since they don't mean much for a lender. FY22 profit (Rs 13,742 crore) was published after the announcement.
 
+*Price-to-book.* HDFC Ltd's net worth at December 2021 was Rs 1,15,400 crore (about Rs 638 a share) and HDFC Bank's was Rs 2,23,394 to 2,29,640 crore (Rs 403-414 a share, depending on the source). At the swap-implied Rs 2,530.6, HDFC Ltd was bought at about 4.0 times book, against 3.6 to 3.7 times for HDFC Bank at Rs 1,506.30. HDFC Ltd's book includes its stake in HDFC Bank, which the merger cancels, so the book value actually acquired is lower. A summary of the scheme says the ratio used half comparable-company multiples and half market price, with fairness opinions from Morgan Stanley and Bank of America. I haven't checked that against the scheme document.
+
 **Zomato / Blinkit.** Rs 4,447 crore bought the 91.6% Zomato didn't own, so I use about Rs 4,855 crore as the value of 100%. The target was private, so there's no premium. Net debt, EBITDA and profit weren't available, so enterprise value is proxied by equity value. I used an annualised May 2022 run rate (about Rs 696 crore) as the base revenue, because FY22's Rs 236 crore was stale and the business was changing fast.
 
-**PVR / INOX.** Both prices come from the reported 28 March moves. PVR matches Yahoo (1,821.65 against my 1,826.70). INOX is delisted. EBITDA (Rs -87 crore) is before lease accounting and net debt (zero) leaves leases out. The share count (12.2 crore) is approximate. FY22 results came out on 2 May 2022, after the announcement.
+**PVR / INOX.** Both prices come from the reported 28 March moves. PVR matches Yahoo (1,821.65 against my 1,826.70). INOX is delisted. EBITDA (Rs -87 crore) is before lease accounting and net debt (zero) leaves leases out. The share count (12.2 crore) is approximate. FY22 results came out on 2 May 2022, after the announcement. The premium over INOX's last close, in rupees, is about Rs 955 crore (Rs 78.3 a share on 12.2 crore shares), from my derived prices.
 
-**Adani / Ambuja and ACC.** I modelled Ambuja, which owns 50.05% of ACC. Because Ambuja's EBITDA includes all of ACC, enterprise value has to include the 49.95% of ACC Ambuja doesn't own. I valued that at Adani's Rs 2,300 offer, using 18.83 crore ACC shares (from the open offer: 4,89,56,419 shares is 26%). The deal was first reported on 13 April 2022, so the pre-announcement price may already reflect it. Ambuja's net cash at December 2021 is not sourced, so I show a range. The three Adani PDFs in `rag_documents` are scanned images with no searchable text.
+*INOX's pre-Covid margin.* FY19 revenue was Rs 1,707 crore with a reported operating margin of 17.9% and depreciation of about Rs 95 crore, which gives an EBIT margin of about 12.3%. FY20 on lease-accounting terms (a reported 31.5% operating margin, about 18% after depreciation and lease interest) is not comparable, because lease costs sit below the line. I first used 10%, which was a guess because I couldn't find the depreciation.
+
+**Adani / Ambuja and ACC.** I modelled Ambuja, which owns 50.05% of ACC. Because Ambuja's EBITDA includes all of ACC, enterprise value has to include the 49.95% of ACC Ambuja doesn't own. I valued that at Adani's Rs 2,300 offer, using 18.83 crore ACC shares (from the open offer: 4,89,56,419 shares is 26%). That gives about Rs 21,633 crore, and an enterprise value of about Rs 98,082 crore before net debt, or 15.8 times CY2021 EBITDA.
+
+*Net cash.* Holcim's transaction factsheet (15 May 2022) puts the enterprise value of Ambuja and ACC at Rs 88,140 crore (CHF 11.3 billion at 78), or 14.5 times last-twelve-months EBITDA, net of the cash they held at December 2021. The difference from my figure implies net cash of about Rs 9,942 crore. That's derived, not read from a balance sheet. It puts the deal at about 14.2 times CY2021 EBITDA. The deal was first reported on 13 April 2022, so the pre-announcement price may already reflect it. The three Adani PDFs in `rag_documents` are scanned images with no searchable text.
+
+*Peers.* UltraTech traded at about 15.4 times and Ambuja's own five-year average was about 13.1 times (BloombergQuint). EV per tonne was about US$163, against US$150 in UltraTech's 2018 Binani deal and US$206 when Holcim first bought in (IIFL). EBITDA per tonne was roughly Rs 835 to 1,000 for the combined company against about Rs 1,300 for UltraTech (sources disagree on the first figure). Kotak estimated Rs 125-150 a tonne of merger synergy plus Rs 50-60 of royalty savings. All of these are press coverage.
 
 **LTI / Mindtree.** The deal was announced after the market closed on 6 May 2022, so the 6 May prices are the last before it. LTI's price matches Yahoo (4,593.00 under its new ticker, `LTM.NS`). Mindtree is delisted. L&T controlled both companies, so the -0.6% premium is a fairness measure between the two shareholder groups. Mindtree held net cash of about Rs 3,601 crore. Its FY22 EBITDA is blank because I only found the quarterly figure. The merger was reported before it was announced, so prices may already include it.
 
@@ -50,7 +58,7 @@ Every deal's inputs are in `fill_deal.py`, with a source and a note, and `deal_t
 | Deal | Discount rate | Sales per rupee of reinvestment | Starting margin |
 |---|---|---|---|
 | Sun Pharma | 10.58% | 1.5 | 3% |
-| PVR / INOX | 11.8% | 1.5 | 10% (FY20) |
+| PVR / INOX | 11.8% | 1.5 | 12% (FY20) |
 | LTI / Mindtree | 13.76% | 3.0 | 18.9% |
 | Zomato / Blinkit | 15.18% | 3.0 | -25% |
 
@@ -58,9 +66,9 @@ Each deal gets three target margins, and I report all three.
 
 **Sensitivity.** LTI-Mindtree: 31.1% at 13.76%, 26.7% at 12.5%, 23.0% at 11.5%, 19.0% at 10.5% (all at a 19% margin). Across 10.5% to 13.8% and margins from 17% to 21%, 17% to 34%.
 
-**PVR / INOX base year.** The main table starts from INOX's FY20 revenue (Rs 1,914.6 crore) to avoid the Covid trough, but the price is from March 2022, so the clock starts two years early. `pvr_inox_check.py` starts from FY22 revenue (Rs 683.9 crore) with starting margins of -15%, -25% and -35%. The answer barely moves with the start margin: about 66% at a 14% target and 52% at 18%. The verdict uses these. The 10% FY20 margin is my estimate because I couldn't find INOX's depreciation. FY20 EBITDA was about 18.1%.
+**PVR / INOX base year.** The main table starts from INOX's FY20 revenue (Rs 1,914.6 crore) to avoid the Covid trough, but the price is from March 2022, so the clock starts two years early. It gives about 38% at a 14% target margin and 26% at 18%. `pvr_inox_check.py` starts from FY22 revenue (Rs 683.9 crore) with starting margins of -15%, -25% and -35%. The answer barely moves with the start margin: about 81% at a 12% target (the margin INOX earned before Covid), 66% at 14% and 52% at 18%, with year-five revenue of about Rs 13,300 crore, Rs 8,700 crore and Rs 5,500 crore. The verdict uses these.
 
-**Skipped:** HDFC (a lender) and Adani (no verified net cash).
+**Skipped:** HDFC (a lender, so price-to-book instead) and Adani (no verified starting margin).
 
 ## Part 4: The price test and the promise table
 
@@ -68,12 +76,14 @@ Each deal gets three target margins, and I report all three.
 
 **What happened afterwards (`actuals.csv`).** LTI-Mindtree combined revenue went from Rs 33,183 crore (FY23) to Rs 42,308 crore (FY26), 8.4% a year, with EBIT margin 15.4% in FY26. PVR INOX combined went from Rs 5,329 crore (FY20, PVR 3,414 plus INOX 1,915) to Rs 6,646 crore (FY26), 3.7% a year. These aren't like-for-like with the implied figures.
 
-**Promise table (`promise_table.py`).** Nine promises, each with a deadline, outcome, evidence and status.
-- HDFC: completion within 18 months, so 4 October 2023.
+**Promise table (`promise_table.py`).** Ten promises, each with a deadline, outcome, evidence and status.
+- HDFC: completion within 18 months, so 4 October 2023. Also: EPS accretion from year one (Keki Mistry, April 2022), checked against the same-year pro-forma comparison.
 - Zomato: "early August 2022", which I read as 15 August.
 - Adani: "second half of 2022", read as 31 December.
 - Blinkit: three years from announcement, so 24 June 2025.
 - LTI-Mindtree: four years from the close, so 14 November 2026.
+- PVR INOX: Rs 225 crore of annual EBITDA-level synergy within 12 to 24 months, guided by management in March 2023. The company reported Rs 185-208 crore achieved in FY24, which is 80-90%. It's company-reported and unaudited.
+- Sun Pharma: US$250 million of synergies by year three, raised to US$300 million.
 
 **LTI-Mindtree peer check (`peer_check.py`).** EBIT margin, FY23 to the latest quarter: TCS 24.1% to 24.0%, Infosys 21.0% to 21.1%, HCLTech 18.2% to 16.9%, LTI 16.2% to 15.6%. The peers' latest quarter is Q1 FY27 and LTI's is Q2 FY27. I left Wipro out because two sources disagreed about its margin. LTI's FY22 combined margin (the real pre-merger baseline) was 17.8%.
 
@@ -112,16 +122,19 @@ Each deal gets three target margins, and I report all three.
 4. An early version of the counting script dropped Tata Steel / Bhushan by matching the word "Bhushan", which made the total look like 12 of 17.
 5. The PVR / INOX reverse DCF started two years before the price date. I added the FY22-based version.
 6. I thought the LTI-Mindtree margin fall was -104 basis points, but that mixed an EBITDA baseline with a later EBIT figure. The company's own numbers give about -220 against the pre-merger baseline and -60 against FY23.
+7. I called PVR INOX's Rs 225 crore synergy a broker's number. It was management's own guidance, and the company later reported most of it as achieved.
+8. I guessed INOX's pre-Covid margin at 10%. It was about 12%.
+9. I described the "price-to-book still to do" for HDFC and "no peer yardstick" for Adani. Both are now done, to the extent the sources allow.
 
 **Look-ahead.** INOX's and HDFC's FY22 results were published after the announcements, so they aren't strictly what an investor knew on the day.
 
 ## Part 9: Still open
 
-1. Ambuja's net cash at December 2021, and peer cement multiples.
-2. HDFC's price-to-book.
-3. PVR / INOX's later synergy and break-even occupancy claims.
-4. Blinkit's first positive quarter, in Eternal's own shareholder letter.
-5. LTI-Mindtree's Q2 FY27 margin, in the company's factsheet.
-6. INOX's actual FY20 EBIT margin; Mindtree's FY22 EBITDA.
-7. The HDFC Bank "hedged" flag, and whether the scanned Adani PDFs produced any claims.
+1. Blinkit's first positive quarter, in Eternal's own shareholder letter.
+2. LTI-Mindtree's Q2 FY27 margin, in the company's factsheet.
+3. A reverse DCF for Adani, once I have a verified starting margin.
+4. PVR / INOX's FY25 synergy and break-even occupancy claims.
+5. Mindtree's FY22 EBITDA; Blinkit's net debt.
+6. The HDFC Bank "hedged" flag, and whether the scanned Adani PDFs produced any claims.
+7. Promise rows for the 14 comp-set deals.
 8. Save the Sun Pharma FY17 and FY18 transcripts into `rag_documents`.
