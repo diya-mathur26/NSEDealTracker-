@@ -47,7 +47,7 @@ def test_other_premiums():
 
 
 def test_promise_table_complete():
-    assert len(promises) == 9, f"expected 9 promises, found {len(promises)}"
+    assert len(promises) == 10, f"expected 10 promises, found {len(promises)}"
     timing = promises[promises["kind"] == "timing"]
     assert (timing["status"] == "met").all(), "a timing promise is not marked met"
 

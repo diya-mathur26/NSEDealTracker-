@@ -76,13 +76,23 @@ P.append(row("Zomato-Blinkit",
              "Confirm the quarter in Eternal's own Q3 FY26 shareholder letter"))
 
 P.append(row("PVR-INOX",
-             "Rs 225 cr EBITDA synergy over 12-24 months (broker note, not management)",
-             "synergy", "2022-03-27", "2025-02-06", "EBITDA synergy",
-             "not checked",
-             "Source is a broker note; management gave breakeven occupancy falling from about 22% to about 20-20.5% on the Q4 FY23 call",
-             "no for the Rs 225 cr; yes for breakeven occupancy", "to check",
-             "Check later PVR INOX calls for breakeven occupancy"))
+             "Rs 225 cr annual EBITDA-level synergy within 12-24 months of the merger (management guidance, March 2023)",
+             "synergy", "2023-03", "2025-02-06", "EBITDA-level synergy",
+             "Management reported Rs 185-208 cr achieved in FY24 (box office Rs 89-97 cr, F&B Rs 34-40 cr, manpower and "
+             "overheads Rs 62-71 cr), about 80-90% of the target in the first year, and said more would come in FY25.",
+             "PVR INOX FY24 results release (May 2024) and MD comments; guidance from the March 2023 investor call "
+             "(via IIFL and PTI). Company-reported and unaudited. The company still lost money in FY24 and Q1 FY25.",
+             "no (company-reported only)", "largely met (about 80-90% in year one, management's own figures)",
+             "Check FY25 results for the full Rs 225 cr; follow up the break-even occupancy claim"))
 
+P.append(row("HDFC-HDFC Bank",
+             "Merger accretive to EPS from the first year (Keki Mistry, 4 April 2022)",
+             "performance", "2022-04-04", "2024-06-30", "EPS vs HDFC Bank alone, same year",
+             "FY23 pro-forma EPS Rs 80.14 against Rs 79.25 standalone (+1.1%) or Rs 82.44 consolidated (-2.8%): roughly neutral.",
+             "Statement on the day of the announcement (BloombergQuint); EPS from accretion_dilution.py. Pro-forma, not an "
+             "audited post-merger year; the bank's consolidated baseline is my own arithmetic.",
+             "partly (pro-forma comparison)", "not clearly met (roughly neutral)",
+             "Compare FY25 reported EPS with the pre-merger trend"))
 P.append(row("HDFC-HDFC Bank",
              "Revenue, operating-efficiency and underwriting synergies (no figure)",
              "synergy", "2022-04-04", "", "none", "not testable", "No number in the sources collected",
