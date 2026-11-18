@@ -4,7 +4,7 @@
 
 ## Summary
 
-- **The price in every testable deal assumed more growth than the target had produced.** Across four reverse DCFs, required five-year revenue growth exceeded the prior record by 4 to 48 points.
+- **In three of four reverse DCFs the price required more growth than the target had produced under every combination tested; the fourth depends on the margin assumed.** For LTI / Mindtree, Zomato / Blinkit and PVR / INOX the requirement exceeded the prior record in all 25 combinations of WACC (±2 points) and target margin. Sun Pharma / Ranbaxy needed more than its record only at target margins below about 20%; at 22% it needed 5.3% against a 7.4% record.
 - **Management commitments are rarely specific enough to test.** Of ten promises, two had no figure, two rest on unverifiable company reporting, and only three could be checked against outside numbers. Of those three, two failed and one was neutral.
 - **Premiums were small where swap ratios were set near market,** so the premium says little about whether the price was supported. PVR / INOX paid +16.7% and is the clear exception.
 - **Accretion claims need a same-year baseline.** Two of three reported EPS changes were artefacts of comparing different years.
@@ -34,7 +34,7 @@ LTI / Mindtree is robust to assumptions: across WACCs of 10.5-13.8% and margins 
 
 **2.4 Premiums mostly measured the swap ratio.** Sun Pharma (-0.4%), LTI / Mindtree (-0.6%) and HDFC (+3.2%) priced within a few percent of the last close. Sun Pharma's headline 18% was against the 30-day VWAP; Ranbaxy had already run up. HDFC Ltd was acquired at about 4.0x book against the buyer's 3.6-3.7x.
 
-**2.5 PVR / INOX: a premium that reported synergies would cover.** The premium was about Rs 955 cr. Management reported Rs 185-208 cr of annual EBITDA-level synergy in FY24; at about 11x EBITDA that is worth Rs 2,100-2,400 cr. The figure is unaudited and the company remained loss-making.
+**2.5 PVR / INOX: a premium that reported synergies may cover.** The premium was about Rs 955 cr. Management reported Rs 185-208 cr of annual EBITDA-level synergy in FY24. Valued at 5x, 8x and 11x EBITDA, that is Rs 925-1,040 cr, Rs 1,480-1,664 cr and Rs 2,035-2,288 cr, or 1.0-1.1x, 1.5-1.7x and 2.1-2.4x the premium. The 11x approximates a March 2023 broker multiple for PVR. The figure is unaudited and the company remained loss-making, so the premium is covered only if the synergies are real and sustained, and is matched but not exceeded at a low multiple.
 
 **2.6 Adani: market multiple, below-market profit per tonne.** The deal was struck at about 14x CY2021 EBITDA (Holcim's own figure: 14.5x LTM) against UltraTech at 15.4x, for assets earning roughly Rs 835-1,000 of EBITDA per tonne against about Rs 1,300. EV per tonne of about US$163 compares with US$150 (UltraTech / Binani, 2018). The price embedded an improvement; analysts attributed Rs 125-150 per tonne to the merger and Rs 50-60 to royalty savings.
 

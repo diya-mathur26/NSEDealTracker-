@@ -164,7 +164,7 @@ with t_pro:
 with t_price:
     st.markdown('<div class="sect">What the price needed vs what the target had managed (revenue growth a year, %)</div>', unsafe_allow_html=True)
     fig = go.Figure()
-                         legend=dict(orientation="h", y=1.1, font=dict(color="#F2F4F8", size=14)), yaxis=dict(gridcolor=LINE, ticksuffix="%"), xaxis=dict(gridcolor=LINE))
+                         legend=dict(orientation="h", y=1.1, font=dict(color="#F2F4F8", size=14)), yaxis=dict(gridcolor=LINE, ticksuffix="%"), xaxis=dict(gridcolor=LINE)
     fig.add_bar(name="Target had managed", x=[g[0] for g in GAP], y=[g[2] for g in GAP], marker_color=MUTED, text=[f"{g[2]:.1f}%" for g in GAP], textposition="outside")
     fig.update_layout(barmode="group", paper_bgcolor="#0A0B10", plot_bgcolor="#0A0B10", font=dict(color=INK), height=380, margin=dict(t=20, b=20, l=10, r=10),
                       legend=dict(orientation="h", y=1.1), yaxis=dict(gridcolor=LINE, ticksuffix="%"), xaxis=dict(gridcolor=LINE))

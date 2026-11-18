@@ -7,7 +7,7 @@ Status at 5 November 2026. *Price* is assessed from the premium, the growth the 
 | Deal | Price | Delivery | Confidence |
 |---|---|---|---|
 | LTI / Mindtree | Fair between the two shareholder groups; not supported by Mindtree's own record | Not delivered | Medium |
-| PVR / INOX | Full; premium covered about twice by reported synergies | Largely met (company-reported) | Low-medium |
+| PVR / INOX | Full; reported synergies cover the premium 1.0-2.4x, depending on the multiple | Largely met (company-reported) | Low-medium |
 | Zomato / Blinkit | Aggressive | Closed on time; break-even about 6 months late | Low |
 | Sun Pharma / Ranbaxy | At market; needed a margin turnaround | Unverifiable | Low (price) |
 | HDFC / HDFC Bank | At market; 4.0x book vs buyer's 3.6-3.7x | Timing met; EPS not clearly accretive | Low (price), medium (timing) |
@@ -43,7 +43,7 @@ Status at 5 November 2026. *Price* is assessed from the premium, the growth the 
 
 **Delivery.** Management guided to Rs 225 cr of annual cost and revenue synergy within 12 to 24 months. It reported Rs 185-208 cr of EBITDA-level synergy in FY24 (box office Rs 89-97 cr, F&B Rs 34-40 cr, manpower and overheads Rs 62-71 cr), 80-90% of target in about a year, with more expected in FY25. Unaudited; the business was still loss-making (June 2024 quarter loss Rs 179 cr). The fall in loss per share (Rs 80.10 to Rs 3.26) compares a Covid year with a recovery year and is not evidence of accretion.
 
-**Assessment.** The only clear premium, for a loss-making target, requiring full recovery and above-record margins; if reported synergies are real at about 11x EBITDA they are worth Rs 2,100-2,400 cr, roughly twice the premium (illustrative). Delivery largely met on the company's account. **Confidence: low-medium.** **Would change the view:** FY25 synergy disclosure; audited segment data.
+**Assessment.** The only clear premium, for a loss-making target, requiring full recovery and above-record margins;![if the reported synergies are real they are worth Rs 925-2,288 cr at 5-11x EBITDA, which is 1.0-2.4x the premium (illustrative; the 11x is close to one broker's March 2023 multiple for PVR).](image.png) Delivery largely met on the company's account. **Confidence: low-medium.** **Would change the view:** FY25 synergy disclosure; audited segment data.
 
 ---
 
