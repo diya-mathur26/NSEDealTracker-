@@ -93,8 +93,7 @@ ALL = {
         "target_shares_cr": 16.47,
         "target_net_debt_cr": -3601.2,
         "target_fy": "FY22",
-        "target_revenue_cr": 10525.3,
-        "target_ebitda_cr": None,          # FILL: Mindtree FY22 EBITDA from the Q4 FY22 fact sheet
+        "target_revenue_cr": 10525.3,        "target_ebitda_cr": 2195.7,        # FY22 operating profit (20.86% of Rs 10,525 cr; company quotes 20.9%) "target_ebitda_cr": None,          # FILL: Mindtree FY22 EBITDA from the Q4 FY22 fact sheet
         "target_pat_cr": 1652.9,
         "cash_pct": 0, "stock_pct": 100, "debt_pct": 0,
         "sources": "LTI/Mindtree joint press release 6 May 2022; Business Standard and Business Today 6-9 May 2022; Mindtree Q4 FY22 earnings release and investor presentation; BusinessWire 14 Nov 2022",
