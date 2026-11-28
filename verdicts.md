@@ -6,7 +6,7 @@ Status at 5 November 2026. *Price* is assessed from the premium, the growth the 
 
 | Deal | Price | Delivery | Confidence |
 |---|---|---|---|
-| LTI / Mindtree | Fair between the two shareholder groups; not supported by Mindtree's own record | Not delivered | Medium |
+| LTI / Mindtree | Fair between the two shareholder groups; required growth above its record, as for IT peers (about 3 points above the peer median) | Not delivered | Medium |
 | PVR / INOX | Full; reported synergies cover the premium 1.0-2.4x, depending on the multiple | Largely met (company-reported) | Low-medium |
 | Zomato / Blinkit | Aggressive | Closed on time; break-even about 6 months late | Low |
 | Sun Pharma / Ranbaxy | At market; needed a margin turnaround | Unverifiable | Low (price) |
@@ -21,16 +21,18 @@ Status at 5 November 2026. *Price* is assessed from the premium, the growth the 
 |---|---|
 | Structure | All-stock merger, 73 LTI per 100 Mindtree shares; L&T controlled both |
 | Equity / EV | Rs 55,223 cr / Rs 51,622 cr (net cash about Rs 3,601 cr) |
+| Multiples | About 23.5x FY22 EBITDA (decade-high 20.9% margin) and 33x FY22 earnings |
 | Premium to last close | -0.6% |
 
 **Price.** The ratio is fair as between two L&T subsidiaries. On an absolute basis, the price required 31% revenue growth at a 19% EBIT margin and a 13.8% WACC (23% at 11.5%; 19% at 10.5%). Across WACCs of 10.5-13.8% and margins of 17-21% the requirement was 17-34%, against Mindtree's 14.5% over FY19-FY22. At an 11.5% WACC Mindtree alone needed about Rs 29,600 cr of revenue in year five; the merged company reported Rs 42,308 cr in FY26. Combined revenue grew about 8.4% a year over FY23-FY26 (different scope and window; directional).
 
-**Delivery.** The commitment was 200 bps of margin synergy within three to four years; the window closes 14 November 2026 and Q2 FY27 (reported 16 October) is the last reading inside it. Combined EBIT margin: 17.8% in FY22 (pre-merger), 16.2% in FY23 (integration costs), 15.4% in FY26, 15.6% in Q2 FY27, about 220 bps below the pre-merger level and 60 bps below FY23. Management's own aspiration was 17-18%. Peers over a similar window: TCS -10 bps, Infosys +10, HCLTech -130 (median -10), so the peer-adjusted shortfall is about 250 bps.
+*Control.* The same test applied to the 6 May 2022 market prices of TCS, Infosys, Wipro and HCLTech, at the same WACCs, gives gaps between required growth and each company's own FY19-FY22 record of about -4 to +14 points. At an 11% WACC Mindtree's gap is +6.6 points against a peer median of +3.3, and below TCS's +10.0. So the result is partly a feature of how Indian IT services were priced in May 2022, and only modestly specific to this deal (about 3 points above the median peer). The control covers IT services only.
 
-**Assessment.** Price fair between shareholder groups, unsupported on an absolute basis. Promise not delivered. **Confidence: medium.** Three peers; peers' latest quarter is Q1 FY27; the Q2 FY27 margin is from press coverage. **Would change the view:** the company factsheet contradicting 15.6%, or a different promise baseline.
+**Delivery.** The commitment was 200 bps of margin synergy within three to four years; the window closes 14 November 2026 and Q2 FY27 (reported 16 October) is the last reading inside it. Combined EBIT margin: 17.8% in FY22 (pre-merger), 16.2% in FY23 (integration costs), 15.4% in FY26, 15.6% in Q2 FY27, about 220 bps below the pre-merger level and 60 bps below FY23. Management's own aspiration was 17-18%. Over a similar window (FY23 to the latest quarter) TCS moved -10 bps, Infosys +10 and HCLTech -130 (median -10), so the peer-adjusted shortfall is about 250 bps.
+
+**Assessment.** Price fair between the two shareholder groups, and above Mindtree's own growth record on an absolute basis, as was typical for large Indian IT names at the time. Promise not delivered. **Confidence: medium.** Three peers for margins and four for the price control; the control's net cash and share counts are approximate and Wipro's FY19 revenue is unverified; peers' latest margin quarter is Q1 FY27; the Q2 FY27 margin is from press coverage. **Would change the view:** the company factsheet contradicting 15.6%, or a different promise baseline.
 
 ---
-
 ## 2. PVR / INOX (announced 27 March 2022; closed 6 February 2023)
 
 | | |

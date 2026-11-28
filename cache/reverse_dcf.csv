@@ -1,5 +1,13 @@
-deal,ev_paid_cr,rev0_cr,ev_to_rev,wacc_pct,margin_low_pct,cagr_low_pct,cagr_low_txt,margin_base_pct,cagr_base_pct,cagr_base_txt,margin_high_pct,cagr_high_pct,cagr_high_txt,note
-Sun Pharma-Ranbaxy,24073.0,10604.2,2.3,10.6,14,21.0,21.0%,18,11.2,11.2%,22,5.3,5.3%,
-Zomato-Blinkit,4855.0,696.0,7.0,15.2,8,94.0,94.0%,12,65.5,65.5%,16,53.4,53.4%,EV proxied by equity value (net debt unknown)
-PVR-INOX,6686.0,1914.6,3.5,11.8,10,84.4,84.4%,14,38.2,38.2%,18,26.0,26.0%,
-LTI-Mindtree,51622.0,10525.3,4.9,13.8,17,34.2,34.2%,19,31.1,31.1%,21,28.5,28.5%,
+deal,initial_revenue_cr,revenue_basis,valuation_base_cr,valuation_basis,wacc_pct,tax_rate_pct,terminal_growth_pct,sales_to_capital,starting_ebit_margin_pct,target_margin_pct,implied_growth_pct,status
+Sun Pharma-Ranbaxy,10604.2,Source CSV,24073.18256,EV calculated: Derived from transaction price × target shares + net debt,10.58,25.169999999999998,5.0,1.5,3.0,14.000000000000002,20.97222208976745,Converged
+Sun Pharma-Ranbaxy,10604.2,Source CSV,24073.18256,EV calculated: Derived from transaction price × target shares + net debt,10.58,25.169999999999998,5.0,1.5,3.0,18.0,11.213380694389343,Converged
+Sun Pharma-Ranbaxy,10604.2,Source CSV,24073.18256,EV calculated: Derived from transaction price × target shares + net debt,10.58,25.169999999999998,5.0,1.5,3.0,22.0,5.253852009773253,Converged
+LTI-Mindtree,10525.3,Source CSV,51622.10061,EV calculated: Derived from transaction price × target shares + net debt,13.76,25.169999999999998,5.0,3.0,18.9,17.0,34.17783588171005,Converged
+LTI-Mindtree,10525.3,Source CSV,51622.10061,EV calculated: Derived from transaction price × target shares + net debt,13.76,25.169999999999998,5.0,3.0,18.9,19.0,31.08676806092261,Converged
+LTI-Mindtree,10525.3,Source CSV,51622.10061,EV calculated: Derived from transaction price × target shares + net debt,13.76,25.169999999999998,5.0,3.0,18.9,21.0,28.458088934421543,Converged
+Zomato-Blinkit,696.0,Model override,4885.215289982425,PROVISIONAL: equity value used as EV proxy; net debt unavailable,15.18,25.169999999999998,5.0,3.0,-25.0,8.0,94.18630599975586,PROVISIONAL: Converged
+Zomato-Blinkit,696.0,Model override,4885.215289982425,PROVISIONAL: equity value used as EV proxy; net debt unavailable,15.18,25.169999999999998,5.0,3.0,-25.0,12.0,65.65699100494385,PROVISIONAL: Converged
+Zomato-Blinkit,696.0,Model override,4885.215289982425,PROVISIONAL: equity value used as EV proxy; net debt unavailable,15.18,25.169999999999998,5.0,3.0,-25.0,16.0,53.483166694641106,PROVISIONAL: Converged
+PVR-INOX,1914.6,Model override,,BLOCKED: FY20 historical EV and net debt must be reconciled,11.799999999999999,25.169999999999998,5.0,1.5,12.0,10.0,,BLOCKED: FY20 historical EV and net debt must be reconciled
+PVR-INOX,1914.6,Model override,,BLOCKED: FY20 historical EV and net debt must be reconciled,11.799999999999999,25.169999999999998,5.0,1.5,12.0,14.000000000000002,,BLOCKED: FY20 historical EV and net debt must be reconciled
+PVR-INOX,1914.6,Model override,,BLOCKED: FY20 historical EV and net debt must be reconciled,11.799999999999999,25.169999999999998,5.0,1.5,12.0,18.0,,BLOCKED: FY20 historical EV and net debt must be reconciled

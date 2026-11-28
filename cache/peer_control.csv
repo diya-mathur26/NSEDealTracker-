@@ -1,0 +1,6 @@
+company,ev_cr,ev_to_revenue,prior_record_pct,note,implied_at_10pct,gap_at_10pct,implied_at_11pct,gap_at_11pct,implied_at_12pct,gap_at_12pct
+Mindtree (deal),51622,4.9,14.5,deal EV from deal_terms.csv; FY19 derived,16.9,2.4,21.1,6.6,24.9,10.4
+TCS,1215988,6.34,9.4,revenue and margin from company results; shares and net cash approximate,15.4,6.1,19.4,10.0,23.0,13.6
+Infosys,617997,5.08,13.7,revenue and margin from company results; shares and net cash approximate,13.3,-0.4,17.2,3.5,20.8,7.1
+Wipro,245835,3.11,10.5,FY19 revenue UNVERIFIED; margin is IT services; shares doubled for the Dec 2024 bonus,9.7,-0.8,13.6,3.1,17.2,6.7
+HCLTech,269919,3.15,12.3,revenue and margin from company results; shares and net cash approximate,8.5,-3.9,12.3,-0.0,15.9,3.5

@@ -11,11 +11,10 @@ REV = float(r["target_revenue_cr"])          # CY2021 consolidated net sales
 EBITDA = float(r["target_ebitda_cr"])        # CY2021 consolidated EBITDA (includes 100% of ACC)
 PAT = float(r["target_pat_cr"])              # attributable to Ambuja holders
 
-ACC_SHARES_CR = 18.83        # approximate, check ACC's annual report
+ACC_SHARES_CR = 18.83       # open offer: 4,89,56,419 shares = 26%
 ACC_OFFER = 2300.0          # Adani's offer price per ACC share
 ACC_MINORITY = 0.4995       # share of ACC not owned by Ambuja
-NET_DEBT = None             # FILL: Ambuja consolidated 31 Dec 2021 borrowings minus cash, bank balances and liquid
-                            # investments, in Rs cr (negative means net cash)
+NET_DEBT = None             # not sourced; see the Holcim cross-check below (negative would mean net cash)
 
 acc_minority_value = ACC_SHARES_CR * ACC_OFFER * ACC_MINORITY
 ev_ex_debt = AMBUJA_EQUITY + acc_minority_value
@@ -35,7 +34,8 @@ if NET_DEBT is not None:
     ev = ev_ex_debt + NET_DEBT
     print(f"\nWith net debt of Rs {NET_DEBT:,.0f} cr: EV Rs {ev:,.0f} cr | EV/EBITDA {ev / EBITDA:.1f}x | EV/Revenue {ev / REV:.2f}x")
 
-    HOLCIM_EV_CR = 88140.0     # Holcim's EV for Ambuja + ACC at 100% (CHF 11.3 bn at 78), net of Dec 2021 net cash
+# ---- Cross-check against Holcim's own published figures ----
+HOLCIM_EV_CR = 88140.0     # Holcim's EV for Ambuja + ACC at 100% (CHF 11.3 bn at 78), net of Dec 2021 net cash
 HOLCIM_LTM_MULT = 14.5     # Holcim's EV/EBITDA, last twelve months to Q1 2022
 print("\nCross-check against Holcim's transaction factsheet (15 May 2022):")
 print(f"   Holcim EV Rs {HOLCIM_EV_CR:,.0f} cr, {HOLCIM_LTM_MULT}x LTM EBITDA")

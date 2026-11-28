@@ -1,5 +1,5 @@
 deal,wacc_pct,margin_low_pct,cagr_low_pct,margin_base_pct,cagr_base_pct,margin_high_pct,cagr_high_pct,hist_cagr_pct,hist_window,gap_pp,reading,caveat
 Sun Pharma-Ranbaxy,10.6,14,21.0,18,11.2,22,5.3,7.4,CY2010 to CY2013,3.8,price assumed FASTER growth than recent history,CY2012 spike from exclusivity sales ignored; endpoints used
 Zomato-Blinkit,15.2,8,94.0,12,65.5,16,53.4,18.1,FY21 to FY22,47.4,price assumed FASTER growth than recent history,one year only; reverse DCF used a May 2022 run rate as base
-PVR-INOX,11.8,10,84.4,14,38.2,18,26.0,13.1,FY16 to FY20,25.1,price assumed FASTER growth than recent history,Net revenue basis (a gross series gives about 9.5%). Reverse DCF base is FY20; the FY22-based version is in pvr_inox_check.py
+PVR-INOX,11.8,10,83.5,14,37.8,18,25.8,13.1,FY16 to FY20,24.7,price assumed FASTER growth than recent history,Net revenue basis (a gross series gives about 9.5%). Reverse DCF base is FY20; the FY22-based version is in pvr_inox_check.py
 LTI-Mindtree,13.8,17,34.2,19,31.1,21,28.5,14.5,FY19 to FY22,16.6,price assumed FASTER growth than recent history,"FY19 derived from FY20 Rs 7,764 cr / 1.106; verify"
