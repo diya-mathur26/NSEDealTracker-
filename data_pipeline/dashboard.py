@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from html import escape
 from pathlib import Path
 import sys
 from typing import Iterable
@@ -41,7 +42,7 @@ POST_CLOSE_CANDIDATES = [
 ]
 
 st.set_page_config(
-    page_title="NSEDealTracker | Executive M&A Intelligence",
+    page_title="The Price of Growth | NSEDealTracker",
     page_icon="◈",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -51,64 +52,116 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap');
 :root {
- --bg:#090716; --bg2:#100B20; --panel:#17132B; --panel2:#21183B;
- --panel3:#2B2050; --line:#45336C; --text:#F7F4FF; --muted:#B8ACD3;
- --violet:#8B5CF6; --purple:#A855F7; --pink:#E879F9; --cyan:#45D6CF;
- --lime:#A3E635; --amber:#FBBF24; --red:#FB7185;
+  --bg: #0B0615;
+  --bg-soft: #12091F;
+  --panel: #1B102B;
+  --panel-raised: #241438;
+  --line: #4A3268;
+  --line-soft: #332145;
+  --text: #F7F2FC;
+  --muted: #C8B9DA;
+  --subtle: #A08CB8;
+  --accent: #C084FC;
+  --accent-strong: #9B5DE5;
+  --teal: #55C7B5;
+  --gold: #E4B96F;
+  --red: #E18A9A;
+  --neutral: #9290A8;
 }
-html,body,[class*="css"] {font-family:'DM Sans',sans-serif;}
-.stApp {background:radial-gradient(ellipse at 78% -8%,rgba(124,58,237,.27),transparent 38%),
- radial-gradient(ellipse at 5% 38%,rgba(217,70,239,.10),transparent 30%),
- linear-gradient(135deg,#090716 0%,#100B20 55%,#090716 100%);color:var(--text);}
-.block-container {max-width:1580px;padding:1.15rem 2rem 3.5rem;}
-header[data-testid="stHeader"] {background:transparent;}
-#MainMenu,footer {visibility:hidden;}
-h1,h2,h3,h4 {font-family:'Manrope',sans-serif;color:var(--text);letter-spacing:-.04em;}
-p,li,label {color:var(--muted);}
-[data-testid="stSidebar"] {background:linear-gradient(180deg,#100B20,#0B0918);border-right:1px solid var(--line);}
-[data-testid="stSidebar"] > div:first-child {padding-top:1.2rem;}
-[data-testid="stSidebar"] [role="radiogroup"] label {padding:8px 10px;border-radius:10px;}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:rgba(168,85,247,.14);}
-[data-testid="stMetric"] {background:linear-gradient(145deg,#241A43,#17132B);border:1px solid #4A3674;
- border-radius:17px;padding:17px 18px;min-height:112px;box-shadow:0 10px 30px rgba(0,0,0,.18);
- transition:transform .18s ease,border-color .18s ease;}
-[data-testid="stMetric"]:hover {transform:translateY(-2px);border-color:#B78BFF;}
-[data-testid="stMetricLabel"] {color:#C9BCE4;font-size:.77rem;font-weight:700;}
-[data-testid="stMetricValue"] {color:#FFF;font-family:'DM Mono',monospace;font-size:1.75rem;}
-[data-testid="stMetricDelta"] {font-family:'DM Mono',monospace;}
-[data-testid="stTabs"] button {color:#C9BCE4;font-weight:700;}
-[data-testid="stTabs"] button[aria-selected="true"] {color:#E9D5FF;border-bottom-color:#B56BFF;}
-div[data-baseweb="select"]>div {background:#21183B;border-color:#55417D;}
-.stButton>button {background:linear-gradient(100deg,#7C3AED,#C026D3);color:white;border:0;border-radius:10px;font-weight:700;}
-.stButton>button:hover {background:linear-gradient(100deg,#A78BFA,#F0ABFC);color:#160D28;}
-hr {border-color:#45336C;}
-[data-testid="stDataFrame"] {border:1px solid #45336C;border-radius:12px;}
-.stPlotlyChart {border:1px solid rgba(139,92,246,.18);border-radius:16px;padding:4px;background:rgba(25,17,43,.34);}
-.eyebrow {color:#C084FC;font:600 .68rem 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.45rem;}
-.hero {padding:1.1rem 0 1.2rem;border-bottom:1px solid #45336C;margin-bottom:1.15rem;}
-.hero-title {font:800 clamp(2.2rem,4vw,3.8rem)/1.03 'Manrope',sans-serif;letter-spacing:-.065em;color:#fff;margin:.15rem 0 .45rem;}
-.hero-title span {background:linear-gradient(90deg,#C084FC,#E879F9 52%,#67E8F9);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero-sub {color:#B8ACD3;max-width:920px;font-size:.98rem;line-height:1.55;margin-bottom:.75rem;}
-.hero-meta {color:#9384B3;font:500 .65rem 'DM Mono',monospace;letter-spacing:.10em;text-transform:uppercase;}
-.panel {background:linear-gradient(145deg,#21183B,#17132B);border:1px solid #45336C;border-radius:17px;padding:1.05rem 1.15rem;margin-bottom:.9rem;box-shadow:0 10px 28px rgba(0,0,0,.12);}
-.panel-title {color:#F7F4FF;font:700 1rem 'Manrope',sans-serif;margin-bottom:.35rem;}
-.panel-sub {color:#B8ACD3;font-size:.82rem;line-height:1.55;}
-.section-heading {font:800 1.28rem 'Manrope',sans-serif;color:#F7F4FF;letter-spacing:-.04em;margin:1rem 0 .22rem;}
-.section-description {color:#AFA2CC;font-size:.84rem;margin-bottom:.8rem;line-height:1.5;}
-.pill {display:inline-block;padding:5px 9px;border-radius:999px;font:600 .63rem 'DM Mono',monospace;letter-spacing:.04em;border:1px solid rgba(255,255,255,.1);}
-.pill-good {color:#9AE6B4;background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.28);}
-.pill-warn {color:#FDE68A;background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.28);}
-.pill-risk {color:#FDA4AF;background:rgba(251,113,133,.10);border-color:rgba(251,113,133,.28);}
-.pill-neutral {color:#D8B4FE;background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.3);}
-.quote {border-left:3px solid #A855F7;background:rgba(168,85,247,.09);padding:.9rem 1rem;border-radius:0 10px 10px 0;color:#E9D5FF;line-height:1.6;margin:.8rem 0;}
-.sidebar-brand {font:800 1.35rem 'Manrope',sans-serif;color:white;letter-spacing:-.05em;}
-.sidebar-brand span {color:#D8B4FE;}
-.sidebar-caption {color:#9D8CBF;font:500 .62rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;}
-.footer {color:#83749F;border-top:1px solid #45336C;padding-top:.9rem;margin-top:1.6rem;font:500 .63rem 'DM Mono',monospace;letter-spacing:.06em;}
-div[data-testid="stAlert"] {background:#21183B;border:1px solid #55417D;color:#E9D5FF;}
-[data-testid="stExpander"] {background:rgba(33,24,59,.45);border:1px solid #45336C;border-radius:12px;}
+html, body, [class*="css"] { font-family: Inter, Arial, sans-serif; }
+.stApp {
+  background:
+    radial-gradient(ellipse 78% 46% at 82% -9%, rgba(132, 54, 204, .34) 0%, rgba(101, 43, 159, .15) 34%, transparent 68%),
+    radial-gradient(ellipse 46% 40% at 3% 82%, rgba(105, 45, 164, .22) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 28% at 100% 52%, rgba(88, 34, 139, .13) 0%, transparent 72%),
+    linear-gradient(135deg, #100719 0%, #160A25 46%, #0A0612 100%);
+  color: var(--text);
+}
+.block-container { max-width: 1540px; padding: 1.2rem 2.0rem 3.2rem; }
+header[data-testid="stHeader"] { background: transparent; }
+#MainMenu, footer { visibility: hidden; }
+h1, h2, h3, h4 { color: var(--text); font-family: Inter, Arial, sans-serif; letter-spacing: -.025em; }
+p, li, label { color: var(--muted); }
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, rgba(17, 8, 29, .98) 0%, rgba(13, 7, 23, .98) 100%);
+  border-right: 1px solid rgba(174, 126, 219, .25);
+}
+[data-testid="stSidebar"] > div:first-child { padding-top: 1.2rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+  padding: 8px 10px; border-radius: 6px; color: #C5BCD3;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(180,154,232,.09); }
+[data-testid="stMetric"] {
+  background: linear-gradient(145deg, rgba(48, 27, 72, .94) 0%, rgba(24, 14, 39, .98) 100%);
+  border: 1px solid rgba(181, 129, 230, .34); border-left: 3px solid #B66AEE;
+  border-radius: 9px; padding: 14px 16px; min-height: 96px;
+  box-shadow: 0 8px 24px rgba(4, 2, 12, .20);
+}
+[data-testid="stMetricLabel"] { color: #D2C4E4; font-size: .75rem; font-weight: 600; }
+[data-testid="stMetricValue"] { color: #FCF9FF; font-family: 'DM Mono', monospace; font-size: 1.72rem; }
+[data-testid="stMetricDelta"] { font-family: 'DM Mono', monospace; }
+[data-testid="stTabs"] button { color: #C2B8D1; font-weight: 600; }
+[data-testid="stTabs"] button[aria-selected="true"] { color: #E0D2F7; border-bottom-color: var(--accent); }
+div[data-baseweb="select"] > div { background: #211832; border-color: #4A3B5D; }
+.stButton > button {
+  background: #2A203B; color: #F0EAF7; border: 1px solid #57466F;
+  border-radius: 6px; font-weight: 600;
+}
+.stButton > button:hover { background: #37294D; color: #FFFFFF; border-color: #8C78AC; }
+hr { border-color: var(--line-soft); }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 7px; }
+.stPlotlyChart {
+  border: 1px solid #342744; border-radius: 8px; padding: 2px;
+  background: rgba(23,17,39,.72); box-shadow: none;
+}
+.eyebrow { color: #C2A9ED; font: 500 .65rem 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .42rem; }
+.hero { padding: 1.12rem 0 1.15rem; border-bottom: 1px solid #3B2D50; margin-bottom: 1.28rem; }
+.hero-title { color: #F6F2F9; font: 400 clamp(2.35rem, 4.3vw, 3.8rem)/1.04 'DM Serif Display', Georgia, serif; letter-spacing: -.025em; margin: .14rem 0 .46rem; }
+.hero-title span { color: #B99BEA; }
+.hero-sub { color: #C4BBD2; max-width: 1020px; font-size: .92rem; line-height: 1.58; margin-bottom: .78rem; }
+.hero-meta { color: #A294B7; font: 500 .62rem 'DM Mono', monospace; letter-spacing: .10em; text-transform: uppercase; }
+.panel { background: linear-gradient(150deg, #1B142B 0%, #171127 100%); border: 1px solid #3B2D50; border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: .8rem; box-shadow: none; }
+.panel-title { color: #F0EBF6; font: 600 .94rem Inter, Arial, sans-serif; margin-bottom: .38rem; }
+.panel-sub { color: #C0B6D0; font-size: .80rem; line-height: 1.58; }
+.section-heading { font: 650 1.13rem Inter, Arial, sans-serif; color: #F0EBF6; letter-spacing: -.025em; margin: .92rem 0 .22rem; }
+.section-description { color: #B6ABC7; font-size: .81rem; margin-bottom: .76rem; line-height: 1.5; }
+.pill { display: inline-block; padding: 4px 8px; border-radius: 4px; font: 600 .61rem 'DM Mono', monospace; letter-spacing: .035em; border: 1px solid transparent; }
+.pill-good { color: #B3D0C7; background: rgba(126,170,160,.10); border-color: rgba(126,170,160,.26); }
+.pill-warn { color: #E0C99E; background: rgba(198,168,120,.10); border-color: rgba(198,168,120,.25); }
+.pill-risk { color: #DCAAB0; background: rgba(199,131,141,.10); border-color: rgba(199,131,141,.25); }
+.pill-neutral { color: #D0C2E8; background: rgba(180,154,232,.09); border-color: rgba(180,154,232,.23); }
+.quote { border-left: 2px solid #A98DDA; background: rgba(180,154,232,.06); padding: .82rem 1rem; border-radius: 0 6px 6px 0; color: #E1D9EA; line-height: 1.6; margin: .76rem 0; }
+.sidebar-brand { font: 700 1.23rem Inter, Arial, sans-serif; color: #F4F0F8; letter-spacing: -.035em; }
+.sidebar-brand span { color: #B99BEA; }
+.sidebar-caption { color: #A294B7; font: 500 .60rem 'DM Mono', monospace; letter-spacing: .10em; text-transform: uppercase; }
+.footer { color: #8D819F; border-top: 1px solid var(--line-soft); padding-top: .8rem; margin-top: 1.4rem; font: 500 .60rem 'DM Mono', monospace; letter-spacing: .05em; }
+div[data-testid="stAlert"] { background: #211832; border: 1px solid #514065; color: #E7DFEF; }
+[data-testid="stExpander"] { background: #171127; border: 1px solid #382B4B; border-radius: 7px; }
+[data-testid="stExpander"] summary { color: #E7DFEF; }
+.deal-card {
+  background: linear-gradient(145deg, rgba(42, 24, 63, .94), rgba(19, 12, 31, .97));
+  border: 1px solid rgba(166, 115, 213, .30); border-radius: 9px;
+  padding: 15px 16px 14px; min-height: 188px; margin-bottom: 12px;
+  box-shadow: 0 8px 22px rgba(3, 1, 10, .16);
+}
+.deal-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:11px; }
+.deal-card-title { color:#F4EEF9; font:600 .93rem Inter,Arial,sans-serif; line-height:1.35; }
+.deal-card-status { color:#E6D4F7; background:rgba(174,106,220,.12); border:1px solid rgba(174,106,220,.30); border-radius:4px; padding:3px 6px; font:600 .57rem 'DM Mono',monospace; white-space:nowrap; }
+.deal-card-status.good { color:#A8E0D3; background:rgba(85,199,181,.10); border-color:rgba(85,199,181,.28); }
+.deal-card-status.warn { color:#F0D09A; background:rgba(228,185,111,.10); border-color:rgba(228,185,111,.27); }
+.deal-card-status.risk { color:#F0AAB7; background:rgba(225,138,154,.10); border-color:rgba(225,138,154,.27); }
+.deal-card-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+.deal-card-label { color:#A997BD; font:500 .59rem 'DM Mono',monospace; letter-spacing:.07em; text-transform:uppercase; }
+.deal-card-value { color:#F3EDF9; font:600 .88rem 'DM Mono',monospace; margin-top:3px; }
+.deal-card-note { color:#BBAECD; font-size:.69rem; line-height:1.45; border-top:1px solid rgba(166,115,213,.18); padding-top:9px; margin-top:8px; }
+.takeaway-row { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid rgba(174,126,219,.19); }
+.takeaway-row:last-child { border-bottom:0; }
+.takeaway-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:7px; color:#F6EFFF; background:linear-gradient(145deg,rgba(152,80,211,.38),rgba(82,45,123,.26)); border:1px solid rgba(189,135,236,.32); font:600 .83rem 'DM Mono',monospace; }
+.takeaway-title { color:#F4EEF9; font-weight:700; font-size:.84rem; margin-bottom:3px; }
+.takeaway-text { color:#C1B3D2; font-size:.75rem; line-height:1.48; }
+.small-caveat { color:#A997BD; font-size:.68rem; line-height:1.48; margin-top:.35rem; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -179,40 +232,68 @@ def evidence_group(value: str) -> str:
 
 
 def style_chart(fig, height=340, showlegend=True):
+    """Readable executive chart styling on the approved deep-plum surface."""
+    axis_tick = dict(family="Inter", color="#E4D9F0", size=11)
+    axis_title = dict(family="Inter", color="#F1E8FA", size=12)
+    axis_common = dict(
+        tickfont=axis_tick,
+        title=dict(font=axis_title),
+        gridcolor="rgba(205,176,232,.17)",
+        zerolinecolor="rgba(205,176,232,.31)",
+        linecolor="rgba(205,176,232,.43)",
+        tickcolor="#C3A9DE",
+        automargin=True,
+    )
     fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="DM Sans", color="#D8CFF0", size=11),
-        title_font=dict(family="Manrope", color="#F7F4FF", size=15),
+        font=dict(family="Inter", color="#E8DFF1", size=11),
+        title_font=dict(family="Inter", color="#FBF7FF", size=15),
         height=height,
-        margin=dict(l=18, r=18, t=38, b=28),
+        margin=dict(l=18, r=28, t=30, b=30),
         showlegend=showlegend,
-        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color="#C9BCE4", size=10)),
-        xaxis=dict(gridcolor="rgba(184,172,211,.12)", zerolinecolor="rgba(184,172,211,.2)"),
-        yaxis=dict(gridcolor="rgba(184,172,211,.12)", zerolinecolor="rgba(184,172,211,.2)"),
+        colorway=["#B86CF0", "#55C7B5", "#E4B96F", "#E18A9A", "#9D91D8", "#9290A8"],
+        legend=dict(
+            bgcolor="rgba(23,17,39,.92)",
+            bordercolor="rgba(192,182,208,.20)",
+            borderwidth=1,
+            font=dict(family="Inter", color="#DED6E7", size=10),
+        ),
+        xaxis=axis_common,
+        yaxis=axis_common,
+        hoverlabel=dict(
+            bgcolor="#211832",
+            bordercolor="#746188",
+            font=dict(family="Inter", color="#FFFFFF", size=11),
+        ),
     )
     return fig
 
 
-def donut_chart(labels, values, colors, centre_text, height=245):
-    fig = go.Figure(go.Pie(
-        labels=labels,
-        values=values,
-        hole=.72,
-        sort=False,
-        textinfo="none",
-        marker=dict(colors=colors, line=dict(color="#17132B", width=4)),
-        hovertemplate="%{label}<br>%{value} item(s) · %{percent}<extra></extra>",
+def distribution_chart(labels, values, colors=None, centre_text=None, height=245):
+    """Compact horizontal count chart; uses only supplied or observed counts."""
+    rows = pd.DataFrame({"Category": list(labels), "Count": list(values)})
+    rows["Count"] = pd.to_numeric(rows["Count"], errors="coerce").fillna(0)
+    if rows.empty:
+        fig = go.Figure()
+        fig.add_annotation(text="No evidence rows available", x=.5, y=.5, xref="paper", yref="paper", showarrow=False, font=dict(color="#C0B6D0"))
+        fig.update_layout(height=height)
+        return style_chart(fig, height, False)
+    # Keep input order so displayed category/status order is stable and interpretable.
+    palette = list(colors) if colors is not None else ["#B76AEF"] * len(rows)
+    if len(palette) < len(rows):
+        palette += ["#9299AA"] * (len(rows) - len(palette))
+    fig = go.Figure(go.Bar(
+        x=rows["Count"], y=rows["Category"], orientation="h",
+        marker=dict(color=palette[:len(rows)], line=dict(width=0)),
+        text=rows["Count"].astype(int).astype(str), textposition="outside",
+        cliponaxis=False,
+        hovertemplate="%{y}<br>%{x} item(s)<extra></extra>",
     ))
-    fig.add_annotation(text=centre_text, x=.5, y=.5, showarrow=False,
-                       font=dict(family="Manrope", size=20, color="#FFFFFF"))
-    fig.update_layout(
-        template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        height=height, margin=dict(l=4, r=4, t=8, b=34),
-        legend=dict(orientation="h", y=-.12, x=.5, xanchor="center", font=dict(size=9, color="#C9BCE4")),
-    )
-    return fig
+    fig.update_layout(showlegend=False, height=height, bargap=.40, xaxis_title="Number of records", yaxis_title="")
+    fig.update_xaxes(rangemode="tozero", dtick=1)
+    return style_chart(fig, height, False)
 
 
 def safe_table(df: pd.DataFrame, height=None):
@@ -222,7 +303,7 @@ def safe_table(df: pd.DataFrame, height=None):
         return
 
     table_kwargs = {
-        "use_container_width": True,
+        "width": "stretch",
         "hide_index": True,
     }
     # Streamlit only accepts a positive integer, "stretch", or "content".
@@ -385,8 +466,7 @@ st.markdown(
 <div class="hero">
   <div class="eyebrow">India M&A · 2014—2023 · Executive research terminal</div>
   <div class="hero-title">The Price of <span>Growth.</span></div>
-  <div class="hero-sub">A transaction-level review of what buyers paid, the operating performance embedded in those prices,
-  what management committed to deliver, and what the post-deal evidence can actually support.</div>
+  <div class="hero-sub">A transaction-level review of what buyers paid, the operating performance embedded in those prices, what management committed to deliver, and what the post-deal evidence can actually support.</div>
   <div class="hero-meta">6 FLAGSHIP DEALS &nbsp;·&nbsp; 14 COMPARISON DEALS &nbsp;·&nbsp; 10 TRACKED PROMISES &nbsp;·&nbsp; EVIDENCE-GRADED CONCLUSIONS</div>
 </div>
 """,
@@ -396,107 +476,227 @@ st.markdown(
 # ============================= PAGE 1: COMMAND CENTRE =======================
 if page == "Executive command centre":
     st.markdown('<div class="eyebrow">01 / Executive briefing</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Portfolio pulse</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-description">A senior-management view of transaction coverage, valuation status, operating hurdles and commitment delivery.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-heading">Executive command centre</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-description">A transaction-level view of valuation expectations, deal pricing, management delivery and evidence quality. All metrics below are calculated from the project inputs currently loaded.</div>',
+        unsafe_allow_html=True,
+    )
 
-    promise_count = len(promise_df)
-    dcf_count = len(active_cases)
-    modelled_count = 2  # Sun Pharma and LTI are the two cases with a reconciled EV input in the current engine.
-    provisional_count = 1 if "Zomato–Blinkit" in active_cases else 0
-    deal_count = len(deal_df) if not deal_df.empty else 6
-    comp_count = 14  # project research universe; not presented as a calculated KPI.
-    p1, p2, p3, p4 = st.columns(4)
-    p1.metric("Flagship transactions", f"{deal_count:02d}", help="Six transactions selected for the primary case-study analysis.")
-    p2.metric("Management commitments", f"{promise_count:02d}" if promise_count else "10", help="Rows in cache/promise_table.csv, when available.")
-    p3.metric("Live DCF cases", f"{dcf_count:02d}", help="Two modelled EV cases and one provisional Zomato equity-value proxy.")
-    p4.metric("Comparison deals", f"{comp_count:02d}", help="Supporting comparison universe tracked in the research project.")
+    # Solve every active case once and retain the exact assumptions beside the output.
+    solved_cases = []
+    growth_rows = []
+    for name, case in active_cases.items():
+        result = solve_case(case)
+        if result.get("growth") is not None:
+            growth = float(result["growth"])
+            solved_cases.append((name, case, growth))
+            growth_rows.append({
+                "Transaction": name,
+                "Measure": "Price-implied 5Y CAGR",
+                "Growth (%)": growth * 100,
+                "Provisional": "Yes" if "Zomato" in name else "No",
+            })
+            growth_rows.append({
+                "Transaction": name,
+                "Measure": "Historical benchmark",
+                "Growth (%)": float(case.prior_growth) * 100,
+                "Provisional": "Yes" if "Zomato" in name else "No",
+            })
 
-    main_col, rail_col = st.columns([1.75, 1], gap="large")
-    with main_col:
-        st.markdown('<div class="section-heading">Growth hurdle vs. historical record</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-description">The price-implied five-year revenue CAGR compared with each target\'s selected pre-deal growth benchmark. This is a valuation hurdle, not a return forecast.</div>', unsafe_allow_html=True)
-        growth_rows = []
-        for name, case in active_cases.items():
-            result = solve_case(case)
-            if result.get("growth") is not None:
-                growth_rows.append({"Deal": name, "Growth measure": "Price-implied CAGR", "Growth": result["growth"], "Benchmark": case.prior_growth})
-                growth_rows.append({"Deal": name, "Growth measure": "Prior target growth", "Growth": case.prior_growth, "Benchmark": case.prior_growth})
+    implied_values = [x[2] * 100 for x in solved_cases]
+    historical_values = [x[1].prior_growth * 100 for x in solved_cases]
+    premium_values = [(x[2] - x[1].prior_growth) * 100 for x in solved_cases]
+    median_implied = float(np.median(implied_values)) if implied_values else np.nan
+    median_historical = float(np.median(historical_values)) if historical_values else np.nan
+    median_premium = float(np.median(premium_values)) if premium_values else np.nan
+    median_wacc = float(np.median([x[1].wacc * 100 for x in solved_cases])) if solved_cases else np.nan
+
+    # Executive KPI strip: medians avoid implying a single deal represents the whole sample.
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Median implied 5Y CAGR", percent(median_implied, already_pct=True))
+    k2.metric("Median historical benchmark", percent(median_historical, already_pct=True))
+    k3.metric("Median growth premium", f"{median_premium:+.1f} pp" if pd.notna(median_premium) else "N/A")
+    k4.metric("Median model WACC", percent(median_wacc, already_pct=True))
+    st.caption(
+        f"Coverage: {len(deal_df) if not deal_df.empty else 6} flagship deals · 14 comparison deals · "
+        f"{len(promise_df) if not promise_df.empty else 10} tracked promises · {len(solved_cases)} solvable reverse-DCF cases. "
+        "Zomato is included as a provisional equity-value proxy; PVR and HDFC are not included in this EV-based DCF median."
+    )
+
+    # Main chart and concise, investment-committee-style takeaways.
+    chart_col, takeaway_col = st.columns([1.22, .92], gap="large")
+    with chart_col:
+        st.markdown('<div class="section-heading">Growth embedded in transaction prices</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-description">Model-implied first-five-year revenue CAGR versus each target’s selected pre-deal growth benchmark.</div>', unsafe_allow_html=True)
         if growth_rows:
-            growth_df = pd.DataFrame(growth_rows)
-            fig = px.bar(
-                growth_df, x="Growth", y="Deal", color="Growth measure", barmode="group", orientation="h",
-                text=growth_df["Growth"].map(lambda x: f"{x:.1%}"),
-                color_discrete_map={"Price-implied CAGR": "#B56BFF", "Prior target growth": "#45D6CF"},
-                category_orders={"Deal": list(active_cases.keys())[::-1]},
+            chart_df = pd.DataFrame(growth_rows)
+            fig = go.Figure()
+            deal_order = [x[0] for x in solved_cases]
+            implied_df = chart_df[chart_df["Measure"] == "Price-implied 5Y CAGR"]
+            history_df = chart_df[chart_df["Measure"] == "Historical benchmark"]
+            fig.add_trace(go.Bar(
+                y=deal_order,
+                x=[float(implied_df.loc[implied_df["Transaction"] == d, "Growth (%)"].iloc[0]) for d in deal_order],
+                name="Price-implied CAGR",
+                orientation="h",
+                marker=dict(color="#B76AEF", line=dict(color="#D7A7FF", width=.7)),
+                text=[f"{float(implied_df.loc[implied_df['Transaction'] == d, 'Growth (%)'].iloc[0]):.1f}%" for d in deal_order],
+                textposition="outside", cliponaxis=False,
+                hovertemplate="%{y}<br>Price-implied CAGR: %{x:.1f}%<extra></extra>",
+            ))
+            fig.add_trace(go.Bar(
+                y=deal_order,
+                x=[float(history_df.loc[history_df["Transaction"] == d, "Growth (%)"].iloc[0]) for d in deal_order],
+                name="Historical benchmark",
+                orientation="h",
+                marker=dict(color="#55C7B5", line=dict(color="#8AE0D3", width=.7)),
+                text=[f"{float(history_df.loc[history_df['Transaction'] == d, 'Growth (%)'].iloc[0]):.1f}%" for d in deal_order],
+                textposition="outside", cliponaxis=False,
+                hovertemplate="%{y}<br>Historical benchmark: %{x:.1f}%<extra></extra>",
+            ))
+            fig.update_layout(barmode="group", bargap=.30, height=345, xaxis_title="Annual revenue growth (%)", yaxis_title="", legend=dict(orientation="h", y=1.16, x=0))
+            fig.update_xaxes(rangemode="tozero", ticksuffix="%")
+            style_chart(fig, 345, True)
+            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        else:
+            st.info("No active reverse-DCF case currently returns a solvable growth result.")
+
+    with takeaway_col:
+        st.markdown('<div class="section-heading">Executive takeaways</div>', unsafe_allow_html=True)
+        if solved_cases:
+            highest = max(solved_cases, key=lambda x: x[2])
+            lowest = min(solved_cases, key=lambda x: x[2])
+            highest_gap = (highest[2] - highest[1].prior_growth) * 100
+            take1 = (
+                f"{highest[0]} has the highest model-implied hurdle at {highest[2]:.1%}, "
+                f"versus its {highest[1].prior_growth:.1%} historical benchmark."
             )
-            fig.update_traces(textposition="outside", cliponaxis=False)
-            fig.update_xaxes(tickformat=".0%", title="Annual revenue growth", zeroline=True)
-            fig.update_layout(barmode="group", height=335, margin=dict(l=8, r=58, t=10, b=28), legend=dict(orientation="h", y=1.12))
-            style_chart(fig, 335)
-            st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+            take2 = (
+                f"The implied CAGR range is {lowest[2]:.1%}–{highest[2]:.1%} across the "
+                f"{len(solved_cases)} currently solvable cases; assumptions and valuation bases differ by deal."
+            )
         else:
-            st.info("Reverse-DCF cases did not return a solvable growth result under the current model inputs.")
+            take1 = "No active case currently returns a solvable implied growth rate."
+            take2 = "Review model inputs and valuation bases before drawing a portfolio-level conclusion."
 
-    with rail_col:
-        st.markdown('<div class="section-heading">Valuation coverage</div>', unsafe_allow_html=True)
-        coverage_labels = ["EV modelled", "Provisional EV proxy", "EV pending", "Separate bank method"]
-        coverage_values = [2, 1, 2, 1]
-        coverage_colors = ["#8B5CF6", "#E879F9", "#FB7185", "#45D6CF"]
-        st.plotly_chart(donut_chart(coverage_labels, coverage_values, coverage_colors, "6<br>DEALS", 245), use_container_width=True, config={"displayModeBar": False})
-        st.caption("Two modelled EV cases · one provisional proxy · two pending reconciliations · one bank-specific method.")
+        met_n = int((promise_df["status_group"] == "Met").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
+        adverse_n = int((promise_df["status_group"] == "Missed / not delivered").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
+        untestable_n = int((promise_df["status_group"] == "Not testable").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
+        take3 = f"Promise evidence is mixed: {met_n} marked met, {adverse_n} missed / not delivered and {untestable_n} not testable in the current ledger."
+        takeaways = [
+            ("01", "Growth expectations are deal-specific.", take1),
+            ("02", "Cross-deal comparison needs judgement.", take2),
+            ("03", "Disclosure constrains the delivery verdict.", take3),
+        ]
+        takeaway_html = '<div class="panel">'
+        for number, title, body in takeaways:
+            takeaway_html += (
+                f'<div class="takeaway-row"><div class="takeaway-num">{number}</div>'
+                f'<div><div class="takeaway-title">{escape(title)}</div>'
+                f'<div class="takeaway-text">{escape(body)}</div></div></div>'
+            )
+        takeaway_html += '</div>'
+        st.markdown(takeaway_html, unsafe_allow_html=True)
 
-    st.markdown("")
-    ring_a, ring_b, ring_c = st.columns([1, 1, 1.15], gap="large")
-    with ring_a:
-        st.markdown('<div class="section-heading">Promise outcomes</div>', unsafe_allow_html=True)
-        if not promise_df.empty:
-            groups = promise_df["status_group"].value_counts()
-            labels = groups.index.tolist()
-            vals = groups.values.tolist()
-            color_map = {"Met":"#45D6CF", "Largely met":"#A3E635", "Mixed / neutral":"#FBBF24", "Not confirmed":"#C084FC", "Missed / not delivered":"#FB7185", "Not testable":"#64748B", "Other / review":"#94A3B8"}
-            st.plotly_chart(donut_chart(labels, vals, [color_map.get(x, "#94A3B8") for x in labels], f"{len(promise_df)}<br>PROMISES", 250), use_container_width=True, config={"displayModeBar": False})
-            st.caption("Status groups are a display summary; see the full promise ledger for exact wording.")
+    # Second analytical row: price paid and promise outcomes.
+    st.markdown('<div class="section-heading">Pricing and delivery evidence</div>', unsafe_allow_html=True)
+    price_col, promise_col = st.columns(2, gap="large")
+    with price_col:
+        st.markdown("**Recorded premium to reference price**")
+        if not universe_df.empty and "Premium (%)" in universe_df.columns:
+            prem = universe_df[["Transaction", "Premium (%)"]].copy()
+            prem["Premium (%)"] = pd.to_numeric(prem["Premium (%)"], errors="coerce")
+            prem = prem.dropna(subset=["Premium (%)"])
+            if not prem.empty:
+                prem = prem.sort_values("Premium (%)")
+                prem_colors = ["#55C7B5" if v < 0 else "#B76AEF" if v < 10 else "#E4B96F" for v in prem["Premium (%)"]]
+                figp = go.Figure(go.Bar(
+                    x=prem["Premium (%)"], y=prem["Transaction"], orientation="h",
+                    marker=dict(color=prem_colors, line=dict(color="rgba(255,255,255,.18)", width=.6)),
+                    text=prem["Premium (%)"].map(lambda v: f"{v:+.1f}%"), textposition="outside", cliponaxis=False,
+                    hovertemplate="%{y}<br>Recorded premium: %{x:.2f}%<extra></extra>",
+                ))
+                figp.add_vline(x=0, line_color="#D8C5EA", line_width=1)
+                figp.update_layout(height=300, xaxis_title="Premium / (discount) (%)", yaxis_title="")
+                style_chart(figp, 300, False)
+                st.plotly_chart(figp, width="stretch", config={"displayModeBar": False})
+                st.markdown('<div class="small-caveat">Premiums use deal-specific reference prices and dates from the input file; they are not perfectly comparable. Blinkit is a private target, so no public-market premium is reported.</div>', unsafe_allow_html=True)
+            else:
+                st.info("No numeric premium observations are available.")
         else:
-            st.info("Promise ledger not found.")
-    with ring_b:
-        st.markdown('<div class="section-heading">Evidence quality</div>', unsafe_allow_html=True)
-        if not promise_df.empty and "evidence_group" in promise_df:
-            groups = promise_df["evidence_group"].value_counts()
-            labels = groups.index.tolist(); vals = groups.values.tolist()
-            colors = ["#45D6CF" if "Verifiable" == x else "#FBBF24" if "Partly" in x else "#FB7185" if "Not independently" in x else "#64748B" for x in labels]
-            st.plotly_chart(donut_chart(labels, vals, colors, "EVIDENCE<br>MIX", 250), use_container_width=True, config={"displayModeBar": False})
-            st.caption("Evidence grade is based on each ledger row's verifiability field, not a subjective quality score.")
+            st.info("Premium inputs are unavailable.")
+
+    with promise_col:
+        st.markdown("**Management promise outcomes**")
+        if not promise_df.empty and "status_group" in promise_df.columns:
+            outcome_counts = promise_df["status_group"].value_counts()
+            order = ["Met", "Largely met", "Mixed / neutral", "Not confirmed", "Missed / not delivered", "Not testable", "Other / review"]
+            outcome_counts = outcome_counts.reindex([x for x in order if x in outcome_counts.index])
+            promise_colours = {
+                "Met": "#55C7B5", "Largely met": "#83B9A7", "Mixed / neutral": "#E4B96F",
+                "Not confirmed": "#A79BC0", "Missed / not delivered": "#E18A9A",
+                "Not testable": "#7E7A91", "Other / review": "#9290A8",
+            }
+            figo = go.Figure(go.Bar(
+                x=outcome_counts.values, y=outcome_counts.index, orientation="h",
+                marker=dict(color=[promise_colours[x] for x in outcome_counts.index], line=dict(width=0)),
+                text=outcome_counts.values, textposition="outside", cliponaxis=False,
+                hovertemplate="%{y}<br>%{x} promise(s)<extra></extra>",
+            ))
+            figo.update_layout(height=300, xaxis_title="Number of promises", yaxis_title="")
+            figo.update_xaxes(rangemode="tozero", dtick=1)
+            style_chart(figo, 300, False)
+            st.plotly_chart(figo, width="stretch", config={"displayModeBar": False})
+            st.markdown('<div class="small-caveat">Outcome labels are taken from the ten-row promise ledger. “Not testable” is not treated as a failure.</div>', unsafe_allow_html=True)
         else:
-            st.info("No promise evidence classification is loaded.")
-    with ring_c:
-        st.markdown('<div class="section-heading">Consideration structure</div>', unsafe_allow_html=True)
-        if not deal_df.empty and "consideration" in deal_df:
-            mix = deal_df["consideration"].fillna("Not specified").str.title().value_counts()
-            st.plotly_chart(donut_chart(mix.index.tolist(), mix.values.tolist(), ["#8B5CF6", "#E879F9", "#45D6CF", "#FBBF24"], f"{len(deal_df)}<br>DEALS", 250), use_container_width=True, config={"displayModeBar": False})
-            st.caption("Transaction-level consideration label from deal_terms.csv; not a consideration-value weighting.")
+            st.info("Promise ledger not found. Run the existing promise-table pipeline to populate this analysis.")
+
+    # Deal coverage tiles preserve the original six transactions and the exact current diligence status.
+    st.markdown('<div class="section-heading">Flagship deal coverage</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-description">A compact transaction register. Valuation labels reflect the current input audit; pending and provisional values are not presented as completed valuations.</div>', unsafe_allow_html=True)
+    if not universe_df.empty:
+        card_rows = list(universe_df.iterrows())
+        for row_start in range(0, len(card_rows), 3):
+            card_cols = st.columns(3, gap="medium")
+            for col, (_, row) in zip(card_cols, card_rows[row_start:row_start + 3]):
+                status = str(row.get("Status", "REVIEW"))
+                status_lower = status.lower()
+                status_class = "good" if status_lower == "ev calculated" else "warn" if status_lower in {"provisional", "separate method"} else "risk" if status_lower == "pending" else ""
+                equity_value = money(row.get("Equity value (₹ cr)"))
+                # Only show EV multiples as cleared when the valuation status supports them.
+                if status_lower == "ev calculated":
+                    ev_value = money(row.get("Enterprise value (₹ cr)"))
+                    ev_rev = f"{num(row.get('EV / Revenue')):.2f}x" if pd.notna(num(row.get("EV / Revenue"))) else "N/A"
+                elif status_lower == "provisional":
+                    ev_value, ev_rev = "Provisional", "Provisional"
+                elif status_lower == "separate method":
+                    ev_value, ev_rev = "Not applicable", "Not applicable"
+                else:
+                    ev_value, ev_rev = "Pending reconciliation", "Not cleared"
+                premium_value = f"{num(row.get('Premium (%)')):+.1f}%" if pd.notna(num(row.get("Premium (%)"))) else "N/A"
+                title = escape(str(row.get("Transaction", "Transaction")))
+                note = escape(str(row.get("Status explanation", "Valuation inputs require review.")))
+                card_html = (
+                    f'<div class="deal-card"><div class="deal-card-head"><div class="deal-card-title">{title}</div>'
+                    f'<span class="deal-card-status {status_class}">{escape(status)}</span></div>'
+                    f'<div class="deal-card-grid"><div><div class="deal-card-label">Equity value</div><div class="deal-card-value">{equity_value}</div></div>'
+                    f'<div><div class="deal-card-label">Enterprise value</div><div class="deal-card-value">{ev_value}</div></div>'
+                    f'<div><div class="deal-card-label">EV / Revenue</div><div class="deal-card-value">{ev_rev}</div></div>'
+                    f'<div><div class="deal-card-label">Premium / (discount)</div><div class="deal-card-value">{premium_value}</div></div></div>'
+                    f'<div class="deal-card-note">{note}</div></div>'
+                )
+                with col:
+                    st.markdown(card_html, unsafe_allow_html=True)
+    else:
+        st.info("Deal-term data is unavailable.")
+
+    with st.expander("Full transaction register and dates"):
+        if not universe_df.empty:
+            cols = [c for c in ["Transaction", "Acquirer", "Target", "Announcement", "Close", "Consideration", "Equity value (₹ cr)", "Enterprise value (₹ cr)", "EV / Revenue", "EV / EBITDA", "Premium (%)", "Status"] if c in universe_df.columns]
+            safe_table(universe_df[cols])
         else:
-            st.info("Deal consideration inputs are not loaded.")
+            st.info("No transaction register is available.")
 
-    st.markdown('<div class="section-heading">Executive watchlist</div>', unsafe_allow_html=True)
-    watch = [
-        ("Zomato–Blinkit", "High growth hurdle", "The provisional equity-value proxy implies a demanding growth hurdle; net debt remains unavailable."),
-        ("LTI–Mindtree", "Margin delivery", "The 200 bps margin commitment is assessed against the pre-merger baseline; latest in-window margin remains below it."),
-        ("PVR–INOX", "Valuation reconciliation", "Historical acquisition-date EV and lease treatment must be reconciled before using the FY20 DCF case."),
-        ("Adani–Ambuja/ACC", "Enterprise value bridge", "Acquisition-date net debt and ACC minority interest remain unresolved."),
-    ]
-    cols = st.columns(2)
-    for i, (deal, tag, detail) in enumerate(watch):
-        with cols[i % 2]:
-            html_panel(deal, f'<span class="pill pill-warn">{tag}</span><div style="height:8px"></div><div class="panel-sub">{detail}</div>')
-
-    st.markdown('<div class="section-heading">Recent transaction milestones</div>', unsafe_allow_html=True)
-    if not deal_df.empty and {"deal", "announce_date", "close_date"}.issubset(deal_df.columns):
-        milestone = deal_df[["deal", "announce_date", "close_date", "consideration"]].copy()
-        milestone = milestone.sort_values("close_date", ascending=False)
-        milestone.columns = ["Transaction", "Announcement", "Completion", "Consideration"]
-        safe_table(milestone, height=245)
-
-# ============================== PAGE 2: VALUATION ============================
 elif page == "Valuation & reverse DCF":
     st.markdown('<div class="eyebrow">02 / Valuation laboratory</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-heading">What operating performance was priced in?</div>', unsafe_allow_html=True)
@@ -504,52 +704,81 @@ elif page == "Valuation & reverse DCF":
 
     selected = st.selectbox("Select transaction", list(active_cases.keys()))
     case = active_cases[selected]
-    left, right = st.columns([.82, 1.5], gap="large")
-    with left:
-        html_panel("Transaction inputs", f"<div class='panel-sub'>Valuation base: <b>{money(case.ev_cr)}</b><br>Starting revenue: <b>{money(case.revenue_cr)}</b><br>Starting EBIT margin: <b>{percent(case.start_margin)}</b><br>Selected historical growth: <b>{percent(case.prior_growth)}</b></div>")
+    input_col, analysis_col = st.columns([.86, 1.65], gap="large")
+    with input_col:
+        html_panel(
+            "Transaction inputs",
+            f"<div class='panel-sub'>Valuation base: <b>{money(case.ev_cr)}</b><br>Starting revenue: <b>{money(case.revenue_cr)}</b><br>Starting EBIT margin: <b>{percent(case.start_margin)}</b><br>Historical growth benchmark: <b>{percent(case.prior_growth)}</b></div>",
+        )
         target_margin = st.slider("Target EBIT margin", 2.0, 30.0, float(case.target_margin * 100), .5, key="vp_margin") / 100
         wacc = st.slider("WACC", 7.0, 22.0, float(case.wacc * 100), .1, key="vp_wacc") / 100
         s2c = st.slider("Sales-to-capital ratio", .5, 5.0, float(case.sales_to_capital), .1, key="vp_s2c")
-        st.caption("The model uses a 10-year FCFF forecast, 25.17% tax rate, 5% terminal growth and a five-year margin ramp.")
+        st.caption("10-year FCFF · 25.17% tax · 5.0% terminal growth · five-year EBIT-margin ramp.")
+
     result = solve_case(case, target_margin, wacc, s2c)
     growth = result.get("growth")
-    with right:
-        k1, k2, k3 = st.columns(3)
+    with analysis_col:
+        k1, k2, k3, k4 = st.columns(4)
         k1.metric("Implied 5Y CAGR", percent(growth))
         k2.metric("Historical benchmark", percent(case.prior_growth))
         k3.metric("Growth premium / (discount)", f"{(growth-case.prior_growth)*100:+.1f} pp" if growth is not None else "N/A")
+        k4.metric("Selected WACC", percent(wacc))
+
         if growth is not None:
-            gauge = go.Figure(go.Indicator(
-                mode="gauge+number", value=growth * 100,
-                number={"suffix":"%", "font":{"family":"DM Mono", "color":"#FFFFFF", "size":30}},
-                title={"text":"Price-implied revenue CAGR · first five years", "font":{"color":"#D8CFF0", "size":13}},
-                gauge={"axis":{"range":[-5,150],"tickcolor":"#B8ACD3"},
-                       "bar":{"color":"#C084FC"},"bgcolor":"#21183B","bordercolor":"#45336C",
-                       "steps":[{"range":[-5,case.prior_growth*100],"color":"rgba(69,214,207,.18)"},
-                                {"range":[case.prior_growth*100,150],"color":"rgba(232,121,249,.12)"}],
-                       "threshold":{"line":{"color":"#45D6CF","width":4},"thickness":.8,"value":case.prior_growth*100}},
-            ))
-            style_chart(gauge, 280, False)
-            st.plotly_chart(gauge, use_container_width=True, config={"displayModeBar":False})
-            comp = pd.DataFrame({"Benchmark": ["Historical growth", "Price-implied growth"], "CAGR": [case.prior_growth, growth]})
-            fig = px.bar(comp, x="Benchmark", y="CAGR", color="Benchmark", text=comp["CAGR"].map(lambda x:f"{x:.1%}"),
-                         color_discrete_sequence=["#45D6CF", "#B56BFF"])
-            fig.update_traces(textposition="outside")
-            fig.update_yaxes(tickformat=".0%", title="Annual revenue CAGR")
-            style_chart(fig, 280, False)
-            st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False})
+            comparison = pd.DataFrame({
+                "Benchmark": ["Historical growth", "Price-implied growth"],
+                "CAGR": [case.prior_growth, growth],
+            })
+            fig = px.bar(
+                comparison, x="Benchmark", y="CAGR", color="Benchmark", text=comparison["CAGR"].map(lambda x: f"{x:.1%}"),
+                color_discrete_map={"Historical growth": "#55C7B5", "Price-implied growth": "#B76AEF"},
+            )
+            fig.update_traces(textposition="outside", cliponaxis=False)
+            fig.update_yaxes(tickformat=".0%", title="Annual revenue CAGR", rangemode="tozero")
+            fig.update_layout(showlegend=False, height=330, margin=dict(l=10, r=25, t=30, b=38))
+            style_chart(fig, 330, False)
+            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
         else:
             st.warning(result.get("message", "No solution within the model's search range."))
+
     if "Zomato" in selected:
-        st.warning("Provisional case: the 100% implied equity value is used as an EV proxy because standalone acquisition-date net debt is not available.")
+        st.warning("Provisional valuation: implied 100% equity value is used as an EV proxy because standalone acquisition-date net debt is unavailable.")
+
+    st.markdown('<div class="section-heading">Sensitivity of the growth hurdle to target margin</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-description">The selected WACC and sales-to-capital assumption are held constant while target EBIT margin moves around the chosen case. This is an interactive diagnostic, not a replacement for the research sensitivity schedule.</div>', unsafe_allow_html=True)
+    margin_low = max(0.02, target_margin - 0.04)
+    margin_high = min(0.30, target_margin + 0.04)
+    margin_values = np.linspace(margin_low, margin_high, 9)
+    margin_rows = []
+    for margin_value in margin_values:
+        margin_result = solve_case(case, margin_value, wacc, s2c)
+        margin_rows.append({"Target EBIT margin": margin_value, "Implied revenue CAGR": margin_result.get("growth")})
+    margin_curve = pd.DataFrame(margin_rows).dropna(subset=["Implied revenue CAGR"])
+    if not margin_curve.empty:
+        fig_margin = px.line(
+            margin_curve, x="Target EBIT margin", y="Implied revenue CAGR", markers=True,
+            color_discrete_sequence=["#B76AEF"],
+        )
+        fig_margin.update_traces(line=dict(width=3), marker=dict(size=7))
+        fig_margin.update_xaxes(tickformat=".0%", title="Target EBIT margin")
+        fig_margin.update_yaxes(tickformat=".0%", title="Implied first-five-year CAGR")
+        style_chart(fig_margin, 300, False)
+        st.plotly_chart(fig_margin, width="stretch", config={"displayModeBar": False})
+    else:
+        st.info("No solvable points across the displayed margin interval under the current assumptions.")
+
     st.markdown('<div class="section-heading">Interpretation & model audit trail</div>', unsafe_allow_html=True)
     gap = growth - case.prior_growth if growth is not None else np.nan
     if pd.notna(gap):
-        interpretation = f"At the selected assumptions, the transaction valuation requires {abs(gap):.1%} {'more' if gap >= 0 else 'less'} annual revenue growth than the chosen historical benchmark. This compares a model-implied hurdle with a backward-looking period; it is not a probability-weighted forecast or proof of overpayment."
+        interpretation = (
+            f"At the selected assumptions, the transaction valuation requires {abs(gap):.1%} "
+            f"{'more' if gap >= 0 else 'less'} annual revenue growth than the selected historical benchmark. "
+            "This is a model-implied hurdle compared with a backward-looking period; it is not a probability-weighted forecast or proof of overpayment."
+        )
         st.markdown(f'<div class="quote">{interpretation}</div>', unsafe_allow_html=True)
     st.caption(case.source_note)
     with st.expander("Model conventions and key assumptions"):
-        st.markdown("- Forecast horizon: 10 years; revenue grows at the solved rate in years 1–5, then fades linearly to 5% in years 6–10.\n- EBIT margin ramps linearly from starting margin to target margin over five years.\n- FCFF deducts incremental revenue divided by sales-to-capital.\n- Tax rate: 25.17%; terminal growth: 5.0%.\n- The existing model applies no tax benefit to negative forecast EBIT, while terminal FCFF uses the positive-tax convention. This asymmetry is disclosed rather than silently corrected.")
+        st.markdown("- Forecast horizon: 10 years; revenue grows at the solved rate in years 1–5, then fades linearly to 5% in years 6–10.\n- EBIT margin ramps linearly from starting margin to selected target over five years.\n- FCFF deducts incremental revenue divided by sales-to-capital.\n- Tax rate: 25.17%; terminal growth: 5.0%.\n- The existing model applies no tax benefit to negative forecast EBIT, while terminal FCFF uses the positive-tax convention. This asymmetry is disclosed rather than silently corrected.")
 
 # ============================== PAGE 3: SENSITIVITY =========================
 elif page == "Sensitivity & scenarios":
@@ -564,14 +793,14 @@ elif page == "Sensitivity & scenarios":
     ylabels = [f"{w:.1%}" for w in waccs]
     fig = go.Figure(go.Heatmap(
         z=z, x=labels, y=ylabels,
-        colorscale=[[0,"#21183B"],[.30,"#5B21B6"],[.62,"#A855F7"],[1,"#F0ABFC"]],
-        colorbar={"title":{"text":"Implied CAGR (%)","font":{"color":"#E9D5FF"}},"tickfont":{"color":"#D8CFF0"}},
+        colorscale=[[0,"#182638"],[.30,"#43536B"],[.62,"#776EAA"],[1,"#C0B8ED"]],
+        colorbar={"title":{"text":"Implied CAGR (%)","font":{"color":"#E9D5FF"}},"tickfont":{"color":"#F3ECFF", "size":12}},
         hovertemplate="Target EBIT margin: %{x}<br>WACC: %{y}<br>Implied CAGR: %{z:.1f}%<extra></extra>",
         connectgaps=False,
     ))
     fig.update_layout(xaxis_title="Target EBIT margin", yaxis_title="WACC")
     style_chart(fig, 440, False)
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar":False})
 
     if not np.isnan(z).all():
         selected_wacc_idx = int(np.argmin(np.abs(np.array(waccs) - case.wacc)))
@@ -579,13 +808,13 @@ elif page == "Sensitivity & scenarios":
         curve = curve.dropna()
         if not curve.empty:
             fig2 = px.line(curve, x="Target EBIT margin", y="Implied CAGR", markers=True,
-                           color_discrete_sequence=["#E879F9"], text=curve["Implied CAGR"].map(lambda x:f"{x:.1f}%"))
+                           color_discrete_sequence=["#9B8AFB"], text=curve["Implied CAGR"].map(lambda x:f"{x:.1f}%"))
             fig2.update_traces(line=dict(width=4), marker=dict(size=10), textposition="top center")
             fig2.update_xaxes(tickformat=".0%")
             fig2.update_yaxes(title="Implied revenue CAGR", ticksuffix="%")
             style_chart(fig2, 310, False)
             st.markdown('<div class="section-heading">Margin sensitivity at base WACC</div>', unsafe_allow_html=True)
-            st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar":False})
+            st.plotly_chart(fig2, width="stretch", config={"displayModeBar":False})
     st.markdown('<div class="quote">This interactive grid is a diagnostic around the selected base case. It is distinct from the original research sensitivity outputs and from the separate PVR FY22-base exercise.</div>', unsafe_allow_html=True)
 
     if not sensitivity_df.empty:
@@ -630,11 +859,11 @@ elif page == "Deal intelligence":
             bridge_items = [("Equity value", row["Equity value (₹ cr)"]), ("Net debt", deal_metric(deal_df[deal_df["deal"] == selected_deal].iloc[0], ["target_net_debt_cr"]) if "deal" in deal_df else np.nan), ("Enterprise value", row["Enterprise value (₹ cr)"])]
             bridge_df = pd.DataFrame([{"Component":k,"₹ crore":num(v)} for k,v in bridge_items if pd.notna(num(v))])
             if not bridge_df.empty:
-                figb = px.bar(bridge_df, x="Component", y="₹ crore", color="Component", text=bridge_df["₹ crore"].map(lambda x:f"₹{x:,.0f} cr"), color_discrete_sequence=["#8B5CF6","#45D6CF","#E879F9"])
+                figb = px.bar(bridge_df, x="Component", y="₹ crore", color="Component", text=bridge_df["₹ crore"].map(lambda x:f"₹{x:,.0f} cr"), color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
                 figb.update_traces(textposition="outside")
                 figb.update_layout(showlegend=False, yaxis_title="₹ crore", xaxis_title="")
                 style_chart(figb, 300, False)
-                st.plotly_chart(figb, use_container_width=True, config={"displayModeBar":False})
+                st.plotly_chart(figb, width="stretch", config={"displayModeBar":False})
             else:
                 st.info("A complete equity-to-enterprise-value bridge is not available for this transaction.")
 
@@ -666,28 +895,40 @@ elif page == "Promises & synergy delivery":
     if promise_df.empty:
         st.warning("cache/promise_table.csv is not present. Run data_pipeline/promise_table.py to generate the ten-promise ledger.")
     else:
-        a,b,c,d = st.columns(4)
-        a.metric("Tracked promises", len(promise_df))
-        a.metric("Explicitly met", int((promise_df["status_group"] == "Met").sum()))
-        a.metric("Adverse outcomes", int((promise_df["status_group"] == "Missed / not delivered").sum()))
-        a.metric("Not testable", int((promise_df["status_group"] == "Not testable").sum()))
+        a, b, c, d = st.columns(4, gap="medium")
 
+        a.metric("Tracked promises", len(promise_df))
+
+        b.metric(
+            "Explicitly met",
+            int((promise_df["status_group"] == "Met").sum())
+        )
+
+        c.metric(
+            "Adverse outcomes",
+            int((promise_df["status_group"] == "Missed / not delivered").sum())
+        )
+
+        d.metric(
+            "Not testable",
+            int((promise_df["status_group"] == "Not testable").sum())
+        )
         left, right = st.columns([1, 1.4], gap="large")
         with left:
             st.markdown('<div class="section-heading">Outcome distribution</div>', unsafe_allow_html=True)
             counts = promise_df["status_group"].value_counts()
             labels = counts.index.tolist(); vals = counts.values.tolist()
-            cmap = {"Met":"#45D6CF","Largely met":"#A3E635","Mixed / neutral":"#FBBF24","Not confirmed":"#C084FC","Missed / not delivered":"#FB7185","Not testable":"#64748B","Other / review":"#94A3B8"}
-            st.plotly_chart(donut_chart(labels, vals, [cmap.get(x,"#94A3B8") for x in labels], f"{len(promise_df)}<br>TRACKED", 300), use_container_width=True, config={"displayModeBar":False})
+            cmap = {"Met":"#78A99A","Largely met":"#9BAF9E","Mixed / neutral":"#C9A66B","Not confirmed":"#8795A8","Missed / not delivered":"#C77D7D","Not testable":"#68788D","Other / review":"#8291A5"}
+            st.plotly_chart(distribution_chart(labels, vals, [cmap.get(x,"#94A3B8") for x in labels], f"{len(promise_df)}<br>TRACKED", 300), width="stretch", config={"displayModeBar":False})
         with right:
             st.markdown('<div class="section-heading">Evidence verifiability</div>', unsafe_allow_html=True)
             ev = promise_df["evidence_group"].value_counts()
             evdf = pd.DataFrame({"Evidence grade":ev.index,"Count":ev.values})
             fige = px.bar(evdf, x="Count", y="Evidence grade", orientation="h", color="Evidence grade", text="Count",
-                          color_discrete_sequence=["#45D6CF","#FBBF24","#FB7185","#64748B"])
+                          color_discrete_sequence=["#78A99A","#C9A66B","#C77D7D","#8291A5"])
             fige.update_traces(textposition="outside")
             style_chart(fige, 300, False)
-            st.plotly_chart(fige, use_container_width=True, config={"displayModeBar":False})
+            st.plotly_chart(fige, width="stretch", config={"displayModeBar":False})
             st.caption("The grade follows the ledger's verifiable field. Company-reported claims are not automatically treated as independently audited outcomes.")
 
         st.markdown('<div class="section-heading">Promise-by-promise assessment</div>', unsafe_allow_html=True)
@@ -734,10 +975,10 @@ elif page == "Shareholder outcomes":
                 chartdf = chartdf.dropna(subset=["Return"])
                 if not chartdf.empty:
                     fig = px.bar(chartdf, x=deal_col, y="Return", color="Return window", barmode="group", text_auto=".1%",
-                                 color_discrete_sequence=["#8B5CF6","#E879F9","#45D6CF"])
+                                 color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
                     fig.update_yaxes(tickformat=".0%", title="Return / relative return")
                     style_chart(fig, 430)
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
                 else:
                     st.info("The tracker file exists, but its return fields are blank or non-numeric for the selected sample.")
             safe_table(post_close_df)
