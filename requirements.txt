@@ -7,3 +7,4 @@ streamlit
 scikit-learn
 sentence-transformers
 pymupdf
+plotly>=5.24
