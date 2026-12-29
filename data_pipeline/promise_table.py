@@ -27,7 +27,7 @@ def timing(deal, promise, months_text, deadline, source):
         outcome = f"Closed {close.date()}"
         status = "met" if close <= deadline else "missed"
     return row(deal, promise, "timing", d(deal, "announce_date").date(), deadline.date(),
-               months_text, outcome, f"{source}; close date from deal_terms.csv (verify)", "yes", status)
+               months_text, outcome, f"{source}; close date from deal_terms.csv", "yes", status)
 
 
 P = []
@@ -61,8 +61,8 @@ P.append(row("LTI-Mindtree",
              "Q2 FY27 (reported 16 Oct 2026) EBIT margin 15.6% (15.5% in Q1). The pre-merger combined FY22 margin was 17.8% and FY23 was "
              "16.2%, so the margin is about 220 bps below the pre-merger baseline and about 60 bps below FY23. Management's own "
              "medium-term aspiration was 17-18%.",
-             "Company results (FY23 16.2% vs 17.8% in FY22) and Q2 FY27 coverage. Peers over a similar window: TCS -10, Infosys +10, "
-             "HCLTech -130 bps, so the sector does not explain the whole fall; peer-adjusted shortfall about 250 bps.",
+             "Company results (FY23 16.2% vs 17.8% in FY22) and Q2 FY27 coverage. Peers from FY22 to their latest quarter: TCS -130, Infosys -190, "
+             "HCLTech -200 bps (its FY22 figure still to be confirmed), so the sector does not explain the whole fall; peer-adjusted shortfall about 230 bps.",
              "partly (three peers; Q2 FY27 from press, not the company factsheet)",
              "not delivered (last reading inside the window, which closes 14 Nov 2026)",
              "Confirm 15.6% in the company's Q2 FY27 factsheet"))

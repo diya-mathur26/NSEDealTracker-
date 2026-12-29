@@ -38,6 +38,8 @@ CASES = {
         "EV and FY22 revenue from deal_terms.csv; model assumptions from reverse_dcf.py."),
     "Zomato–Blinkit": DealCase("Zomato–Blinkit", 4855.4, 696.0, -.25, .12, .1518, 3.0, .181,
         "Equity value is used as EV proxy because net debt is unavailable; revenue override and assumptions from reverse_dcf.py."),
+    "PVR–INOX (FY22 base)": DealCase("PVR–INOX (FY22 base)", 6685.722, 683.9, -.25, .14, .118, 1.5, .131,
+        "Equity paid used as EV (net debt about zero); starts from Covid-hit FY22 revenue with an approximate -25% EBIT margin. Assumptions from pvr_inox_check.py."),
     "PVR–INOX (FY20 base)": DealCase("PVR–INOX (FY20 base)", 6685.722, 1914.6, .12, .14, .118, 1.5, .131,
         "FY20 INOX revenue and margin override; transaction value is an EV proxy. Distinct from FY22-base sensitivity."),
 }

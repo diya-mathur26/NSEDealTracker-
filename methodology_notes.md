@@ -728,6 +728,7 @@ The research has undergone several methodological changes to improve consistency
 | LTI margin | Restated margin analysis on an EBIT basis using FY22 combined baseline of 17.8% |
 | PVR synergies | Reclassified the ₹225 crore synergy figure from a broker estimate to management guidance |
 | Adani valuation | Added ACC minority interest using open-offer share count |
+| 29 December 2026 | LTI / Mindtree peer comparison moved to the FY22 baseline (shortfall about 230 bps, previously 250); FY22-baseline HDFC accretion restated as +20.0%; timing commitments recounted as seven |
 | Adani net cash | Added the implied net-cash bridge from Holcim's published enterprise value |
 | HDFC valuation | Added relative price-to-book analysis and the first-year EPS commitment |
 

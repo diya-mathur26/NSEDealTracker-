@@ -444,7 +444,7 @@ Against standalone EPS, the estimated pro-forma impact is approximately +1.1%.
 
 Against consolidated EPS, the estimated impact is approximately -2.8%.
 
-The +16.8% comparison obtained using FY22 EPS as the starting point reflects HDFC Bank's own earnings growth and should not be attributed to the merger.
+The +20.0% comparison obtained using FY22 EPS as the starting point reflects HDFC Bank's own earnings growth and should not be attributed to the merger.
 
 Other potential synergies were not supported by sufficiently specific numerical targets for quantitative evaluation.
 

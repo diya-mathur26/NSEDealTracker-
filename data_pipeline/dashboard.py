@@ -243,6 +243,7 @@ def style_chart(fig, height=340, showlegend=True):
         linecolor="rgba(205,176,232,.43)",
         tickcolor="#C3A9DE",
         automargin=True,
+        fixedrange=True,
     )
     fig.update_layout(
         template="plotly_dark",
@@ -302,6 +303,16 @@ def safe_table(df: pd.DataFrame, height=None):
         st.info("No output is available yet. Run the relevant project pipeline to populate this section.")
         return
 
+    df = df.copy()
+    for col in df.columns:
+        if "return" in str(col).lower() and pd.api.types.is_numeric_dtype(df[col]):
+            df[col] = df[col].map(lambda v: "n/a" if pd.isna(v) else f"{v:+.1%}")
+        elif df[col].isna().any():
+            df[col] = df[col].map(lambda v: "n/a" if pd.isna(v) else str(v))
+        elif pd.api.types.is_float_dtype(df[col]):
+            df[col] = df[col].round(2)
+    df.columns = [str(c).replace("_", " ").strip().capitalize() if "_" in str(c) else c for c in df.columns]
+
     table_kwargs = {
         "width": "stretch",
         "hide_index": True,
@@ -346,7 +357,7 @@ post_close_df = read_csv(str(post_close_path)) if post_close_path else pd.DataFr
 # Use the shared model engine, excluding cases that are not cleared for EV-based DCF.
 active_cases = {
     name: case for name, case in CASES.items()
-    if "PVR" not in name and "HDFC" not in name and "Adani" not in name
+    if name != "PVR–INOX (FY20 base)" and "HDFC" not in name and "Adani" not in name
 }
 if not deal_df.empty and "deal" in deal_df.columns:
     zomato_rows = deal_df[deal_df["deal"].astype(str).str.contains("Zomato", case=False, na=False)]
@@ -383,15 +394,15 @@ def deal_metric(row, candidates):
 def valuation_status(deal_name: str) -> tuple[str, str, str]:
     name = deal_name.lower()
     if "sun pharma" in name:
-        return "EV CALCULATED", "good", "Net debt is supplied; validate source and FX conversion before publication."
+        return "EV CALCULATED", "good", "Net debt is converted at an assumed ₹61.8 per US$; CY2013 financials are unaudited."
     if "lti" in name or "mindtree" in name:
-        return "EV CALCULATED", "good", "Net cash is reflected as negative net debt; reconcile lease treatment."
+        return "EV CALCULATED", "good", "Net cash is shown as negative net debt; lease treatment is not reconciled."
     if "zomato" in name or "blinkit" in name:
         return "PROVISIONAL", "warn", "Equity value is used as an EV proxy because target net debt is not available."
     if "pvr" in name:
-        return "PENDING", "risk", "Historical acquisition-date EV and lease treatment require reconciliation."
+        return "PROVISIONAL", "warn", "EV adds FY20 net debt and excludes leases; lease treatment is not reconciled."
     if "adani" in name or "ambuja" in name:
-        return "PENDING", "risk", "Acquisition-date net debt and ACC minority-interest treatment remain unresolved."
+        return "PUBLISHED EV", "good", "Holcim's published EV; includes the ACC minority. Net cash is derived from it, not taken from a balance sheet."
     if "hdfc" in name:
         return "SEPARATE METHOD", "neutral", "Bank valuation requires P/B, DDM or excess-return methods rather than EV/EBITDA."
     return "REVIEW", "neutral", "Review the underlying inputs and source trail."
@@ -428,6 +439,14 @@ if not deal_df.empty:
         })
 universe_df = pd.DataFrame(universe_rows)
 
+# Adani: Holcim's published EV (see methodology_notes.md and adani_ev.py).
+ADANI_EV_CR = 88140.0
+if not universe_df.empty:
+    adani = universe_df["Transaction"].str.contains("Adani", na=False)
+    universe_df.loc[adani, "Enterprise value (₹ cr)"] = ADANI_EV_CR
+    universe_df.loc[adani, "EV / Revenue"] = ADANI_EV_CR / universe_df.loc[adani, "Revenue (₹ cr)"]
+    universe_df.loc[adani, "EV / EBITDA"] = ADANI_EV_CR / universe_df.loc[adani, "EBITDA (₹ cr)"]
+
 # Promise ledger normalisation for summary charting.
 if not promise_df.empty and "status" in promise_df.columns:
     promise_df = promise_df.copy()
@@ -458,7 +477,7 @@ with st.sidebar:
     st.caption("Linear fade to 5% terminal growth")
     st.caption("Tax rate: 25.17% · terminal growth: 5.00%")
     st.divider()
-    st.markdown('<div class="sidebar-caption">Research build · 16 Dec 2026</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-caption">Research build · 29 Dec 2026</div>', unsafe_allow_html=True)
 
 # -------------------------------- TOP HEADER --------------------------------
 st.markdown(
@@ -520,7 +539,7 @@ if page == "Executive command centre":
     st.caption(
         f"Coverage: {len(deal_df) if not deal_df.empty else 6} flagship deals · 14 comparison deals · "
         f"{len(promise_df) if not promise_df.empty else 10} tracked promises · {len(solved_cases)} solvable reverse-DCF cases. "
-        "Zomato is included as a provisional equity-value proxy; PVR and HDFC are not included in this EV-based DCF median."
+        "Zomato is a provisional equity-value proxy. PVR INOX starts from Covid-hit FY22 revenue, so its growth includes recovery. HDFC (a lender) and Adani (no verified starting margin) are not solved."
     )
 
     # Main chart and concise, investment-committee-style takeaways.
@@ -617,6 +636,7 @@ if page == "Executive command centre":
                     hovertemplate="%{y}<br>Recorded premium: %{x:.2f}%<extra></extra>",
                 ))
                 figp.add_vline(x=0, line_color="#D8C5EA", line_width=1)
+                figp.update_xaxes(range=[-6, 22])
                 figp.update_layout(height=300, xaxis_title="Premium / (discount) (%)", yaxis_title="")
                 style_chart(figp, 300, False)
                 st.plotly_chart(figp, width="stretch", config={"displayModeBar": False})
@@ -653,7 +673,7 @@ if page == "Executive command centre":
 
     # Deal coverage tiles preserve the original six transactions and the exact current diligence status.
     st.markdown('<div class="section-heading">Flagship deal coverage</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-description">A compact transaction register. Valuation labels reflect the current input audit; pending and provisional values are not presented as completed valuations.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-description">A compact transaction register. Valuation labels reflect the current input audit; provisional values are labelled as such.</div>', unsafe_allow_html=True)
     if not universe_df.empty:
         card_rows = list(universe_df.iterrows())
         for row_start in range(0, len(card_rows), 3):
@@ -661,10 +681,10 @@ if page == "Executive command centre":
             for col, (_, row) in zip(card_cols, card_rows[row_start:row_start + 3]):
                 status = str(row.get("Status", "REVIEW"))
                 status_lower = status.lower()
-                status_class = "good" if status_lower == "ev calculated" else "warn" if status_lower in {"provisional", "separate method"} else "risk" if status_lower == "pending" else ""
+                status_class = "good" if status_lower in {"ev calculated", "published ev"} else "warn" if status_lower in {"provisional", "separate method"} else "risk" if status_lower == "pending" else ""
                 equity_value = money(row.get("Equity value (₹ cr)"))
                 # Only show EV multiples as cleared when the valuation status supports them.
-                if status_lower == "ev calculated":
+                if status_lower in {"ev calculated", "published ev"} or "PVR" in str(row.get("Transaction", "")):
                     ev_value = money(row.get("Enterprise value (₹ cr)"))
                     ev_rev = f"{num(row.get('EV / Revenue')):.2f}x" if pd.notna(num(row.get("EV / Revenue"))) else "N/A"
                 elif status_lower == "provisional":
@@ -754,7 +774,7 @@ elif page == "Valuation & reverse DCF":
         margin_result = solve_case(case, margin_value, wacc, s2c)
         margin_rows.append({"Target EBIT margin": margin_value, "Implied revenue CAGR": margin_result.get("growth")})
     margin_curve = pd.DataFrame(margin_rows).dropna(subset=["Implied revenue CAGR"])
-    if not margin_curve.empty:
+    if len(margin_curve) >= 2:
         fig_margin = px.line(
             margin_curve, x="Target EBIT margin", y="Implied revenue CAGR", markers=True,
             color_discrete_sequence=["#B76AEF"],
@@ -765,7 +785,7 @@ elif page == "Valuation & reverse DCF":
         style_chart(fig_margin, 300, False)
         st.plotly_chart(fig_margin, width="stretch", config={"displayModeBar": False})
     else:
-        st.info("No solvable points across the displayed margin interval under the current assumptions.")
+        st.info("Too few margins have a solution under these settings to draw a curve. Try a lower WACC or a higher sales-to-capital ratio.")
 
     st.markdown('<div class="section-heading">Interpretation & model audit trail</div>', unsafe_allow_html=True)
     gap = growth - case.prior_growth if growth is not None else np.nan
@@ -797,6 +817,8 @@ elif page == "Sensitivity & scenarios":
         colorbar={"title":{"text":"Implied CAGR (%)","font":{"color":"#E9D5FF"}},"tickfont":{"color":"#F3ECFF", "size":12}},
         hovertemplate="Target EBIT margin: %{x}<br>WACC: %{y}<br>Implied CAGR: %{z:.1f}%<extra></extra>",
         connectgaps=False,
+        text=[["—" if np.isnan(v) else f"{v:.0f}%" for v in r] for r in z],
+        texttemplate="%{text}", textfont={"color":"#FFFFFF","size":11},
     ))
     fig.update_layout(xaxis_title="Target EBIT margin", yaxis_title="WACC")
     style_chart(fig, 440, False)
@@ -852,11 +874,13 @@ elif page == "Deal intelligence":
         with left:
             st.markdown('<div class="section-heading">Transaction facts</div>', unsafe_allow_html=True)
             detail = pd.DataFrame({"Field":["Acquirer","Target","Announcement date","Completion date","Consideration","Revenue base","EBITDA base","Premium to unaffected price"],
-                                   "Value":[row["Acquirer"],row["Target"],row["Announcement"],row["Close"],row["Consideration"],money(row["Revenue (₹ cr)"]),money(row["EBITDA (₹ cr)"]),percent(row["Premium (%)"])]})
+                                   "Value":[row["Acquirer"],row["Target"],row["Announcement"],row["Close"],row["Consideration"],money(row["Revenue (₹ cr)"]),money(row["EBITDA (₹ cr)"]),percent(row["Premium (%)"], already_pct=True)]})
             safe_table(detail, height=330)
         with right:
             st.markdown('<div class="section-heading">Valuation bridge</div>', unsafe_allow_html=True)
             bridge_items = [("Equity value", row["Equity value (₹ cr)"]), ("Net debt", deal_metric(deal_df[deal_df["deal"] == selected_deal].iloc[0], ["target_net_debt_cr"]) if "deal" in deal_df else np.nan), ("Enterprise value", row["Enterprise value (₹ cr)"])]
+            if "Adani" in selected_deal:
+                bridge_items = [("Equity value", row["Equity value (₹ cr)"]), ("ACC minority", 21633), ("Net debt (derived)", -9942), ("Enterprise value", ADANI_EV_CR)]
             bridge_df = pd.DataFrame([{"Component":k,"₹ crore":num(v)} for k,v in bridge_items if pd.notna(num(v))])
             if not bridge_df.empty:
                 figb = px.bar(bridge_df, x="Component", y="₹ crore", color="Component", text=bridge_df["₹ crore"].map(lambda x:f"₹{x:,.0f} cr"), color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
@@ -872,8 +896,8 @@ elif page == "Deal intelligence":
             "Sun Pharma-Ranbaxy":["CY2013 target financials are unaudited.","Net debt conversion uses an assumed INR/USD rate.","Headline premium depends on the unaffected-price reference chosen."],
             "LTI-Mindtree":["Negative net debt indicates net cash.","EBIT and EBITDA must not be interchanged.","Lease and net-cash reconciliation should be documented."],
             "Zomato-Blinkit":["Equity value is a provisional EV proxy; target net debt is unavailable.","FY22 revenue is stale versus the annualised May 2022 run-rate used in the DCF.","Do not present an unverified EBITDA multiple."],
-            "PVR-INOX":["Historical acquisition-date EV requires reconciliation.","FY22 EBITDA is negative; EV/EBITDA is not meaningful.","Lease liabilities require consistent treatment; FY20 and FY22 DCF bases are separate."],
-            "Adani-Ambuja/ACC":["Acquisition-date net debt remains unresolved.","ACC minority interest must be reflected in consolidated EV.","Consolidated EBITDA and transaction perimeter must align."],
+            "PVR-INOX":["EV uses FY20 net debt, the latest figure in the file.","FY22 EBITDA is negative; EV/EBITDA is not meaningful.","Lease liabilities require consistent treatment; FY20 and FY22 DCF bases are separate."],
+            "Adani-Ambuja/ACC":["Net cash of about ₹9,942 cr is derived from Holcim's published EV.","The ACC minority is valued at the ₹2,300 offer price.","Consolidated EBITDA and transaction perimeter must align."],
             "HDFC-HDFC Bank":["Use bank-specific methods such as P/B, DDM or excess returns.","Do not apply industrial EV/EBITDA conventions to a bank.","Separate pro-forma EPS analysis from audited post-merger outcomes."],
         }
         matching = next((v for k,v in watchpoints.items() if k.lower().split("-")[0] in selected_deal.lower()), [explanation])
@@ -947,7 +971,7 @@ elif page == "Promises & synergy delivery":
                 st.markdown(f"**Evidence:** {evidence}")
                 if next_step and next_step.lower() != "nan":
                     st.markdown(f"**Next diligence step:** {next_step}")
-                st.caption(f"Type: {item.get('kind','—')} · Date made: {item.get('date_made','—')} · Deadline: {item.get('deadline','—')} · Verifiability: {item.get('verifiable','—')}")
+                st.caption(f"Type: {item.get('kind','—')} · Date made: {item.get('date_made','—')} · Deadline: {item.get('deadline') if pd.notna(item.get('deadline')) else 'n/a'} · Verifiability: {item.get('verifiable','—')}")
 
         with st.expander("Dated management statement timeline"):
             safe_table(promise_timeline_df)
@@ -974,10 +998,23 @@ elif page == "Shareholder outcomes":
                 chartdf["Return"] = pd.to_numeric(chartdf["Return"], errors="coerce")
                 chartdf = chartdf.dropna(subset=["Return"])
                 if not chartdf.empty:
-                    fig = px.bar(chartdf, x=deal_col, y="Return", color="Return window", barmode="group", text_auto=".1%",
+                    chartdf["Return window"] = chartdf["Return window"].str.extract(r"(\d+)mo")[0] + " months"
+                    fig = px.bar(chartdf, y=deal_col, x="Return", color="Return window", barmode="group", orientation="h",
                                  color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
-                    fig.update_yaxes(tickformat=".0%", title="Return / relative return")
-                    style_chart(fig, 430)
+                    fig.update_traces(text=chartdf["Return"], texttemplate="")
+                    for trace in fig.data:
+                        trace.text = [f"{v:+.0%}" for v in trace.x]
+                        trace.texttemplate = "%{text}"
+                        trace.textposition = "outside"
+                    style_chart(fig, 560)
+                    # Fixed scale so one outlier does not flatten the other bars; its true value stays in the label.
+                    fig.update_traces(cliponaxis=True)
+                    fig.update_xaxes(tickformat=".0%", title="Return relative to Nifty 50", range=[-1.0, 1.0])
+                    fig.update_yaxes(title="", autorange="reversed")
+                    fig.update_layout(legend=dict(orientation="h", y=1.08, x=0, title=""))
+                    big = chartdf[chartdf["Return"] > 1.0]
+                    for _, r in big.iterrows():
+                        st.caption(f"Off the scale: {r[deal_col]}, {r['Return window']}: {r['Return']:+.0%}")
                     st.plotly_chart(fig, width="stretch")
                 else:
                     st.info("The tracker file exists, but its return fields are blank or non-numeric for the selected sample.")
@@ -1001,9 +1038,9 @@ else:
             counts = verify_df["verification_status"].value_counts()
             c1,c2,c3 = st.columns(3)
             c1.metric("Deals reviewed", len(verify_df))
-            c2.metric("Review required", int((verify_df["verification_status"] == "REVIEW REQUIRED").sum()))
+            c2.metric("Deals with recorded caveats", int((verify_df["verification_status"] == "REVIEW REQUIRED").sum()))
             c3.metric("Hard failures", int((verify_df["verification_status"] == "FAIL").sum()))
-        safe_table(verify_df)
+        safe_table(verify_df.replace({"verification_status": {"REVIEW REQUIRED": "Caveats recorded"}}))
         st.markdown("#### Raw deal terms")
         safe_table(deal_df)
     with t2:
@@ -1017,10 +1054,10 @@ else:
         st.markdown("#### Core FCFF model conventions")
         st.markdown("- Forecast horizon: **10 years**.\n- Years 1–5: constant revenue growth at the solved rate.\n- Years 6–10: linear fade to **5.0%** terminal growth.\n- EBIT margin ramps linearly to target over five years.\n- FCFF deducts incremental revenue divided by sales-to-capital.\n- Tax rate: **25.17%**.\n- Negative forecast EBIT receives no tax benefit under the existing model convention; terminal FCFF uses positive tax. This asymmetry is disclosed and requires review before any change.")
         st.warning("A reverse-DCF output is a model-implied hurdle, not proof of overpayment. Conclusions are conditional on WACC, target margin, reinvestment efficiency, terminal growth and data quality.")
-        st.markdown("#### Unresolved valuation treatment")
+        st.markdown("#### Valuation limitations")
         for deal,status,detail in [
-            ("PVR–INOX","Pending","Historical acquisition-date EV and lease-liability treatment remain to be reconciled; do not mix FY20 and FY22 bases."),
-            ("Adani–Ambuja/ACC","Pending","Acquisition-date net debt and ACC minority-interest treatment remain unresolved."),
+            ("PVR–INOX","Provisional","Lease liabilities are not reconciled. The reverse DCF uses the FY22 base; the FY20 rows above are blocked and not used."),
+            ("Adani–Ambuja/ACC","Published EV","Uses Holcim's EV; net cash is derived. No reverse DCF without a verified starting margin."),
             ("Zomato–Blinkit","Provisional","Equity value is used as an EV proxy; standalone net debt is unavailable."),
             ("HDFC–HDFC Bank","Separate method","Use bank-appropriate valuation methods; do not force EV/EBITDA analysis."),
         ]:

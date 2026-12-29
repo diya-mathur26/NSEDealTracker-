@@ -21,7 +21,7 @@ Five findings emerge.
 
 3. **Headline acquisition premiums provided limited information about the operating expectations embedded in the price.** Sun Pharma / Ranbaxy, LTI / Mindtree and HDFC / HDFC Bank were priced within a few percentage points of the target's last close. PVR / INOX was the clearest exception, with a premium of 16.7%.
 
-4. **EPS accretion claims require consistent financial baselines.** Two of the three reported EPS comparisons were materially affected by differences in the periods or earnings bases being compared. A like-for-like comparison produces a more cautious assessment of acquisition-driven accretion.
+4. **EPS accretion claims require consistent financial baselines.** All three headline EPS comparisons (Sun Pharma, HDFC and PVR / INOX) were materially affected by differences in the periods or earnings bases being compared. A like-for-like comparison produces a more cautious assessment of acquisition-driven accretion.
 
 5. **Most observed acquirers underperformed the Nifty 50 over the 24-month post-close observation period.** Thirteen of 18 acquirers underperformed the benchmark. This is descriptive evidence only: the sample is small, transactions overlap in time and sector, and returns are not risk-adjusted.
 
@@ -283,7 +283,7 @@ On an FY23 pro-forma basis:
 
 The resulting comparison ranges from approximately +1.1% to -2.8%.
 
-The +16.8% comparison using FY22 as the starting point largely reflects HDFC Bank's own EPS growth from approximately ₹66.80 to ₹79.25.
+The +20.0% comparison using FY22 as the starting point largely reflects HDFC Bank's own EPS growth from approximately ₹66.80 to ₹79.25.
 
 It should not be presented as the acquisition's incremental contribution to EPS.
 
@@ -337,12 +337,12 @@ The comparison-set promise ledger remains preliminary.
 
 Eight commitments have been recorded across six of the 14 comparison-set transactions, leaving seven transactions yet to be searched.
 
-Across both the flagship and comparison sets, six timing commitments have been checked. Five were met, including two completed ahead of schedule:
+Across both the flagship and comparison sets, seven timing commitments have been checked. Five were met, including two completed ahead of schedule:
 
 - ICICI Lombard / Bharti AXA: approximately four months early.
 - HDFC Life / Exide Life: approximately six months early.
 
-UltraTech / Century missed its six-to-nine-month completion commitment by approximately seven months, with regulatory delay cited.
+UltraTech / Century missed its six-to-nine-month completion commitment by approximately seven months, with regulatory delay cited. It also slipped its integration timeline by one quarter.
 
 Other commitments illustrate the disclosure problem:
 

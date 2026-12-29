@@ -91,7 +91,7 @@ Reported EPS growth can be misleading when the comparison uses different financi
 
 For HDFC / HDFC Bank, the estimated FY23 pro-forma EPS impact ranged from approximately -2.8% to +1.1%, depending on whether consolidated or standalone bank EPS was used as the comparison.
 
-The +16.8% figure obtained using FY22 as the baseline largely reflects HDFC Bank's own EPS growth.
+The +20.0% figure obtained using FY22 as the baseline largely reflects HDFC Bank's own EPS growth.
 
 For Sun Pharma / Ranbaxy, the reported 24.4% increase compares FY14 with FY15. However, FY14 included a ₹2,517 crore litigation provision. Using the adjusted FY14 profit base produces an approximately 32% decline in EPS.
 

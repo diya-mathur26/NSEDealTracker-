@@ -1,5 +1,5 @@
-company,fy23_pct,q1fy27_pct,change_bps,source,peer_median_bps,ltim_relative_bps,promise_bps,peer_adjusted_shortfall_bps
-TCS,24.1,24.0,-10,TCS FY23 release; Q1 FY27 company results,-10.0,-50.0,200,250.0
-Infosys,21.0,21.1,10,Infosys FY23 release; Q1 FY27 company results,-10.0,-50.0,200,250.0
-HCLTech,18.2,16.9,-130,Q4 FY23 sector dashboard (EBIT/revenue); Q1 FY27 results,-10.0,-50.0,200,250.0
-LTIMindtree,16.2,15.6,-60,EBIT basis,-10.0,-50.0,200,250.0
+company,fy22_pct,q1fy27_pct,change_bps,source,peer_median_bps,ltim_relative_bps,promise_bps,peer_adjusted_shortfall_bps
+TCS,25.3,24.0,-130,TCS FY23 fact sheet; Q1 FY27 company results,-190.0,-30.0,200,230.0
+Infosys,23.0,21.1,-190,Infosys FY23 release; Q1 FY27 company results,-190.0,-30.0,200,230.0
+HCLTech,18.9,16.9,-200,HCLTech FY22 figure still to be confirmed; Q1 FY27 results,-190.0,-30.0,200,230.0
+LTIMindtree,17.8,15.6,-220,EBIT basis; latest quarter is Q2 FY27,-190.0,-30.0,200,230.0
