@@ -62,7 +62,7 @@ P.append(row("LTI-Mindtree",
              "16.2%, so the margin is about 220 bps below the pre-merger baseline and about 60 bps below FY23. Management's own "
              "medium-term aspiration was 17-18%.",
              "Company results (FY23 16.2% vs 17.8% in FY22) and Q2 FY27 coverage. Peers from FY22 to their latest quarter: TCS -130, Infosys -190, "
-             "HCLTech -200 bps (its FY22 figure still to be confirmed), so the sector does not explain the whole fall; peer-adjusted shortfall about 230 bps.",
+             "HCLTech -200 bps, so the sector does not explain the whole fall; peer-adjusted shortfall about 230 bps.",
              "partly (three peers; Q2 FY27 from press, not the company factsheet)",
              "not delivered (last reading inside the window, which closes 14 Nov 2026)",
              "Confirm 15.6% in the company's Q2 FY27 factsheet"))

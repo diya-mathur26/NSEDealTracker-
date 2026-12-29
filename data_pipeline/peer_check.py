@@ -10,7 +10,7 @@ PROMISE_BPS = 200  # margin synergy promised
 PEERS = {
     "TCS":     dict(fy22=25.3, q1fy27=24.0, src="TCS FY23 fact sheet; Q1 FY27 company results"),
     "Infosys": dict(fy22=23.0, q1fy27=21.1, src="Infosys FY23 release; Q1 FY27 company results"),
-    "HCLTech":  dict(fy22=18.9, q1fy27=16.9, src="HCLTech FY22 figure still to be confirmed; Q1 FY27 results"),
+    "HCLTech":  dict(fy22=18.9, q1fy27=16.9, src="HCLTech Q4 FY22 investor release; Q1 FY27 results"),
 }
 
 # LTIMindtree: EBIT margin, pre-merger combined FY22 and Q2 FY27.

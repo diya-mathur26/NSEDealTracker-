@@ -37,7 +37,6 @@ NSEDealTracker/
 ├── verdicts.md
 ├── methodology_notes.md
 ├── claims_page.py
-├── image.png
 ├── requirements.txt
 └── run_all.ps1
 ```

@@ -294,7 +294,7 @@ At a 19% target EBIT margin:
 
 Across the tested WACC range of 10.5–13.8% and target EBIT margins of 17–21%, implied growth ranges from approximately 17% to 34%.
 
-All 25 combinations exceed Mindtree's historical growth benchmark of 14.5%.
+Separately, the 25-combination grid uses WACCs of 11.8–15.8% and margins of 15–23%; implied growth there ranged from about 20% to 45%, above Mindtree's historical growth of 14.5% in all 25.
 
 ## 4.6 PVR / INOX: acquisition-date re-basing
 

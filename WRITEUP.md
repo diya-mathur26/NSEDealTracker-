@@ -103,7 +103,7 @@ The result is not a direct forecast of future growth. It is the growth rate requ
 
 LTI / Mindtree required approximately 31.1% annual revenue growth under the base reverse DCF assumptions, compared with Mindtree's historical growth of 14.5%.
 
-The sensitivity analysis shows that the requirement remained above the historical benchmark across WACCs of 10.5–13.8% and target EBIT margins of 17–21%. Across these combinations, implied growth ranged from approximately 17% to 34%.
+The sensitivity analysis shows that the requirement remained above the historical benchmark across WACCs of 10.5–13.8% and target EBIT margins of 17–21%. Across these combinations, implied growth ranged from approximately 17% to 34%. Separately, the 25-combination grid uses WACCs of 11.8–15.8% and margins of 15–23%; implied growth there ranged from about 20% to 45%, above the record in all 25.
 
 At an 11.5% WACC, Mindtree's standalone revenue requirement was approximately ₹29,600 crore by year five. The merged company subsequently reported revenue of ₹42,308 crore in FY26.
 

@@ -67,7 +67,7 @@ The sensitivity analysis remains demanding:
 | 19% margin, 11.5% WACC | 23.0% |
 | 19% margin, 10.5% WACC | 19.0% |
 
-Across the tested WACC range of 10.5–13.8% and EBIT margins of 17–21%, the implied growth requirement ranged from approximately 17% to 34%. All 25 combinations exceeded Mindtree's historical benchmark.
+Across the tested WACC range of 10.5–13.8% and EBIT margins of 17–21%, the implied growth requirement ranged from approximately 17% to 34%. Separately, the 25-combination grid uses WACCs of 11.8–15.8% and margins of 15–23%; implied growth there ranged from about 20% to 45%, above the record in all 25.
 
 However, the result needs sector context.
 

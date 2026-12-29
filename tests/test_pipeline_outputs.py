@@ -4,6 +4,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 terms = pd.read_csv(ROOT / "data_pipeline" / "deal_terms.csv").set_index("deal")
+calc = pd.read_csv(ROOT / "cache" / "deal_terms_calculated.csv").set_index("deal")
 dates = pd.read_csv(ROOT / "data_pipeline" / "post_close_dates.csv").set_index("deal")
 promises = pd.read_csv(ROOT / "cache" / "promise_table.csv")
 
@@ -33,17 +34,17 @@ def test_close_dates_agree_across_files():
 
 
 def test_sun_pharma_terms():
-    r = terms.loc["Sun Pharma-Ranbaxy"]
+    r = calc.loc["Sun Pharma-Ranbaxy"]
     assert close(r["calc_price_paid"], 457.5, 0.5)
     assert close(r["calc_equity_cr"], 19389, 10)
     assert close(r["calc_premium_pct"], -0.4, 0.1)
 
 
 def test_other_premiums():
-    assert close(terms.loc["PVR-INOX", "calc_premium_pct"], 16.7, 0.1)
-    assert close(terms.loc["LTI-Mindtree", "calc_premium_pct"], -0.6, 0.1)
-    assert close(terms.loc["HDFC-HDFC Bank", "calc_premium_pct"], 3.2, 0.1)
-    assert close(terms.loc["Adani-Ambuja/ACC", "calc_premium_pct"], 7.3, 0.1)
+    assert close(calc.loc["PVR-INOX", "calc_premium_pct"], 16.7, 0.1)
+    assert close(calc.loc["LTI-Mindtree", "calc_premium_pct"], -0.6, 0.1)
+    assert close(calc.loc["HDFC-HDFC Bank", "calc_premium_pct"], 3.2, 0.1)
+    assert close(calc.loc["Adani-Ambuja/ACC", "calc_premium_pct"], 7.3, 0.1)
 
 
 def test_promise_table_complete():
