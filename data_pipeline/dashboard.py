@@ -545,38 +545,39 @@ if page == "Executive command centre":
     # Main chart and concise, investment-committee-style takeaways.
     chart_col, takeaway_col = st.columns([1.22, .92], gap="large")
     with chart_col:
-        st.markdown('<div class="section-heading">Growth embedded in transaction prices</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-description">Model-implied first-five-year revenue CAGR versus each target’s selected pre-deal growth benchmark.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">All four tested prices needed faster growth</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-description">Base-case model: growth the price required against the target’s record. Sun Pharma’s gap closes at higher margins.</div>', unsafe_allow_html=True)
         if growth_rows:
-            chart_df = pd.DataFrame(growth_rows)
+            # Gap chart: the distance between the two dots is the finding.
             fig = go.Figure()
-            deal_order = [x[0] for x in solved_cases]
-            implied_df = chart_df[chart_df["Measure"] == "Price-implied 5Y CAGR"]
-            history_df = chart_df[chart_df["Measure"] == "Historical benchmark"]
-            fig.add_trace(go.Bar(
-                y=deal_order,
-                x=[float(implied_df.loc[implied_df["Transaction"] == d, "Growth (%)"].iloc[0]) for d in deal_order],
-                name="Price-implied CAGR",
-                orientation="h",
-                marker=dict(color="#B76AEF", line=dict(color="#D7A7FF", width=.7)),
-                text=[f"{float(implied_df.loc[implied_df['Transaction'] == d, 'Growth (%)'].iloc[0]):.1f}%" for d in deal_order],
-                textposition="outside", cliponaxis=False,
-                hovertemplate="%{y}<br>Price-implied CAGR: %{x:.1f}%<extra></extra>",
-            ))
-            fig.add_trace(go.Bar(
-                y=deal_order,
-                x=[float(history_df.loc[history_df["Transaction"] == d, "Growth (%)"].iloc[0]) for d in deal_order],
-                name="Historical benchmark",
-                orientation="h",
-                marker=dict(color="#55C7B5", line=dict(color="#8AE0D3", width=.7)),
-                text=[f"{float(history_df.loc[history_df['Transaction'] == d, 'Growth (%)'].iloc[0]):.1f}%" for d in deal_order],
-                textposition="outside", cliponaxis=False,
-                hovertemplate="%{y}<br>Historical benchmark: %{x:.1f}%<extra></extra>",
-            ))
-            fig.update_layout(barmode="group", bargap=.30, height=345, xaxis_title="Annual revenue growth (%)", yaxis_title="", legend=dict(orientation="h", y=1.16, x=0))
-            fig.update_xaxes(rangemode="tozero", ticksuffix="%")
-            style_chart(fig, 345, True)
+            labels = [name.replace(" (FY22 base)", "*") for name, _, _ in solved_cases]
+            for label, (name, case, growth) in zip(labels, solved_cases):
+                past, need = case.prior_growth * 100, growth * 100
+                if "PVR" in name:
+                    ends = [solve_case(replace(case, target_margin=m)).get("growth") for m in (.18, .12)]
+                    if all(v is not None for v in ends):
+                        fig.add_trace(go.Scatter(x=[ends[0] * 100, ends[1] * 100], y=[label, label], mode="lines",
+                            line=dict(color="rgba(183,106,239,.28)", width=16), hoverinfo="skip", showlegend=False))
+                fig.add_trace(go.Scatter(x=[past, need], y=[label, label], mode="lines",
+                    line=dict(color="#8F7BAA", width=3), hoverinfo="skip", showlegend=False))
+                fig.add_annotation(x=(past + need) / 2, y=label, yshift=18, showarrow=False,
+                    text=f"+{need - past:.0f} pts" if need >= past else f"{need - past:.0f} pts",
+                    font=dict(color="#CDBDE0", size=11))
+            past_values = [c.prior_growth * 100 for _, c, _ in solved_cases]
+            for trace_name, values, color, side in (
+                ("Delivered before the deal", past_values, "#A9A3B5", "middle left"),
+                ("Needed to justify the price", implied_values, "#B76AEF", "middle right"),
+            ):
+                fig.add_trace(go.Scatter(x=values, y=labels, mode="markers+text", name=trace_name,
+                    marker=dict(size=15, color=color), text=[f"{v:.1f}%" for v in values],
+                    textposition=side, textfont=dict(color=color, size=12),
+                    hovertemplate="%{y}<br>" + trace_name + ": %{x:.1f}% a year<extra></extra>"))
+            style_chart(fig, 400, True)
+            fig.update_layout(legend=dict(orientation="h", y=1.14, x=0, bgcolor="rgba(0,0,0,0)", borderwidth=0))
+            fig.update_xaxes(range=[-6, 92], ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year, five years")
+            fig.update_yaxes(autorange="reversed", showgrid=False, title="")
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+            st.caption("*PVR INOX starts from Covid-hit FY22; the shaded band is 52–81% across 18% to 12% margins. Zomato is provisional.")
         else:
             st.info("No active reverse-DCF case currently returns a solvable growth result.")
 
