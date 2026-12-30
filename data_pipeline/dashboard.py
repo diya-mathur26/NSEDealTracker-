@@ -522,12 +522,8 @@ st.markdown(
 
 # ============================= PAGE 1: COMMAND CENTRE =======================
 if page == "Executive command centre":
-    st.markdown('<div class="eyebrow">01 / Executive briefing</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Executive command centre</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-description">A transaction-level view of valuation expectations, deal pricing, management delivery and evidence quality. All metrics below are calculated from the project inputs currently loaded.</div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div style="font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:700;line-height:1.25;color:#fff;margin:.4rem 0 1.2rem">'
+                'In all four deals I could test, the price needed <span style="color:#C78BF5">faster growth</span> than the company had delivered before.</div>', unsafe_allow_html=True)
 
     # Solve every active case once and retain the exact assumptions beside the output.
     solved_cases = []
@@ -558,22 +554,18 @@ if page == "Executive command centre":
     median_premium = float(np.median(premium_values)) if premium_values else np.nan
     median_wacc = float(np.median([x[1].wacc * 100 for x in solved_cases])) if solved_cases else np.nan
 
-    # Executive KPI strip: medians avoid implying a single deal represents the whole sample.
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Median implied 5Y CAGR", percent(median_implied, already_pct=True))
-    k2.metric("Median historical benchmark", percent(median_historical, already_pct=True))
-    k3.metric("Median growth premium", f"{median_premium:+.1f} pp" if pd.notna(median_premium) else "N/A")
-    k4.metric("Median model WACC", percent(median_wacc, already_pct=True))
-    st.caption(
-        f"Coverage: {len(deal_df) if not deal_df.empty else 6} flagship deals · 14 comparison deals · "
-        f"{len(promise_df) if not promise_df.empty else 10} tracked promises · {len(solved_cases)} solvable reverse-DCF cases. "
-        "Zomato is a provisional equity-value proxy. PVR INOX starts from Covid-hit FY22 revenue, so its growth includes recovery. HDFC (a lender) and Adani (no verified starting margin) are not solved."
-    )
+    st.markdown('<div style="background:linear-gradient(100deg,#4b2a7a,#241845);border-radius:16px;padding:20px 24px;margin-bottom:1.1rem">'
+                '<div style="font-size:.72rem;letter-spacing:.14em;color:#D5C3F0;font-weight:700">OVERALL CONCLUSION</div>'
+                '<div style="font-size:1.2rem;color:#fff;line-height:1.5;margin-top:6px">Prices often assumed a lot, but public information did not always show whether management delivered. '
+                'So price, promises and proven results should be judged separately.</div></div>', unsafe_allow_html=True)
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Prices needing faster growth", "4 of 4")
+    k2.metric("Promises met or largely met", "4 of 10")
+    k3.metric("Acquirers behind Nifty at 24 months", "5 of 6")
+    chart_col = st.container()
 
-    # Main chart and concise, investment-committee-style takeaways.
-    chart_col, takeaway_col = st.columns([1.22, .92], gap="large")
     with chart_col:
-        st.markdown('<div class="section-heading">All four tested prices needed faster growth</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">Growth delivered vs growth the price needs</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-description">Base-case model: growth the price required against the target’s record. Sun Pharma’s gap closes at higher margins.</div>', unsafe_allow_html=True)
         if growth_rows:
             # Gap chart: the distance between the two dots is the finding.
@@ -607,132 +599,74 @@ if page == "Executive command centre":
         else:
             st.info("No active reverse-DCF case currently returns a solvable growth result.")
 
-    with takeaway_col:
-        st.markdown('<div class="section-heading">Executive takeaways</div>', unsafe_allow_html=True)
-        if solved_cases:
-            highest = max(solved_cases, key=lambda x: x[2])
-            lowest = min(solved_cases, key=lambda x: x[2])
-            highest_gap = (highest[2] - highest[1].prior_growth) * 100
-            take1 = (
-                f"{highest[0]} has the highest model-implied hurdle at {highest[2]:.1%}, "
-                f"versus its {highest[1].prior_growth:.1%} historical benchmark."
-            )
-            take2 = (
-                f"The implied CAGR range is {lowest[2]:.1%}–{highest[2]:.1%} across the "
-                f"{len(solved_cases)} currently solvable cases; assumptions and valuation bases differ by deal."
-            )
-        else:
-            take1 = "No active case currently returns a solvable implied growth rate."
-            take2 = "Review model inputs and valuation bases before drawing a portfolio-level conclusion."
+    st.markdown('<div style="font-size:1.45rem;font-weight:700;color:#fff;margin:1.4rem 0 .8rem">What I concluded, deal by deal</div>', unsafe_allow_html=True)
+    verdicts = [
+        ("LTI / Mindtree", "Needed faster growth than Mindtree had delivered; IT peers faced similar pressure", "Margin synergy not delivered", "#F0839A", "Medium"),
+        ("PVR / INOX", "Full premium paid", "Largely met, on the company’s own account", "#4FD1BD", "Low–Medium"),
+        ("Zomato / Blinkit", "Aggressive growth expectations", "Closed on time; break-even about six months late", "#E8BC6A", "Low"),
+        ("Sun Pharma / Ranbaxy", "Priced near market; needed a big margin turnaround", "Synergies not independently confirmed", "#B3A4D6", "Low on price, Medium on statements"),
+        ("HDFC / HDFC Bank", "At market", "On time; EPS gain not clearly shown", "#E8BC6A", "Low on price, Medium on timing"),
+        ("Adani / Ambuja & ACC", "Market-level multiple despite lower profit per tonne than UltraTech", "On time; no deal synergy figure", "#B3A4D6", "Low–Medium"),
+    ]
+    cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:1rem">'
+    for deal, price, delivery, colour, confidence in verdicts:
+        cards += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-left:5px solid {colour};border-radius:14px;padding:18px">'
+                  f'<div style="font-size:1.12rem;font-weight:700;color:#fff;margin-bottom:10px">{deal}</div>'
+                  f'<div style="font-size:.68rem;letter-spacing:.1em;color:#A99BC2">PRICE</div><div style="color:#EDE6F7;font-size:.95rem;margin-bottom:10px">{price}</div>'
+                  f'<div style="font-size:.68rem;letter-spacing:.1em;color:#A99BC2">DELIVERY</div><div style="color:{colour};font-size:.95rem;font-weight:700">{delivery}</div>'
+                  f'<div style="color:#8D819F;font-size:.72rem;margin-top:12px">Evidence confidence: {confidence}</div></div>')
+    st.markdown(cards + '</div>', unsafe_allow_html=True)
 
-        met_n = int((promise_df["status_group"] == "Met").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
-        adverse_n = int((promise_df["status_group"] == "Missed / not delivered").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
-        untestable_n = int((promise_df["status_group"] == "Not testable").sum()) if not promise_df.empty and "status_group" in promise_df.columns else 0
-        take3 = f"Promise evidence is mixed: {met_n} marked met, {adverse_n} missed / not delivered and {untestable_n} not testable in the current ledger."
-        takeaways = [
-            ("01", "Growth expectations are deal-specific.", take1),
-            ("02", "Cross-deal comparison needs judgement.", take2),
-            ("03", "Disclosure constrains the delivery verdict.", take3),
-        ]
-        takeaway_html = '<div class="panel">'
-        for number, title, body in takeaways:
-            takeaway_html += (
-                f'<div class="takeaway-row"><div class="takeaway-num">{number}</div>'
-                f'<div><div class="takeaway-title">{escape(title)}</div>'
-                f'<div class="takeaway-text">{escape(body)}</div></div></div>'
-            )
-        takeaway_html += '</div>'
-        st.markdown(takeaway_html, unsafe_allow_html=True)
+    def title(text):
+        st.markdown(f'<div style="font-size:1.45rem;font-weight:700;color:#fff;margin:1.6rem 0 .8rem">{text}</div>', unsafe_allow_html=True)
 
-    # Second analytical row: price paid and promise outcomes.
-    st.markdown('<div class="section-heading">Pricing and delivery evidence</div>', unsafe_allow_html=True)
-    price_col, promise_col = st.container(), st.container()
-    with price_col:
-        st.markdown("**Recorded premium to reference price**")
-        if not universe_df.empty and "Premium (%)" in universe_df.columns:
-            prem = universe_df[["Transaction", "Premium (%)"]].copy()
-            prem["Premium (%)"] = pd.to_numeric(prem["Premium (%)"], errors="coerce")
-            prem = prem.dropna(subset=["Premium (%)"])
-            if not prem.empty:
-                prem = prem.sort_values("Premium (%)")
-                prem_colors = ["#55C7B5" if v < 0 else "#B76AEF" if v < 10 else "#E4B96F" for v in prem["Premium (%)"]]
-                figp = go.Figure()
-                for name, value, colour in zip(prem["Transaction"], prem["Premium (%)"], prem_colors):
-                    figp.add_trace(go.Scatter(x=[0, value], y=[name, name], mode="lines",
-                        line=dict(color=colour, width=3), hoverinfo="skip"))
-                    figp.add_trace(go.Scatter(x=[value], y=[name], mode="markers+text", marker=dict(size=14, color=colour),
-                        text=[f"{value:+.1f}%"], textposition="top center",
-                        textfont=dict(color=colour, size=12), hovertemplate="%{y}<br>Premium: %{x:.2f}%<extra></extra>"))
-                figp.add_vline(x=0, line_color="#D8C5EA", line_width=1)
-                figp.update_xaxes(range=[-6, 22])
-                figp.update_layout(height=300, xaxis_title="Premium / (discount) (%)", yaxis_title="")
-                style_chart(figp, 300, False)
-                figp.update_xaxes(showgrid=False, ticksuffix="%")
-                figp.update_yaxes(showgrid=False, range=[-.5, len(prem) - .2])
-                st.plotly_chart(figp, width="stretch", config={"displayModeBar": False})
-                st.markdown('<div class="small-caveat">Premiums use deal-specific reference prices and dates from the input file; they are not perfectly comparable. Blinkit is a private target, so no public-market premium is reported.</div>', unsafe_allow_html=True)
-            else:
-                st.info("No numeric premium observations are available.")
-        else:
-            st.info("Premium inputs are unavailable.")
+    def grid(items):
+        out = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'
+        for big, head, body, colour in items:
+            out += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-top:4px solid {colour};border-radius:14px;padding:18px">'
+                    f'<div style="font-size:1.9rem;font-weight:800;color:{colour}">{big}</div>'
+                    f'<div style="color:#fff;font-weight:700;margin:4px 0 6px">{head}</div>'
+                    f'<div style="color:#CFC5DC;font-size:.88rem;line-height:1.45">{body}</div></div>')
+        st.markdown(out + '</div>', unsafe_allow_html=True)
 
-    with promise_col:
-        st.markdown("**Management promise outcomes**")
-        if not promise_df.empty and "status_group" in promise_df.columns:
-            met = int(promise_df["status_group"].isin(["Met", "Largely met"]).sum())
-            st.markdown(f'<div class="quote"><b>{met} of {len(promise_df)}</b> promises were met or largely met. Each one is shown below.</div>', unsafe_allow_html=True)
-            st.markdown('<div class="small-caveat">Outcome labels are taken from the ten-row promise ledger. “Not testable” is not treated as a failure.</div>', unsafe_allow_html=True)
-        else:
-            st.info("Promise ledger not found. Run the existing promise-table pipeline to populate this analysis.")
+    title("Other key findings")
+    grid([
+        ("3 of 4", "Gap held in every test", "LTI, Zomato and PVR stayed above their record in all 25 WACC and margin combinations. Sun Pharma did in 16 of 25.", "#C78BF5"),
+        ("−0.6%", "A small premium did not mean cheap", "LTI paid slightly below the last close, yet the price still needed 31.1% growth against 14.5% delivered.", "#C78BF5"),
+        ("3 claims", "EPS gains depend on the baseline", "Sun Pharma, HDFC and PVR comparisons were each affected by different periods or earnings bases.", "#E8BC6A"),
+        ("13 of 18", "Trailed the Nifty over 24 months", "Descriptive only: a small, overlapping sample, not risk-adjusted (p about 0.10).", "#F0839A"),
+        ("1.0–2.4x", "PVR synergies may cover the premium", "Only if the company’s unaudited synergy figures are real and lasting.", "#4FD1BD"),
+        ("5 of 7", "Timing promises met, all deals", "The two misses were UltraTech / Century’s closing (about seven months late) and integration dates.", "#4FD1BD"),
+    ])
 
-    if not promise_df.empty and "status_group" in promise_df.columns:
-        promise_tiles(promise_df)
+    title("The ten main promises")
+    grid([
+        ("3", "Timing: all met", "Deals closed or merged when management said.", "#4FD1BD"),
+        ("3", "Checked against outside figures", "Two missed (LTI margin, Blinkit break-even); HDFC’s EPS effect was about neutral.", "#F0839A"),
+        ("2 + 2", "Could not be confirmed", "Two rest on company-reported progress; two had no numerical target.", "#B3A4D6"),
+    ])
 
-    # Deal coverage tiles preserve the original six transactions and the exact current diligence status.
-    st.markdown('<div class="section-heading">Flagship deal coverage</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-description">A compact transaction register. Valuation labels reflect the current input audit; provisional values are labelled as such.</div>', unsafe_allow_html=True)
-    if not universe_df.empty:
-        card_rows = list(universe_df.iterrows())
-        for row_start in range(0, len(card_rows), 3):
-            card_cols = st.columns(3, gap="medium")
-            for col, (_, row) in zip(card_cols, card_rows[row_start:row_start + 3]):
-                status = str(row.get("Status", "REVIEW"))
-                status_lower = status.lower()
-                status_class = "good" if status_lower in {"ev calculated", "published ev"} else "warn" if status_lower in {"provisional", "separate method"} else "risk" if status_lower == "pending" else ""
-                equity_value = money(row.get("Equity value (₹ cr)"))
-                # Only show EV multiples as cleared when the valuation status supports them.
-                if status_lower in {"ev calculated", "published ev"} or "PVR" in str(row.get("Transaction", "")):
-                    ev_value = money(row.get("Enterprise value (₹ cr)"))
-                    ev_rev = f"{num(row.get('EV / Revenue')):.2f}x" if pd.notna(num(row.get("EV / Revenue"))) else "N/A"
-                elif status_lower == "provisional":
-                    ev_value, ev_rev = "Provisional", "Provisional"
-                elif status_lower == "separate method":
-                    ev_value, ev_rev = "Not applicable", "Not applicable"
-                else:
-                    ev_value, ev_rev = "Pending reconciliation", "Not cleared"
-                premium_value = f"{num(row.get('Premium (%)')):+.1f}%" if pd.notna(num(row.get("Premium (%)"))) else "N/A"
-                title = escape(str(row.get("Transaction", "Transaction")))
-                note = escape(str(row.get("Status explanation", "Valuation inputs require review.")))
-                card_html = (
-                    f'<div class="deal-card"><div class="deal-card-head"><div class="deal-card-title">{title}</div>'
-                    f'<span class="deal-card-status {status_class}">{escape(status)}</span></div>'
-                    f'<div class="deal-card-grid"><div><div class="deal-card-label">Equity value</div><div class="deal-card-value">{equity_value}</div></div>'
-                    f'<div><div class="deal-card-label">Enterprise value</div><div class="deal-card-value">{ev_value}</div></div>'
-                    f'<div><div class="deal-card-label">EV / Revenue</div><div class="deal-card-value">{ev_rev}</div></div>'
-                    f'<div><div class="deal-card-label">Premium / (discount)</div><div class="deal-card-value">{premium_value}</div></div></div>'
-                    f'<div class="deal-card-note">{note}</div></div>'
-                )
-                with col:
-                    st.markdown(card_html, unsafe_allow_html=True)
-    else:
-        st.info("Deal-term data is unavailable.")
+    title("What this research does not prove")
+    st.markdown('''<div class="quote">
+<b>It does not prove anyone overpaid.</b> Higher growth can be justified by synergies or a turnaround.<br>
+<b>Unconfirmed is not the same as failed.</b> The evidence was simply not enough.<br>
+<b>Trailing the Nifty does not prove a deal failed.</b><br>
+<b>Six deals are too few</b> to describe Indian M&amp;A as a whole.</div>''', unsafe_allow_html=True)
 
-    with st.expander("Full transaction register and dates"):
-        if not universe_df.empty:
-            cols = [c for c in ["Transaction", "Acquirer", "Target", "Announcement", "Close", "Consideration", "Equity value (₹ cr)", "Enterprise value (₹ cr)", "EV / Revenue", "EV / EBITDA", "Premium (%)", "Status"] if c in universe_df.columns]
-            safe_table(universe_df[cols])
-        else:
-            st.info("No transaction register is available.")
+    with st.expander("Limitations"):
+        st.markdown('''- Six large, well-documented, completed deals; smaller and abandoned deals are missing.
+- Results depend on WACC, margin, horizon, terminal growth and reinvestment assumptions.
+- Combined-company results after a merger are not like-for-like with the target alone.
+- Some synergy figures are company-reported; some inputs are derived or from press reports.
+- INOX and HDFC FY22 results were published after the deals were announced.
+- The 14 comparison deals are preliminary: promises searched for only part of them.
+- HDFC (a lender) and Adani (no verified starting margin) have no reverse DCF.''')
+    with st.expander("What I would do next"):
+        st.markdown('''1. Finish the promise ledger for the comparison deals.
+2. Confirm Blinkit’s break-even quarter and LTI’s latest margin from filings.
+3. Run a reverse DCF for Adani once a starting margin is verified.
+4. Check whether PVR INOX synergies lasted into FY25.
+5. Test disclosure quality on a larger sample.''')
 
 elif page == "Valuation & reverse DCF":
     st.markdown('<div class="eyebrow">02 / Valuation laboratory</div>', unsafe_allow_html=True)
@@ -932,6 +866,80 @@ elif page == "Deal intelligence":
         matching = next((v for k,v in watchpoints.items() if k.lower().split("-")[0] in selected_deal.lower()), [explanation])
         for item in matching:
             st.markdown(f'<div class="quote">{item}</div>', unsafe_allow_html=True)
+
+        st.markdown('<div class="section-heading">Premiums across the six deals</div>', unsafe_allow_html=True)
+        if not universe_df.empty and "Premium (%)" in universe_df.columns:
+            prem = universe_df[["Transaction", "Premium (%)"]].copy()
+            prem["Premium (%)"] = pd.to_numeric(prem["Premium (%)"], errors="coerce")
+            prem = prem.dropna(subset=["Premium (%)"])
+            if not prem.empty:
+                prem = prem.sort_values("Premium (%)")
+                prem_colors = ["#55C7B5" if v < 0 else "#B76AEF" if v < 10 else "#E4B96F" for v in prem["Premium (%)"]]
+                figp = go.Figure()
+                for name, value, colour in zip(prem["Transaction"], prem["Premium (%)"], prem_colors):
+                    figp.add_trace(go.Scatter(x=[0, value], y=[name, name], mode="lines",
+                        line=dict(color=colour, width=3), hoverinfo="skip"))
+                    figp.add_trace(go.Scatter(x=[value], y=[name], mode="markers+text", marker=dict(size=14, color=colour),
+                        text=[f"{value:+.1f}%"], textposition="top center",
+                        textfont=dict(color=colour, size=12), hovertemplate="%{y}<br>Premium: %{x:.2f}%<extra></extra>"))
+                figp.add_vline(x=0, line_color="#D8C5EA", line_width=1)
+                figp.update_xaxes(range=[-6, 22])
+                figp.update_layout(height=300, xaxis_title="Premium / (discount) (%)", yaxis_title="")
+                style_chart(figp, 300, False)
+                figp.update_xaxes(showgrid=False, ticksuffix="%")
+                figp.update_yaxes(showgrid=False, range=[-.5, len(prem) - .2])
+                st.plotly_chart(figp, width="stretch", config={"displayModeBar": False})
+                st.markdown('<div class="small-caveat">Premiums use deal-specific reference prices and dates from the input file; they are not perfectly comparable. Blinkit is a private target, so no public-market premium is reported.</div>', unsafe_allow_html=True)
+            else:
+                st.info("No numeric premium observations are available.")
+        else:
+            st.info("Premium inputs are unavailable.")
+
+        # Deal coverage tiles preserve the original six transactions and the exact current diligence status.
+        st.markdown('<div class="section-heading">Flagship deal coverage</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-description">A compact transaction register. Valuation labels reflect the current input audit; provisional values are labelled as such.</div>', unsafe_allow_html=True)
+        if not universe_df.empty:
+            card_rows = list(universe_df.iterrows())
+            for row_start in range(0, len(card_rows), 3):
+                card_cols = st.columns(3, gap="medium")
+                for col, (_, row) in zip(card_cols, card_rows[row_start:row_start + 3]):
+                    status = str(row.get("Status", "REVIEW"))
+                    status_lower = status.lower()
+                    status_class = "good" if status_lower in {"ev calculated", "published ev"} else "warn" if status_lower in {"provisional", "separate method"} else "risk" if status_lower == "pending" else ""
+                    equity_value = money(row.get("Equity value (₹ cr)"))
+                    # Only show EV multiples as cleared when the valuation status supports them.
+                    if status_lower in {"ev calculated", "published ev"} or "PVR" in str(row.get("Transaction", "")):
+                        ev_value = money(row.get("Enterprise value (₹ cr)"))
+                        ev_rev = f"{num(row.get('EV / Revenue')):.2f}x" if pd.notna(num(row.get("EV / Revenue"))) else "N/A"
+                    elif status_lower == "provisional":
+                        ev_value, ev_rev = "Provisional", "Provisional"
+                    elif status_lower == "separate method":
+                        ev_value, ev_rev = "Not applicable", "Not applicable"
+                    else:
+                        ev_value, ev_rev = "Pending reconciliation", "Not cleared"
+                    premium_value = f"{num(row.get('Premium (%)')):+.1f}%" if pd.notna(num(row.get("Premium (%)"))) else "N/A"
+                    title = escape(str(row.get("Transaction", "Transaction")))
+                    note = escape(str(row.get("Status explanation", "Valuation inputs require review.")))
+                    card_html = (
+                        f'<div class="deal-card"><div class="deal-card-head"><div class="deal-card-title">{title}</div>'
+                        f'<span class="deal-card-status {status_class}">{escape(status)}</span></div>'
+                        f'<div class="deal-card-grid"><div><div class="deal-card-label">Equity value</div><div class="deal-card-value">{equity_value}</div></div>'
+                        f'<div><div class="deal-card-label">Enterprise value</div><div class="deal-card-value">{ev_value}</div></div>'
+                        f'<div><div class="deal-card-label">EV / Revenue</div><div class="deal-card-value">{ev_rev}</div></div>'
+                        f'<div><div class="deal-card-label">Premium / (discount)</div><div class="deal-card-value">{premium_value}</div></div></div>'
+                        f'<div class="deal-card-note">{note}</div></div>'
+                    )
+                    with col:
+                        st.markdown(card_html, unsafe_allow_html=True)
+        else:
+            st.info("Deal-term data is unavailable.")
+
+        with st.expander("Full transaction register and dates"):
+            if not universe_df.empty:
+                cols = [c for c in ["Transaction", "Acquirer", "Target", "Announcement", "Close", "Consideration", "Equity value (₹ cr)", "Enterprise value (₹ cr)", "EV / Revenue", "EV / EBITDA", "Premium (%)", "Status"] if c in universe_df.columns]
+                safe_table(universe_df[cols])
+            else:
+                st.info("No transaction register is available.")
 
         with st.expander("Full six-deal comparison table"):
             display_cols = ["Transaction","Announcement","Close","Consideration","Equity value (₹ cr)","Enterprise value (₹ cr)","Revenue (₹ cr)","EBITDA (₹ cr)","EV / Revenue","EV / EBITDA","Premium (%)","Status"]
