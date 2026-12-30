@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 from typing import Iterable
 
+from html import escape
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -162,6 +164,8 @@ div[data-testid="stAlert"] { background: #211832; border: 1px solid #514065; col
 .takeaway-title { color:#F4EEF9; font-weight:700; font-size:.84rem; margin-bottom:3px; }
 .takeaway-text { color:#C1B3D2; font-size:.75rem; line-height:1.48; }
 .small-caveat { color:#A997BD; font-size:.68rem; line-height:1.48; margin-top:.35rem; }
+[data-testid="stMetricValue"] { font-size: 1.4rem; }
+[data-testid="stMetricLabel"] p { white-space: normal; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -295,6 +299,30 @@ def distribution_chart(labels, values, colors=None, centre_text=None, height=245
     fig.update_layout(showlegend=False, height=height, bargap=.40, xaxis_title="Number of records", yaxis_title="")
     fig.update_xaxes(rangemode="tozero", dtick=1)
     return style_chart(fig, height, False)
+
+
+PROMISE_COLOURS = {
+    "Met": "#4FD1BD", "Largely met": "#8CCFB6", "Mixed / neutral": "#E8BC6A",
+    "Not confirmed": "#B3A4D6", "Missed / not delivered": "#F0839A",
+    "Not testable": "#8D889F", "Other / review": "#9290A8",
+}
+
+
+def promise_tiles(df):
+    """One tile per promise, coloured by outcome. Wraps to one column on phones."""
+    order = list(PROMISE_COLOURS)
+    rows = sorted(df.to_dict("records"), key=lambda r: order.index(r.get("status_group", "Other / review")))
+    html_out = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:.4rem 0 1rem">'
+    for r in rows:
+        group = r.get("status_group", "Other / review")
+        colour = PROMISE_COLOURS[group]
+        html_out += (
+            f'<div style="background:{colour}17;border:1px solid {colour}55;border-top:3px solid {colour};border-radius:12px;padding:12px">'
+            f'<div style="color:{colour};font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase">{escape(group)}</div>'
+            f'<div style="color:#fff;font-weight:700;margin:5px 0 3px;font-size:.9rem">{escape(str(r.get("deal", "")))}</div>'
+            f'<div style="color:#CFC5DC;font-size:.78rem;line-height:1.35">{escape(str(r.get("promise", "")))}</div></div>'
+        )
+    st.markdown(html_out + "</div>", unsafe_allow_html=True)
 
 
 def safe_table(df: pd.DataFrame, height=None):
@@ -560,21 +588,19 @@ if page == "Executive command centre":
                             line=dict(color="rgba(183,106,239,.28)", width=16), hoverinfo="skip", showlegend=False))
                 fig.add_trace(go.Scatter(x=[past, need], y=[label, label], mode="lines",
                     line=dict(color="#8F7BAA", width=3), hoverinfo="skip", showlegend=False))
-                fig.add_annotation(x=(past + need) / 2, y=label, yshift=18, showarrow=False,
-                    text=f"+{need - past:.0f} pts" if need >= past else f"{need - past:.0f} pts",
-                    font=dict(color="#CDBDE0", size=11))
             past_values = [c.prior_growth * 100 for _, c, _ in solved_cases]
-            for trace_name, values, color, side in (
-                ("Delivered before the deal", past_values, "#A9A3B5", "middle left"),
-                ("Needed to justify the price", implied_values, "#B76AEF", "middle right"),
+            for trace_name, values, color, side, text in (
+                ("Delivered before", past_values, "#A9A3B5", "bottom center", [f"{v:.1f}%" for v in past_values]),
+                ("Price needs", implied_values, "#B76AEF", "top center",
+                 [f"{n:.1f}% ({n - p:+.0f})" for n, p in zip(implied_values, past_values)]),
             ):
                 fig.add_trace(go.Scatter(x=values, y=labels, mode="markers+text", name=trace_name,
-                    marker=dict(size=15, color=color), text=[f"{v:.1f}%" for v in values],
+                    marker=dict(size=15, color=color), text=text,
                     textposition=side, textfont=dict(color=color, size=12),
                     hovertemplate="%{y}<br>" + trace_name + ": %{x:.1f}% a year<extra></extra>"))
-            style_chart(fig, 400, True)
-            fig.update_layout(legend=dict(orientation="h", y=1.14, x=0, bgcolor="rgba(0,0,0,0)", borderwidth=0))
-            fig.update_xaxes(range=[-6, 92], ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year, five years")
+            style_chart(fig, 430, True)
+            fig.update_layout(legend=dict(orientation="h", y=1.16, x=0, bgcolor="rgba(0,0,0,0)", borderwidth=0))
+            fig.update_xaxes(range=[-18, 104], dtick=20, ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year")
             fig.update_yaxes(autorange="reversed", showgrid=False, title="")
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
             st.caption("*PVR INOX starts from Covid-hit FY22; the shaded band is 52–81% across 18% to 12% margins. Zomato is provisional.")
@@ -620,7 +646,7 @@ if page == "Executive command centre":
 
     # Second analytical row: price paid and promise outcomes.
     st.markdown('<div class="section-heading">Pricing and delivery evidence</div>', unsafe_allow_html=True)
-    price_col, promise_col = st.columns(2, gap="large")
+    price_col, promise_col = st.container(), st.container()
     with price_col:
         st.markdown("**Recorded premium to reference price**")
         if not universe_df.empty and "Premium (%)" in universe_df.columns:
@@ -630,16 +656,19 @@ if page == "Executive command centre":
             if not prem.empty:
                 prem = prem.sort_values("Premium (%)")
                 prem_colors = ["#55C7B5" if v < 0 else "#B76AEF" if v < 10 else "#E4B96F" for v in prem["Premium (%)"]]
-                figp = go.Figure(go.Bar(
-                    x=prem["Premium (%)"], y=prem["Transaction"], orientation="h",
-                    marker=dict(color=prem_colors, line=dict(color="rgba(255,255,255,.18)", width=.6)),
-                    text=prem["Premium (%)"].map(lambda v: f"{v:+.1f}%"), textposition="outside", cliponaxis=False,
-                    hovertemplate="%{y}<br>Recorded premium: %{x:.2f}%<extra></extra>",
-                ))
+                figp = go.Figure()
+                for name, value, colour in zip(prem["Transaction"], prem["Premium (%)"], prem_colors):
+                    figp.add_trace(go.Scatter(x=[0, value], y=[name, name], mode="lines",
+                        line=dict(color=colour, width=3), hoverinfo="skip"))
+                    figp.add_trace(go.Scatter(x=[value], y=[name], mode="markers+text", marker=dict(size=14, color=colour),
+                        text=[f"{value:+.1f}%"], textposition="top center",
+                        textfont=dict(color=colour, size=12), hovertemplate="%{y}<br>Premium: %{x:.2f}%<extra></extra>"))
                 figp.add_vline(x=0, line_color="#D8C5EA", line_width=1)
                 figp.update_xaxes(range=[-6, 22])
                 figp.update_layout(height=300, xaxis_title="Premium / (discount) (%)", yaxis_title="")
                 style_chart(figp, 300, False)
+                figp.update_xaxes(showgrid=False, ticksuffix="%")
+                figp.update_yaxes(showgrid=False, range=[-.5, len(prem) - .2])
                 st.plotly_chart(figp, width="stretch", config={"displayModeBar": False})
                 st.markdown('<div class="small-caveat">Premiums use deal-specific reference prices and dates from the input file; they are not perfectly comparable. Blinkit is a private target, so no public-market premium is reported.</div>', unsafe_allow_html=True)
             else:
@@ -650,27 +679,14 @@ if page == "Executive command centre":
     with promise_col:
         st.markdown("**Management promise outcomes**")
         if not promise_df.empty and "status_group" in promise_df.columns:
-            outcome_counts = promise_df["status_group"].value_counts()
-            order = ["Met", "Largely met", "Mixed / neutral", "Not confirmed", "Missed / not delivered", "Not testable", "Other / review"]
-            outcome_counts = outcome_counts.reindex([x for x in order if x in outcome_counts.index])
-            promise_colours = {
-                "Met": "#55C7B5", "Largely met": "#83B9A7", "Mixed / neutral": "#E4B96F",
-                "Not confirmed": "#A79BC0", "Missed / not delivered": "#E18A9A",
-                "Not testable": "#7E7A91", "Other / review": "#9290A8",
-            }
-            figo = go.Figure(go.Bar(
-                x=outcome_counts.values, y=outcome_counts.index, orientation="h",
-                marker=dict(color=[promise_colours[x] for x in outcome_counts.index], line=dict(width=0)),
-                text=outcome_counts.values, textposition="outside", cliponaxis=False,
-                hovertemplate="%{y}<br>%{x} promise(s)<extra></extra>",
-            ))
-            figo.update_layout(height=300, xaxis_title="Number of promises", yaxis_title="")
-            figo.update_xaxes(rangemode="tozero", dtick=1)
-            style_chart(figo, 300, False)
-            st.plotly_chart(figo, width="stretch", config={"displayModeBar": False})
+            met = int(promise_df["status_group"].isin(["Met", "Largely met"]).sum())
+            st.markdown(f'<div class="quote"><b>{met} of {len(promise_df)}</b> promises were met or largely met. Each one is shown below.</div>', unsafe_allow_html=True)
             st.markdown('<div class="small-caveat">Outcome labels are taken from the ten-row promise ledger. “Not testable” is not treated as a failure.</div>', unsafe_allow_html=True)
         else:
             st.info("Promise ledger not found. Run the existing promise-table pipeline to populate this analysis.")
+
+    if not promise_df.empty and "status_group" in promise_df.columns:
+        promise_tiles(promise_df)
 
     # Deal coverage tiles preserve the original six transactions and the exact current diligence status.
     st.markdown('<div class="section-heading">Flagship deal coverage</div>', unsafe_allow_html=True)
@@ -750,14 +766,17 @@ elif page == "Valuation & reverse DCF":
                 "Benchmark": ["Historical growth", "Price-implied growth"],
                 "CAGR": [case.prior_growth, growth],
             })
-            fig = px.bar(
-                comparison, x="Benchmark", y="CAGR", color="Benchmark", text=comparison["CAGR"].map(lambda x: f"{x:.1%}"),
-                color_discrete_map={"Historical growth": "#55C7B5", "Price-implied growth": "#B76AEF"},
-            )
-            fig.update_traces(textposition="outside", cliponaxis=False)
-            fig.update_yaxes(tickformat=".0%", title="Annual revenue CAGR", rangemode="tozero")
-            fig.update_layout(showlegend=False, height=330, margin=dict(l=10, r=25, t=30, b=38))
-            style_chart(fig, 330, False)
+            fig = go.Figure()
+            values = [case.prior_growth * 100, growth * 100]
+            fig.add_trace(go.Scatter(x=values, y=["", ""], mode="lines", line=dict(color="#8F7BAA", width=4), hoverinfo="skip"))
+            for label, value, colour, where in (("Delivered before", values[0], "#A9A3B5", "bottom center"), ("Price needs", values[1], "#B76AEF", "top center")):
+                fig.add_trace(go.Scatter(x=[value], y=[""], mode="markers+text", marker=dict(size=22, color=colour),
+                    text=[f"{label}<br><b>{value:.1f}%</b>"], textposition=where, textfont=dict(color=colour, size=13), hovertemplate="%{x:.1f}% a year<extra></extra>"))
+            style_chart(fig, 250, False)
+            low, high = min(values), max(values)
+            pad = max(12, (high - low) * .25)
+            fig.update_xaxes(range=[low - pad, high + pad], ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year")
+            fig.update_yaxes(visible=False)
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
         else:
             st.warning(result.get("message", "No solution within the model's search range."))
@@ -780,7 +799,8 @@ elif page == "Valuation & reverse DCF":
             margin_curve, x="Target EBIT margin", y="Implied revenue CAGR", markers=True,
             color_discrete_sequence=["#B76AEF"],
         )
-        fig_margin.update_traces(line=dict(width=3), marker=dict(size=7))
+        fig_margin.update_traces(line=dict(width=3, shape="spline"), marker=dict(size=8), fill="tozeroy", fillcolor="rgba(183,106,239,.12)")
+        fig_margin.add_hline(y=case.prior_growth, line_dash="dot", line_color="#A9A3B5", annotation_text="Delivered before", annotation_position="bottom left")
         fig_margin.update_xaxes(tickformat=".0%", title="Target EBIT margin")
         fig_margin.update_yaxes(tickformat=".0%", title="Implied first-five-year CAGR")
         style_chart(fig_margin, 300, False)
@@ -812,15 +832,16 @@ elif page == "Sensitivity & scenarios":
     z = np.array(grid, dtype=float)
     labels = [f"{m:.0%}" for m in margins]
     ylabels = [f"{w:.1%}" for w in waccs]
+    record = case.prior_growth * 100
+    state = np.where(np.isnan(z), np.nan, (z > record).astype(float))
     fig = go.Figure(go.Heatmap(
-        z=z, x=labels, y=ylabels,
-        colorscale=[[0,"#182638"],[.30,"#43536B"],[.62,"#776EAA"],[1,"#C0B8ED"]],
-        colorbar={"title":{"text":"Implied CAGR (%)","font":{"color":"#E9D5FF"}},"tickfont":{"color":"#F3ECFF", "size":12}},
-        hovertemplate="Target EBIT margin: %{x}<br>WACC: %{y}<br>Implied CAGR: %{z:.1f}%<extra></extra>",
-        connectgaps=False,
+        z=state, x=labels, y=ylabels, zmin=0, zmax=1, showscale=False, xgap=5, ygap=5,
+        colorscale=[[0, "#23806F"], [.5, "#23806F"], [.5, "#8243B8"], [1, "#8243B8"]],
+        customdata=z, hovertemplate="Target EBIT margin: %{x}<br>WACC: %{y}<br>Growth needed: %{customdata:.1f}%<extra></extra>",
         text=[["—" if np.isnan(v) else f"{v:.0f}%" for v in r] for r in z],
-        texttemplate="%{text}", textfont={"color":"#FFFFFF","size":11},
+        texttemplate="%{text}", textfont={"color": "#FFFFFF", "size": 13},
     ))
+    st.markdown(f'<div class="section-description"><span style="color:#C78BF5">■</span> needs faster growth than the {record:.1f}% delivered before &nbsp; <span style="color:#4FD1BD">■</span> at or below it &nbsp; — no solution</div>', unsafe_allow_html=True)
     fig.update_layout(xaxis_title="Target EBIT margin", yaxis_title="WACC")
     style_chart(fig, 440, False)
     st.plotly_chart(fig, width="stretch", config={"displayModeBar":False})
@@ -832,7 +853,8 @@ elif page == "Sensitivity & scenarios":
         if not curve.empty:
             fig2 = px.line(curve, x="Target EBIT margin", y="Implied CAGR", markers=True,
                            color_discrete_sequence=["#9B8AFB"], text=curve["Implied CAGR"].map(lambda x:f"{x:.1f}%"))
-            fig2.update_traces(line=dict(width=4), marker=dict(size=10), textposition="top center")
+            fig2.update_traces(line=dict(width=4, shape="spline"), marker=dict(size=10), textposition="top center", cliponaxis=False)
+            fig2.add_hline(y=case.prior_growth * 100, line_dash="dot", line_color="#A9A3B5", annotation_text="Delivered before", annotation_position="bottom left")
             fig2.update_xaxes(tickformat=".0%")
             fig2.update_yaxes(title="Implied revenue CAGR", ticksuffix="%")
             style_chart(fig2, 310, False)
@@ -884,8 +906,14 @@ elif page == "Deal intelligence":
                 bridge_items = [("Equity value", row["Equity value (₹ cr)"]), ("ACC minority", 21633), ("Net debt (derived)", -9942), ("Enterprise value", ADANI_EV_CR)]
             bridge_df = pd.DataFrame([{"Component":k,"₹ crore":num(v)} for k,v in bridge_items if pd.notna(num(v))])
             if not bridge_df.empty:
-                figb = px.bar(bridge_df, x="Component", y="₹ crore", color="Component", text=bridge_df["₹ crore"].map(lambda x:f"₹{x:,.0f} cr"), color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
-                figb.update_traces(textposition="outside")
+                figb = go.Figure(go.Waterfall(
+                    x=bridge_df["Component"], y=bridge_df["₹ crore"],
+                    measure=["absolute"] + ["relative"] * (len(bridge_df) - 2) + ["total"],
+                    text=bridge_df["₹ crore"].map(lambda x: f"₹{x:,.0f}"), textposition="outside", cliponaxis=False,
+                    connector=dict(line=dict(color="#6D5A88", dash="dot")),
+                    increasing=dict(marker=dict(color="#E8BC6A")), decreasing=dict(marker=dict(color="#4FD1BD")),
+                    totals=dict(marker=dict(color="#B76AEF")),
+                ))
                 figb.update_layout(showlegend=False, yaxis_title="₹ crore", xaxis_title="")
                 style_chart(figb, 300, False)
                 st.plotly_chart(figb, width="stretch", config={"displayModeBar":False})
@@ -938,21 +966,22 @@ elif page == "Promises & synergy delivery":
             "Not testable",
             int((promise_df["status_group"] == "Not testable").sum())
         )
-        left, right = st.columns([1, 1.4], gap="large")
-        with left:
-            st.markdown('<div class="section-heading">Outcome distribution</div>', unsafe_allow_html=True)
-            counts = promise_df["status_group"].value_counts()
-            labels = counts.index.tolist(); vals = counts.values.tolist()
-            cmap = {"Met":"#78A99A","Largely met":"#9BAF9E","Mixed / neutral":"#C9A66B","Not confirmed":"#8795A8","Missed / not delivered":"#C77D7D","Not testable":"#68788D","Other / review":"#8291A5"}
-            st.plotly_chart(distribution_chart(labels, vals, [cmap.get(x,"#94A3B8") for x in labels], f"{len(promise_df)}<br>TRACKED", 300), width="stretch", config={"displayModeBar":False})
-        with right:
-            st.markdown('<div class="section-heading">Evidence verifiability</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-heading">The ten-promise scorecard</div>', unsafe_allow_html=True)
+        promise_tiles(promise_df)
+        st.markdown('<div class="section-heading">How far can each claim be checked?</div>', unsafe_allow_html=True)
+        with st.container():
             ev = promise_df["evidence_group"].value_counts()
-            evdf = pd.DataFrame({"Evidence grade":ev.index,"Count":ev.values})
-            fige = px.bar(evdf, x="Count", y="Evidence grade", orientation="h", color="Evidence grade", text="Count",
-                          color_discrete_sequence=["#78A99A","#C9A66B","#C77D7D","#8291A5"])
-            fige.update_traces(textposition="outside")
-            style_chart(fige, 300, False)
+            fige = go.Figure()
+            colours = {"Verifiable": "#4FD1BD", "Partly verifiable": "#E8BC6A", "Not independently verifiable": "#F0839A", "Unclassified": "#8D889F"}
+            for grade, count in ev.items():
+                fige.add_trace(go.Bar(x=[count], y=[""], orientation="h", name=grade, marker=dict(color=colours[grade], line=dict(color="#171127", width=3)),
+                    text=[str(count)], textposition="inside", insidetextanchor="middle", textfont=dict(color="#171127", size=15),
+                    hovertemplate=grade + ": %{x}<extra></extra>"))
+            style_chart(fige, 110, False)
+            st.markdown(" &nbsp; ".join(f'<span style="color:{colours[g]}">■</span> {g}' for g in ev.index), unsafe_allow_html=True)
+            fige.update_layout(barmode="stack")
+            fige.update_xaxes(visible=False)
+            fige.update_yaxes(visible=False)
             st.plotly_chart(fige, width="stretch", config={"displayModeBar":False})
             st.caption("The grade follows the ledger's verifiable field. Company-reported claims are not automatically treated as independently audited outcomes.")
 
@@ -999,27 +1028,31 @@ elif page == "Shareholder outcomes":
                 chartdf["Return"] = pd.to_numeric(chartdf["Return"], errors="coerce")
                 chartdf = chartdf.dropna(subset=["Return"])
                 if not chartdf.empty:
-                    chartdf["Return window"] = chartdf["Return window"].str.extract(r"(\d+)mo")[0] + " months"
-                    fig = px.bar(chartdf, y=deal_col, x="Return", color="Return window", barmode="group", orientation="h",
-                                 color_discrete_sequence=["#9B8AFB","#78A99A","#C9A66B"])
-                    fig.update_traces(text=chartdf["Return"], texttemplate="")
-                    for trace in fig.data:
-                        trace.text = [f"{v:+.0%}" for v in trace.x]
-                        trace.texttemplate = "%{text}"
-                        trace.textposition = "outside"
-                    style_chart(fig, 560)
-                    # Fixed scale so one outlier does not flatten the other bars; its true value stays in the label.
-                    fig.update_traces(cliponaxis=True)
-                    fig.update_xaxes(tickformat=".0%", title="Return relative to Nifty 50", range=[-1.0, 1.0])
-                    fig.update_yaxes(title="", autorange="reversed")
-                    fig.update_layout(legend=dict(orientation="h", y=1.08, x=0, title=""))
-                    big = chartdf[chartdf["Return"] > 1.0]
-                    for _, r in big.iterrows():
-                        st.caption(f"Off the scale: {r[deal_col]}, {r['Return window']}: {r['Return']:+.0%}")
-                    st.plotly_chart(fig, width="stretch")
+                    chartdf["Months"] = chartdf["Return window"].str.extract(r"(\d+)mo")[0].astype(int)
+                    windows = sorted(chartdf["Months"].unique())
+                    months = st.radio("Months after closing", windows, index=len(windows) - 1, horizontal=True)
+                    view = chartdf[chartdf["Months"] == months].sort_values("Return")
+                    behind = int((view["Return"] < 0).sum())
+                    st.markdown(f"#### {behind} of {len(view)} acquirers trailed the Nifty at {months} months")
+                    st.caption("Lines above +100% are cut short; the label shows the true figure.")
+                    fig = go.Figure()
+                    for name, value in zip(view[deal_col], view["Return"]):
+                        colour = "#4FD1BD" if value >= 0 else "#F0839A"
+                        shown = min(value, 1.0)  # true value stays in the label
+                        label = f"{value:+.0%}"
+                        fig.add_trace(go.Scatter(x=[0, shown], y=[name, name], mode="lines", line=dict(color=colour, width=3), hoverinfo="skip"))
+                        fig.add_trace(go.Scatter(x=[shown], y=[name], mode="markers+text", marker=dict(size=16, color=colour),
+                            text=[label], textposition="top center", textfont=dict(color=colour, size=13),
+                            hovertemplate=f"{name}: {value:+.1%}<extra></extra>"))
+                    fig.add_vline(x=0, line_color="#D8C5EA", line_width=1)
+                    style_chart(fig, 380, False)
+                    fig.update_xaxes(tickformat=".0%", range=[-1.0, 1.3], nticks=5, showgrid=False, title="Return vs Nifty 50")
+                    fig.update_yaxes(showgrid=False)
+                    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
                 else:
                     st.info("The tracker file exists, but its return fields are blank or non-numeric for the selected sample.")
-            safe_table(post_close_df)
+            with st.expander("Source figures"):
+                safe_table(post_close_df)
         else:
             st.warning("The post-close file was found but no return columns were identified. Review its schema before plotting.")
             safe_table(post_close_df)
