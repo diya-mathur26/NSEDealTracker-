@@ -54,7 +54,7 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap');
 :root {
   --bg: #0B0615;
   --bg-soft: #12091F;
@@ -102,8 +102,8 @@ p, li, label { color: var(--muted); }
   box-shadow: 0 8px 24px rgba(4, 2, 12, .20);
 }
 [data-testid="stMetricLabel"] { color: #D2C4E4; font-size: .75rem; font-weight: 600; }
-[data-testid="stMetricValue"] { color: #FCF9FF; font-family: 'DM Mono', monospace; font-size: 1.72rem; }
-[data-testid="stMetricDelta"] { font-family: 'DM Mono', monospace; }
+[data-testid="stMetricValue"] { color: #FCF9FF; font-family: 'Source Sans', 'Source Sans Pro', Arial, sans-serif; font-size: 1.72rem; }
+[data-testid="stMetricDelta"] { font-family: 'Source Sans', 'Source Sans Pro', Arial, sans-serif; }
 [data-testid="stTabs"] button { color: #C2B8D1; font-weight: 600; }
 [data-testid="stTabs"] button[aria-selected="true"] { color: #E0D2F7; border-bottom-color: var(--accent); }
 div[data-baseweb="select"] > div { background: #211832; border-color: #4A3B5D; }
@@ -118,18 +118,18 @@ hr { border-color: var(--line-soft); }
   border: 1px solid #342744; border-radius: 8px; padding: 2px;
   background: rgba(23,17,39,.72); box-shadow: none;
 }
-.eyebrow { color: #C2A9ED; font: 500 .65rem 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .42rem; }
+.eyebrow { color: #C2A9ED; font: 500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .42rem; }
 .hero { padding: 1.12rem 0 1.15rem; border-bottom: 1px solid #3B2D50; margin-bottom: 1.28rem; }
 .hero-title { color: #F6F2F9; font: 400 clamp(2.35rem, 4.3vw, 3.8rem)/1.04 'DM Serif Display', Georgia, serif; letter-spacing: -.025em; margin: .14rem 0 .46rem; }
 .hero-title span { color: #B99BEA; }
 .hero-sub { color: #C4BBD2; max-width: 1020px; font-size: .92rem; line-height: 1.58; margin-bottom: .78rem; }
-.hero-meta { color: #A294B7; font: 500 .62rem 'DM Mono', monospace; letter-spacing: .10em; text-transform: uppercase; }
+.hero-meta { color: #A294B7; font: 500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .10em; text-transform: uppercase; }
 .panel { background: linear-gradient(150deg, #1B142B 0%, #171127 100%); border: 1px solid #3B2D50; border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: .8rem; box-shadow: none; }
 .panel-title { color: #F0EBF6; font: 600 .94rem Inter, Arial, sans-serif; margin-bottom: .38rem; }
 .panel-sub { color: #C0B6D0; font-size: .80rem; line-height: 1.58; }
 .section-heading { font: 650 1.13rem Inter, Arial, sans-serif; color: #F0EBF6; letter-spacing: -.025em; margin: .92rem 0 .22rem; }
 .section-description { color: #B6ABC7; font-size: .81rem; margin-bottom: .76rem; line-height: 1.5; }
-.pill { display: inline-block; padding: 4px 8px; border-radius: 4px; font: 600 .61rem 'DM Mono', monospace; letter-spacing: .035em; border: 1px solid transparent; }
+.pill { display: inline-block; padding: 4px 8px; border-radius: 4px; font: 600 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .035em; border: 1px solid transparent; }
 .pill-good { color: #B3D0C7; background: rgba(126,170,160,.10); border-color: rgba(126,170,160,.26); }
 .pill-warn { color: #E0C99E; background: rgba(198,168,120,.10); border-color: rgba(198,168,120,.25); }
 .pill-risk { color: #DCAAB0; background: rgba(199,131,141,.10); border-color: rgba(199,131,141,.25); }
@@ -137,8 +137,8 @@ hr { border-color: var(--line-soft); }
 .quote { border-left: 2px solid #A98DDA; background: rgba(180,154,232,.06); padding: .82rem 1rem; border-radius: 0 6px 6px 0; color: #E1D9EA; line-height: 1.6; margin: .76rem 0; }
 .sidebar-brand { font: 700 1.23rem Inter, Arial, sans-serif; color: #F4F0F8; letter-spacing: -.035em; }
 .sidebar-brand span { color: #B99BEA; }
-.sidebar-caption { color: #A294B7; font: 500 .60rem 'DM Mono', monospace; letter-spacing: .10em; text-transform: uppercase; }
-.footer { color: #8D819F; border-top: 1px solid var(--line-soft); padding-top: .8rem; margin-top: 1.4rem; font: 500 .60rem 'DM Mono', monospace; letter-spacing: .05em; }
+.sidebar-caption { color: #A294B7; font: 500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .10em; text-transform: uppercase; }
+.footer { color: #8D819F; border-top: 1px solid var(--line-soft); padding-top: .8rem; margin-top: 1.4rem; font: 500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .05em; }
 div[data-testid="stAlert"] { background: #211832; border: 1px solid #514065; color: #E7DFEF; }
 [data-testid="stExpander"] { background: #171127; border: 1px solid #382B4B; border-radius: 7px; }
 [data-testid="stExpander"] summary { color: #E7DFEF; }
@@ -150,21 +150,22 @@ div[data-testid="stAlert"] { background: #211832; border: 1px solid #514065; col
 }
 .deal-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:11px; }
 .deal-card-title { color:#F4EEF9; font:600 .93rem Inter,Arial,sans-serif; line-height:1.35; }
-.deal-card-status { color:#E6D4F7; background:rgba(174,106,220,.12); border:1px solid rgba(174,106,220,.30); border-radius:4px; padding:3px 6px; font:600 .57rem 'DM Mono',monospace; white-space:nowrap; }
+.deal-card-status { color:#E6D4F7; background:rgba(174,106,220,.12); border:1px solid rgba(174,106,220,.30); border-radius:4px; padding:3px 6px; font:600 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; white-space:nowrap; }
 .deal-card-status.good { color:#A8E0D3; background:rgba(85,199,181,.10); border-color:rgba(85,199,181,.28); }
 .deal-card-status.warn { color:#F0D09A; background:rgba(228,185,111,.10); border-color:rgba(228,185,111,.27); }
 .deal-card-status.risk { color:#F0AAB7; background:rgba(225,138,154,.10); border-color:rgba(225,138,154,.27); }
 .deal-card-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
-.deal-card-label { color:#A997BD; font:500 .59rem 'DM Mono',monospace; letter-spacing:.07em; text-transform:uppercase; }
-.deal-card-value { color:#F3EDF9; font:600 .88rem 'DM Mono',monospace; margin-top:3px; }
-.deal-card-note { color:#BBAECD; font-size:.69rem; line-height:1.45; border-top:1px solid rgba(166,115,213,.18); padding-top:9px; margin-top:8px; }
+.deal-card-label { color:#A997BD; font:500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing:.07em; text-transform:uppercase; }
+.deal-card-value { color:#F3EDF9; font:600 .88rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; margin-top:3px; }
+.deal-card-note { color:#BBAECD; font-size:.76rem; line-height:1.45; border-top:1px solid rgba(166,115,213,.18); padding-top:9px; margin-top:8px; }
 .takeaway-row { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid rgba(174,126,219,.19); }
 .takeaway-row:last-child { border-bottom:0; }
-.takeaway-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:7px; color:#F6EFFF; background:linear-gradient(145deg,rgba(152,80,211,.38),rgba(82,45,123,.26)); border:1px solid rgba(189,135,236,.32); font:600 .83rem 'DM Mono',monospace; }
+.takeaway-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:7px; color:#F6EFFF; background:linear-gradient(145deg,rgba(152,80,211,.38),rgba(82,45,123,.26)); border:1px solid rgba(189,135,236,.32); font:600 .83rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; }
 .takeaway-title { color:#F4EEF9; font-weight:700; font-size:.84rem; margin-bottom:3px; }
 .takeaway-text { color:#C1B3D2; font-size:.75rem; line-height:1.48; }
-.small-caveat { color:#A997BD; font-size:.68rem; line-height:1.48; margin-top:.35rem; }
+.small-caveat { color:#A997BD; font-size:.76rem; line-height:1.48; margin-top:.35rem; }
 [data-testid="stMetricValue"] { font-size: 1.4rem; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { overflow: visible !important; text-overflow: clip !important; white-space: normal !important; overflow-wrap: anywhere; }
 [data-testid="stMetricLabel"] p { white-space: normal; }
 </style>
 """,
@@ -318,7 +319,7 @@ def promise_tiles(df):
         colour = PROMISE_COLOURS[group]
         html_out += (
             f'<div style="background:{colour}17;border:1px solid {colour}55;border-top:3px solid {colour};border-radius:12px;padding:12px">'
-            f'<div style="color:{colour};font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase">{escape(group)}</div>'
+            f'<div style="color:{colour};font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase">{escape(group)}</div>'
             f'<div style="color:#fff;font-weight:700;margin:5px 0 3px;font-size:.9rem">{escape(str(r.get("deal", "")))}</div>'
             f'<div style="color:#CFC5DC;font-size:.78rem;line-height:1.35">{escape(str(r.get("promise", "")))}</div></div>'
         )
@@ -522,7 +523,7 @@ st.markdown(
 
 # ============================= PAGE 1: COMMAND CENTRE =======================
 if page == "Executive command centre":
-    st.markdown('<div style="font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:700;line-height:1.25;color:#fff;margin:.4rem 0 1.2rem">'
+    st.markdown('<div style="font-size:1.4rem;font-weight:700;line-height:1.25;color:#fff;margin:.4rem 0 1.2rem">'
                 'In all four deals I could test, the price needed <span style="color:#C78BF5">faster growth</span> than the company had delivered before.</div>', unsafe_allow_html=True)
 
     # Solve every active case once and retain the exact assumptions beside the output.
@@ -623,8 +624,8 @@ if page == "Executive command centre":
     for deal, price, delivery, colour, confidence in verdicts:
         cards += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-left:5px solid {colour};border-radius:14px;padding:18px">'
                   f'<div style="font-size:1.12rem;font-weight:700;color:#fff;margin-bottom:10px">{deal}</div>'
-                  f'<div style="font-size:.68rem;letter-spacing:.1em;color:#A99BC2">PRICE</div><div style="color:#EDE6F7;font-size:.95rem;margin-bottom:10px">{price}</div>'
-                  f'<div style="font-size:.68rem;letter-spacing:.1em;color:#A99BC2">DELIVERY</div><div style="color:{colour};font-size:.95rem;font-weight:700">{delivery}</div>'
+                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">PRICE</div><div style="color:#EDE6F7;font-size:.95rem;margin-bottom:10px">{price}</div>'
+                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">DELIVERY</div><div style="color:{colour};font-size:.95rem;font-weight:700">{delivery}</div>'
                   f'<div style="color:#8D819F;font-size:.72rem;margin-top:12px">Evidence confidence: {confidence}</div></div>')
     st.markdown(cards + '</div>', unsafe_allow_html=True)
 
@@ -720,7 +721,7 @@ elif page == "Valuation & reverse DCF":
             style_chart(fig, 250, False)
             low, high = min(values), max(values)
             pad = max(12, (high - low) * .25)
-            fig.update_xaxes(range=[low - pad, high + pad], ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year")
+            fig.update_xaxes(range=[low - pad, high + pad], ticksuffix="%", showgrid=False, zeroline=False, title=dict(text="Revenue growth a year", font=dict(color="#E4D9F0", size=12)))
             fig.update_yaxes(visible=False)
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
         else:
