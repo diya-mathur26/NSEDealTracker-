@@ -568,34 +568,45 @@ if page == "Executive command centre":
         st.markdown('<div class="section-heading">Growth delivered vs growth the price needs</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-description">Base-case model: growth the price required against the target’s record. Sun Pharma’s gap closes at higher margins.</div>', unsafe_allow_html=True)
         if growth_rows:
-            # Gap chart: the distance between the two dots is the finding.
-            fig = go.Figure()
-            labels = [name.replace(" (FY22 base)", "*") for name, _, _ in solved_cases]
-            for label, (name, case, growth) in zip(labels, solved_cases):
+            # Gap chart as HTML so it stays sharp and readable on phones.
+            top = 90.0  # scale of every track, in % growth a year
+            pos = lambda v: max(0.0, min(v, top)) / top * 100
+            html_out = """<style>
+.gc{background:radial-gradient(1200px 400px at 100% 0,rgba(236,72,153,.14),transparent 60%),#15102a;border:1px solid #3a2a5e;border-radius:22px;padding:8px 26px 18px}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.gn{flex:0 0 190px}.gn b{display:block;color:#fff;font-size:1.05rem}.gn span{color:#9d91b5;font-size:.78rem}
+.gt{flex:1 1 280px;position:relative;height:66px}
+.gt i{position:absolute;display:block}
+.gv{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:.8rem}
+.gx{flex:0 0 110px;text-align:right}
+.gx b{display:block;font-size:2rem;font-weight:800;line-height:1;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx span{color:#9d91b5;font-size:.72rem}
+@media (max-width:700px){.gc{padding:4px 16px 14px}.gn{flex:1 1 0}.gx{order:2;flex:0 0 auto}.gt{order:3;flex:1 1 100%;margin:0 14px}}
+</style><div class="gc">"""
+            for name, case, growth in solved_cases:
                 past, need = case.prior_growth * 100, growth * 100
+                band = ""
                 if "PVR" in name:
                     ends = [solve_case(replace(case, target_margin=m)).get("growth") for m in (.18, .12)]
                     if all(v is not None for v in ends):
-                        fig.add_trace(go.Scatter(x=[ends[0] * 100, ends[1] * 100], y=[label, label], mode="lines",
-                            line=dict(color="rgba(183,106,239,.28)", width=16), hoverinfo="skip", showlegend=False))
-                fig.add_trace(go.Scatter(x=[past, need], y=[label, label], mode="lines",
-                    line=dict(color="#8F7BAA", width=3), hoverinfo="skip", showlegend=False))
-            past_values = [c.prior_growth * 100 for _, c, _ in solved_cases]
-            for trace_name, values, color, side, text in (
-                ("Delivered before", past_values, "#A9A3B5", "bottom center", [f"{v:.1f}%" for v in past_values]),
-                ("Price needs", implied_values, "#B76AEF", "top center",
-                 [f"{n:.1f}% ({n - p:+.0f})" for n, p in zip(implied_values, past_values)]),
-            ):
-                fig.add_trace(go.Scatter(x=values, y=labels, mode="markers+text", name=trace_name,
-                    marker=dict(size=15, color=color), text=text,
-                    textposition=side, textfont=dict(color=color, size=12),
-                    hovertemplate="%{y}<br>" + trace_name + ": %{x:.1f}% a year<extra></extra>"))
-            style_chart(fig, 430, True)
-            fig.update_layout(legend=dict(orientation="h", y=1.16, x=0, bgcolor="rgba(0,0,0,0)", borderwidth=0))
-            fig.update_xaxes(range=[-18, 104], dtick=20, ticksuffix="%", showgrid=False, zeroline=False, title="Revenue growth a year")
-            fig.update_yaxes(autorange="reversed", showgrid=False, title="")
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-            st.caption("*PVR INOX starts from Covid-hit FY22; the shaded band is 52–81% across 18% to 12% margins. Zomato is provisional.")
+                        lo, hi = sorted(v * 100 for v in ends)
+                        band = f'<i style="left:{pos(lo)}%;width:{pos(hi)-pos(lo)}%;top:22px;height:22px;border-radius:11px;background:rgba(244,114,182,.20)"></i>'
+                clean = name.replace(" (FY22 base)", "")
+                note = "From a Covid-hit year" if "PVR" in name else "Provisional" if "Zomato" in name else "Base case"
+                html_out += (
+                    f'<div class="gr"><div class="gn"><b>{clean}</b><span>{note}</span></div><div class="gt">'
+                    f'<i style="left:0;right:0;top:31px;height:4px;border-radius:2px;background:rgba(255,255,255,.07)"></i>{band}'
+                    f'<i style="left:{pos(past)}%;width:{pos(need)-pos(past)}%;top:28px;height:10px;border-radius:5px;background:linear-gradient(90deg,#6d5a94,#a855f7,#f472b6)"></i>'
+                    f'<i style="left:{pos(past)}%;top:25px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#15102a;border:3px solid #b9b0cc;box-sizing:border-box"></i>'
+                    f'<i style="left:{pos(need)}%;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#f472b6;box-shadow:0 0 0 6px rgba(244,114,182,.18),0 0 22px #f472b6"></i>'
+                    f'<span class="gv" style="left:{pos(need)}%;top:0;color:#fbcfe8;font-weight:700">{need:.1f}%</span>'
+                    f'<span class="gv" style="left:{pos(past)}%;top:46px;color:#9d91b5">{past:.1f}%</span></div>'
+                    f'<div class="gx"><b>+{need-past:.0f}</b><span>points more</span></div></div>'
+                )
+            html_out += ('<div style="display:flex;gap:22px;flex-wrap:wrap;padding-top:14px;color:#b9b0cc;font-size:.8rem">'
+                         '<span>○ Growth delivered before</span><span style="color:#f472b6">● Growth the price needs</span><span>Revenue growth a year</span></div></div>')
+            st.markdown(html_out, unsafe_allow_html=True)
+            st.caption("PVR INOX shading: 52–81% across 18% to 12% margins. Zomato is provisional.")
         else:
             st.info("No active reverse-DCF case currently returns a solvable growth result.")
 
