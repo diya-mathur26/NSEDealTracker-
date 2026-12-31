@@ -134,7 +134,7 @@ hr { border-color: var(--line-soft); }
 .pill-warn { color: #E0C99E; background: rgba(198,168,120,.10); border-color: rgba(198,168,120,.25); }
 .pill-risk { color: #DCAAB0; background: rgba(199,131,141,.10); border-color: rgba(199,131,141,.25); }
 .pill-neutral { color: #D0C2E8; background: rgba(180,154,232,.09); border-color: rgba(180,154,232,.23); }
-.quote { border-left: 2px solid #A98DDA; background: rgba(180,154,232,.06); padding: .82rem 1rem; border-radius: 0 6px 6px 0; color: #E1D9EA; line-height: 1.6; margin: .76rem 0; }
+.quote { font-size: .85rem; border-left: 2px solid #A98DDA; background: rgba(180,154,232,.06); padding: .82rem 1rem; border-radius: 0 6px 6px 0; color: #E1D9EA; line-height: 1.6; margin: .76rem 0; }
 .sidebar-brand { font: 700 1.23rem Inter, Arial, sans-serif; color: #F4F0F8; letter-spacing: -.035em; }
 .sidebar-brand span { color: #B99BEA; }
 .sidebar-caption { color: #A294B7; font: 500 .76rem 'Source Sans', 'Source Sans Pro', Arial, sans-serif; letter-spacing: .10em; text-transform: uppercase; }
@@ -523,7 +523,7 @@ st.markdown(
 
 # ============================= PAGE 1: COMMAND CENTRE =======================
 if page == "Executive command centre":
-    st.markdown('<div style="font-size:1.4rem;font-weight:700;line-height:1.25;color:#fff;margin:.4rem 0 1.2rem">'
+    st.markdown('<div style="font-size:1.13rem;font-weight:700;line-height:1.35;color:#fff;margin:.4rem 0 1.2rem">'
                 'In all four deals I could test, the price needed <span style="color:#C78BF5">faster growth</span> than the company had delivered before.</div>', unsafe_allow_html=True)
 
     # Solve every active case once and retain the exact assumptions beside the output.
@@ -555,9 +555,9 @@ if page == "Executive command centre":
     median_premium = float(np.median(premium_values)) if premium_values else np.nan
     median_wacc = float(np.median([x[1].wacc * 100 for x in solved_cases])) if solved_cases else np.nan
 
-    st.markdown('<div style="background:linear-gradient(100deg,#4b2a7a,#241845);border-radius:16px;padding:20px 24px;margin-bottom:1.1rem">'
+    st.markdown('<div style="background:linear-gradient(100deg,#4b2a7a,#241845);border-radius:16px;padding:14px 18px;margin-bottom:.9rem">'
                 '<div style="font-size:.72rem;letter-spacing:.14em;color:#D5C3F0;font-weight:700">OVERALL CONCLUSION</div>'
-                '<div style="font-size:1.2rem;color:#fff;line-height:1.5;margin-top:6px">Prices often assumed a lot, but public information did not always show whether management delivered. '
+                '<div style="font-size:.92rem;color:#fff;line-height:1.5;margin-top:6px">Prices often assumed a lot, but public information did not always show whether management delivered. '
                 'So price, promises and proven results should be judged separately.</div></div>', unsafe_allow_html=True)
     k1, k2, k3 = st.columns(3)
     k1.metric("Prices needing faster growth", "4 of 4")
@@ -574,13 +574,13 @@ if page == "Executive command centre":
             pos = lambda v: max(0.0, min(v, top)) / top * 100
             html_out = """<style>
 .gc{background:radial-gradient(1200px 400px at 100% 0,rgba(236,72,153,.14),transparent 60%),#15102a;border:1px solid #3a2a5e;border-radius:22px;padding:8px 26px 18px}
-.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.gn{flex:0 0 190px}.gn b{display:block;color:#fff;font-size:1.05rem}.gn span{color:#9d91b5;font-size:.78rem}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.gn{flex:0 0 190px}.gn b{display:block;color:#fff;font-size:.9rem}.gn span{color:#9d91b5;font-size:.78rem}
 .gt{flex:1 1 280px;position:relative;height:66px}
 .gt i{position:absolute;display:block}
 .gv{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:.8rem}
 .gx{flex:0 0 110px;text-align:right}
-.gx b{display:block;font-size:2rem;font-weight:800;line-height:1;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx b{display:block;font-size:1.4rem;font-weight:800;line-height:1;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gx span{color:#9d91b5;font-size:.72rem}
 @media (max-width:700px){.gc{padding:4px 16px 14px}.gn{flex:1 1 0}.gx{order:2;flex:0 0 auto}.gt{order:3;flex:1 1 100%;margin:0 14px}}
 </style><div class="gc">"""
@@ -611,7 +611,7 @@ if page == "Executive command centre":
         else:
             st.info("No active reverse-DCF case currently returns a solvable growth result.")
 
-    st.markdown('<div style="font-size:1.45rem;font-weight:700;color:#fff;margin:1.4rem 0 .8rem">What I concluded, deal by deal</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-size:1.13rem;font-weight:700;color:#fff;margin:1.4rem 0 .8rem">What I concluded, deal by deal</div>', unsafe_allow_html=True)
     verdicts = [
         ("LTI / Mindtree", "Needed faster growth than Mindtree had delivered; IT peers faced similar pressure", "Margin synergy not delivered", "#F0839A", "Medium"),
         ("PVR / INOX", "Full premium paid", "Largely met, on the company’s own account", "#4FD1BD", "Low–Medium"),
@@ -622,23 +622,23 @@ if page == "Executive command centre":
     ]
     cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:1rem">'
     for deal, price, delivery, colour, confidence in verdicts:
-        cards += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-left:5px solid {colour};border-radius:14px;padding:18px">'
-                  f'<div style="font-size:1.12rem;font-weight:700;color:#fff;margin-bottom:10px">{deal}</div>'
-                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">PRICE</div><div style="color:#EDE6F7;font-size:.95rem;margin-bottom:10px">{price}</div>'
-                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">DELIVERY</div><div style="color:{colour};font-size:.95rem;font-weight:700">{delivery}</div>'
+        cards += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-left:5px solid {colour};border-radius:14px;padding:14px 16px">'
+                  f'<div style="font-size:.94rem;font-weight:700;color:#fff;margin-bottom:10px">{deal}</div>'
+                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">PRICE</div><div style="color:#EDE6F7;font-size:.82rem;margin-bottom:10px">{price}</div>'
+                  f'<div style="font-size:.76rem;letter-spacing:.1em;color:#A99BC2">DELIVERY</div><div style="color:{colour};font-size:.82rem;font-weight:700">{delivery}</div>'
                   f'<div style="color:#8D819F;font-size:.72rem;margin-top:12px">Evidence confidence: {confidence}</div></div>')
     st.markdown(cards + '</div>', unsafe_allow_html=True)
 
     def title(text):
-        st.markdown(f'<div style="font-size:1.45rem;font-weight:700;color:#fff;margin:1.6rem 0 .8rem">{text}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="font-size:1.13rem;font-weight:700;color:#fff;margin:1.6rem 0 .8rem">{text}</div>', unsafe_allow_html=True)
 
     def grid(items):
         out = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'
         for big, head, body, colour in items:
-            out += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-top:4px solid {colour};border-radius:14px;padding:18px">'
-                    f'<div style="font-size:1.9rem;font-weight:800;color:{colour}">{big}</div>'
-                    f'<div style="color:#fff;font-weight:700;margin:4px 0 6px">{head}</div>'
-                    f'<div style="color:#CFC5DC;font-size:.88rem;line-height:1.45">{body}</div></div>')
+            out += (f'<div style="background:#1b1430;border:1px solid #3d2d5c;border-top:4px solid {colour};border-radius:14px;padding:14px 16px">'
+                    f'<div style="font-size:1.4rem;font-weight:800;color:{colour}">{big}</div>'
+                    f'<div style="color:#fff;font-size:.9rem;font-weight:700;margin:4px 0 6px">{head}</div>'
+                    f'<div style="color:#CFC5DC;font-size:.81rem;line-height:1.45">{body}</div></div>')
         st.markdown(out + '</div>', unsafe_allow_html=True)
 
     title("Other key findings")
